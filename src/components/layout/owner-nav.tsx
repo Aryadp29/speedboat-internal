@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import {
   CalendarDays,
   ChartLine,
+  ChartSpline,
   ClipboardCheck,
   Clock,
   LayoutDashboard,
@@ -28,6 +29,7 @@ const navGroups = [
       { href: '/owner/verifications', label: 'Verifikasi', icon: ClipboardCheck },
       { href: '/owner/maintenance', label: 'Perawatan', icon: Wrench },
       { href: '/owner/reports', label: 'Laporan', icon: ChartLine },
+      { href: '/owner/predictions', label: 'Prediksi', icon: ChartSpline },
     ],
   },
   {

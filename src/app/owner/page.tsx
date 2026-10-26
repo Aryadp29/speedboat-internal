@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 import Link from 'next/link';
-import { ArrowRight, CalendarDays, FileText, Info } from 'lucide-react';
+import { ArrowRight, CalendarDays, ChartSpline, FileText, Info } from 'lucide-react';
 
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -40,14 +40,15 @@ export default async function OwnerDashboardPage() {
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <p className="text-sm font-medium text-primary">Ringkasan</p>
-            <Badge variant="secondary">Fase 8 — Laporan</Badge>
+            <Badge variant="secondary">Fase 9 — Prediksi</Badge>
           </div>
           <h1 className="mt-1 text-2xl font-semibold tracking-tight md:text-3xl">
             Selamat datang, {user.name}
           </h1>
           <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
             Ringkasan 30 hari terakhir dari trip yang sudah diverifikasi. Gunakan laporan untuk
-            melihat rincian pendapatan, biaya, dan performa setiap kapal.
+            melihat rincian pendapatan, biaya, dan performa setiap kapal, serta prediksi untuk
+            merencanakan kebutuhan kapal.
           </p>
           <p className="mt-2 text-xs text-muted-foreground">
             Periode {formatDateOnlyLong(range.from)} – {formatDateOnlyLong(range.to)} WIB
@@ -64,6 +65,12 @@ export default async function OwnerDashboardPage() {
             <Link href={reportHref}>
               <FileText aria-hidden="true" />
               Lihat laporan
+            </Link>
+          </Button>
+          <Button asChild variant="outline" className="h-10">
+            <Link href="/owner/predictions">
+              <ChartSpline aria-hidden="true" />
+              Lihat prediksi
             </Link>
           </Button>
         </div>
