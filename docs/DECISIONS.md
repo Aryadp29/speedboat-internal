@@ -290,3 +290,73 @@ daylight saving). Tanggal "hari ini" dihitung memakai `Intl` pada zona
 **Konsekuensi:** Jangan memakai `new Date('YYYY-MM-DD')` atau
 `toLocaleDateString` tanpa `timeZone` untuk data operasional. Semua tampilan
 waktu memakai WIB.
+
+---
+
+## D-019 — Sesi stateless bertanda tangan dan verifikasi password
+
+**Tanggal:** 2026-10-26
+**Status:** Diterapkan
+
+**Konteks:** Fase 2 memerlukan login staf tanpa menambah tabel sesi baru. Data
+pengguna sudah memiliki `password_hash` bcrypt dan `active`.
+
+**Keputusan:** Login memverifikasi password dengan `bcryptjs`. Username yang
+tidak ditemukan tetap menjalankan perbandingan dengan hash dummy agar waktu
+respons tidak membocorkan keberadaan akun. Sesi disimpan pada cookie
+`speedboat_session` yang berisi payload `userId`, waktu terbit, dan waktu
+kedaluwarsa yang ditandatangani HMAC-SHA256 memakai `AUTH_SECRET`. Cookie
+memakai `httpOnly`, `sameSite=lax`, `path=/`, `secure` di produksi, dan berlaku
+tujuh hari. Payload tidak memuat role atau data pribadi; role dan status akun
+selalu dibaca ulang dari database pada setiap permintaan.
+
+**Konsekuensi:** `AUTH_SECRET` wajib diisi minimal 32 karakter dan tidak boleh
+dibagikan. Menonaktifkan akun langsung mencabut akses, tetapi mengganti password
+belum otomatis membatalkan token yang sudah terbit. Jika pencabutan seluruh sesi
+diperlukan, tambahkan versi sesi pada data pengguna pada fase pengerasan.
+
+---
+
+## D-020 — Rate limiting login in-memory
+
+**Tanggal:** 2026-10-26
+**Status:** Diterapkan, perlu penyimpanan bersama untuk multi-instance
+
+**Konteks:** Login perlu dibatasi tanpa menambah infrastruktur baru pada Fase 2.
+
+**Keputusan:** Maksimal lima kegagalan per kombinasi IP + username dalam 15
+menit, dan maksimal dua puluh kegagalan per IP dalam 15 menit. Penghitung
+disimpan di memori proses server. Login berhasil menghapus penghitung username,
+tetapi tidak menghapus penghitung IP. Alamat klien dibaca dari
+`x-forwarded-for` lalu `x-real-ip`.
+
+**Konsekuensi:** Rate limit hilang saat server restart dan tidak dibagi antar
+instance. Produksi multi-instance harus memakai penyimpanan bersama seperti
+Redis atau tabel database. Reverse proxy wajib menimpa header alamat klien dari
+luar agar penyerang tidak dapat memalsukannya. Batas ini adalah lapisan
+pertahanan, bukan pengganti password yang kuat.
+
+---
+
+## D-021 — Otorisasi di halaman dan data access layer
+
+**Tanggal:** 2026-10-26
+**Status:** Diterapkan
+
+**Konteks:** Layout dapat dirender sebagian tanpa menjalankan ulang pemeriksaan
+untuk navigasi client-side. Menyembunyikan menu juga bukan kontrol akses.
+Next.js menyediakan `proxy.ts` untuk pemeriksaan optimistis, tetapi keputusan
+final tetap harus berada dekat data.
+
+**Keputusan:** Setiap layout terlindungi memanggil `requireRole`, dan setiap
+halaman terlindungi memanggil ulang `requireRole` sebagai pemeriksaan server.
+`getCurrentUser` dipusatkan di data access layer dan mengembalikan hanya data
+yang dibutuhkan UI. Pengguna yang tidak memiliki sesi diarahkan ke `/login`;
+role yang salah diarahkan ke beranda role-nya sendiri. `proxy.ts` tidak dipakai
+pada Fase 2 karena belum ada kebutuhan optimistis yang tidak dapat dipenuhi
+pemeriksaan halaman.
+
+**Konsekuensi:** Halaman baru wajib memanggil pemeriksaan role di halaman atau
+service datanya, bukan hanya mengandalkan layout. Pemeriksaan kepemilikan
+pelayaran akan ditambahkan pada fase operasional. Login dan logout dicatat ke
+`audit_logs` secara best-effort agar gangguan pencatatan tidak mengunci staf.

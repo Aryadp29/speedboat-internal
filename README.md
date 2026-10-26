@@ -4,7 +4,7 @@ Sistem internal untuk operasional, biaya, dan laporan speedboat rute Makarti
 Jaya–Palembang. Aplikasi ini **bukan sistem e-tiket**: tidak ada pemesanan,
 pembayaran, atau akun penumpang.
 
-Status saat ini: **Fase 1 — Database dan seed selesai**.
+Status saat ini: **Fase 2 — Autentikasi dan role selesai**.
 
 ## Ruang lingkup
 
@@ -23,7 +23,7 @@ Status saat ini: **Fase 1 — Database dan seed selesai**.
 | UI          | Tailwind CSS v4, shadcn/ui (Radix)            |
 | Database    | PostgreSQL 16, Prisma 6.19.3 + Prisma Migrate |
 | Validasi    | Zod                                           |
-| Auth        | Cookie httpOnly + bcrypt (Fase 2)             |
+| Auth        | Cookie httpOnly bertanda tangan + bcrypt      |
 | Grafik      | Recharts (Fase 8)                             |
 | Test        | Vitest + Playwright                           |
 | Lint/format | ESLint + Prettier                             |
@@ -103,6 +103,25 @@ Untuk Playwright, unduh browser sekali:
 ```bash
 npx playwright install chromium
 ```
+
+Pastikan database lokal berjalan dan seed master sudah diterapkan sebelum
+menjalankan `npm run test:e2e`, karena pengujian login memakai akun development.
+
+## Autentikasi
+
+- Halaman login: `/login`. Setelah masuk, pengguna diarahkan sesuai role:
+  Owner ke `/owner`, Sopir ke `/sopir`, dan ABK ke `/abk`.
+- Sesi disimpan pada cookie `speedboat_session` yang bertanda tangan HMAC-SHA256,
+  `httpOnly`, `sameSite=lax`, dan `secure` di produksi. Masa berlaku tujuh hari.
+- Role dan status akun dibaca ulang dari database pada setiap permintaan. Akun
+  nonaktif langsung kehilangan akses.
+- Setiap halaman terlindungi memeriksa role di server; layout hanya menyediakan
+  kerangka tampilan.
+- Login dibatasi maksimal lima kegagalan per IP + username dan dua puluh
+  kegagalan per IP dalam 15 menit. Penghitung masih in-memory dan perlu
+  penyimpanan bersama jika aplikasi dijalankan lebih dari satu instance.
+- Login dan logout dicatat ke `audit_logs` secara best-effort.
+- `AUTH_SECRET` wajib diisi minimal 32 karakter dan tidak boleh dibagikan.
 
 ## Struktur folder
 
@@ -190,7 +209,7 @@ menginput data penumpang dan pengeluaran.
 | ---- | --------------------------- | ------- |
 | 0    | Fondasi proyek              | Selesai |
 | 1    | Database dan seed           | Selesai |
-| 2    | Autentikasi dan role        | Belum   |
+| 2    | Autentikasi dan role        | Selesai |
 | 3    | Master data                 | Belum   |
 | 4    | Pelayaran dan trip          | Belum   |
 | 5    | Pengeluaran dan foto nota   | Belum   |
@@ -210,7 +229,8 @@ Setiap fase berhenti untuk konfirmasi sebelum fase berikutnya.
 - Rahasia hanya di `.env`; `.env.example` tidak berisi nilai asli.
 - Upload dibatasi tipe dan ukuran, disimpan di luar `public/`.
 - Aksi penting dicatat ke `audit_logs`.
-- Login rate limiting ditambahkan pada Fase 2.
+- Login rate limiting diterapkan pada Fase 2; penyimpanan masih in-memory.
+- Sesi bertanda tangan memakai `AUTH_SECRET`; role diperiksa ulang di server.
 - Backup database dan prosedur restore didokumentasikan pada Fase 10.
 
 ## Catatan Prisma
