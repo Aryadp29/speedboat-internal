@@ -4,6 +4,7 @@ import {
   addDays,
   combineWibDateAndTime,
   formatDateOnly,
+  formatDateOnlyLong,
   formatWibTime,
   getDateOnlyWeekday,
   getWibDateOnly,
@@ -49,5 +50,9 @@ describe('date helpers', () => {
     expect(() => combineWibDateAndTime(parseDateOnly('2026-10-26'), '24:00')).toThrow(
       'Jam tidak valid',
     );
+  });
+
+  it('formats a date-only value for Indonesian display without shifting the day', () => {
+    expect(formatDateOnlyLong(parseDateOnly('2026-10-26'))).toBe('26 Okt 2026');
   });
 });

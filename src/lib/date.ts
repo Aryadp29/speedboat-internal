@@ -36,6 +36,16 @@ export function formatDateOnly(date: Date): string {
   return date.toISOString().slice(0, 10);
 }
 
+/** Formats a UTC-midnight Date for display, for example `26 Okt 2026`. */
+export function formatDateOnlyLong(date: Date): string {
+  return new Intl.DateTimeFormat('id-ID', {
+    timeZone: 'UTC',
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  }).format(date);
+}
+
 /** Adds calendar days to a date-only Date without using local time. */
 export function addDays(date: Date, days: number): Date {
   return new Date(date.getTime() + days * 24 * 60 * 60 * 1000);
