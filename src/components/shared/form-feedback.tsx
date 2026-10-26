@@ -38,6 +38,8 @@ const SAVED_MESSAGES: Record<string, string> = {
   expense_voided: 'Pengeluaran dibatalkan. Riwayatnya tetap tersimpan.',
   verified: 'Trip berhasil diverifikasi dan data telah dikunci.',
   returned: 'Trip dikembalikan untuk diperbaiki Sopir atau ABK.',
+  maintenance_created: 'Catatan perawatan berhasil ditambahkan.',
+  maintenance_updated: 'Perubahan catatan perawatan berhasil disimpan.',
 };
 
 export function SavedBanner({ saved }: { saved?: string }) {

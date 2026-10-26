@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, Clock, Info, LockKeyhole, Ship, Users } from 'lucide-react';
+import { ArrowLeft, Clock, Info, LockKeyhole, Ship, Users, Wrench } from 'lucide-react';
 
 import { SavedBanner } from '@/components/shared/form-feedback';
 import { Badge } from '@/components/ui/badge';
@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { DIRECTION_LABELS, formatRouteLabel } from '@/features/master-data/labels';
 import { ExpenseList } from '@/features/expenses/components/expense-list';
+import { listMaintenanceRecordsForVoyage } from '@/features/maintenance/queries';
 import { returnTripAction, verifyTripAction } from '@/features/verification/actions';
 import { TripVerificationPanel } from '@/features/verification/components/trip-verification-panel';
 import { canReturnTrip, canVerifyTrip } from '@/features/verification/rules';
@@ -23,7 +24,13 @@ import { VoyageAssignmentForm } from '@/features/voyages/components/voyage-assig
 import { formatVoyageLabel } from '@/features/voyages/labels';
 import { getVoyageById, listVoyageAssignmentOptions } from '@/features/voyages/queries';
 import { hasVoyageOperationalData, summarizeVoyageCompleteness } from '@/features/voyages/rules';
-import { formatDateOnly, formatDateOnlyFull, formatWibDateTime } from '@/lib/date';
+import {
+  formatDateOnly,
+  formatDateOnlyFull,
+  formatDateOnlyLong,
+  formatWibDateTime,
+} from '@/lib/date';
+import { formatRupiah } from '@/lib/format';
 import { requireRole } from '@/server/auth/guard';
 
 export const metadata: Metadata = {
@@ -39,10 +46,25 @@ export default async function VoyageDetailPage({ params, searchParams }: VoyageD
   await requireRole('owner');
   const { id } = await params;
   const { saved } = await searchParams;
-  const voyage = await getVoyageById(id);
+  const [voyage, maintenanceRecords] = await Promise.all([
+    getVoyageById(id),
+    listMaintenanceRecordsForVoyage(id),
+  ]);
 
   if (!voyage) {
     notFound();
+  }
+
+  const maintenanceByTripId = new Map<string, typeof maintenanceRecords>();
+
+  for (const record of maintenanceRecords) {
+    if (!record.sourceTripId) {
+      continue;
+    }
+
+    const records = maintenanceByTripId.get(record.sourceTripId) ?? [];
+    records.push(record);
+    maintenanceByTripId.set(record.sourceTripId, records);
   }
 
   const locked = hasVoyageOperationalData(voyage.trips);
@@ -217,6 +239,7 @@ export default async function VoyageDetailPage({ params, searchParams }: VoyageD
             const canVerify = canVerifyTrip(trip);
             const canReturn = canReturnTrip(trip);
             const reviewedAt = trip.verifiedAt ? `${formatWibDateTime(trip.verifiedAt)} WIB` : null;
+            const tripMaintenance = maintenanceByTripId.get(trip.id) ?? [];
 
             return (
               <section
@@ -288,6 +311,45 @@ export default async function VoyageDetailPage({ params, searchParams }: VoyageD
                     </div>
                   ) : null}
                 </dl>
+
+                {voyage.vessel && trip.issueNotes ? (
+                  <div className="mt-4">
+                    <Button asChild variant="outline" size="sm">
+                      <Link
+                        href={`/owner/maintenance/new?vesselId=${voyage.vessel.id}&sourceTripId=${trip.id}`}
+                      >
+                        <Wrench aria-hidden="true" />
+                        Catat perawatan
+                      </Link>
+                    </Button>
+                  </div>
+                ) : null}
+
+                {tripMaintenance.length > 0 ? (
+                  <div className="mt-4 border-t pt-4">
+                    <h4 className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+                      Perawatan terkait
+                    </h4>
+                    <ul className="mt-2 space-y-2">
+                      {tripMaintenance.map((record) => (
+                        <li
+                          key={record.id}
+                          className="flex flex-col gap-1 text-sm sm:flex-row sm:items-center sm:justify-between"
+                        >
+                          <div>
+                            <p className="font-medium">{record.serviceType}</p>
+                            <p className="text-xs text-muted-foreground">
+                              {formatDateOnlyLong(record.date)} — {formatRupiah(record.cost)}
+                            </p>
+                          </div>
+                          <Button asChild variant="ghost" size="sm">
+                            <Link href={`/owner/maintenance/${record.id}`}>Ubah</Link>
+                          </Button>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
 
                 <div className="mt-4 border-t pt-4">
                   <h4 className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
