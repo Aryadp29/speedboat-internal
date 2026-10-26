@@ -21,10 +21,12 @@ Folder fitur saat ini:
 - `verification` — antrean, aturan, dan aksi verifikasi Owner
 - `maintenance` — riwayat servis, biaya, tautan trip, dan filter perawatan
 - `reports` — agregasi laporan, filter periode/kapal, dan data grafik Recharts
+- `predictions` — model prediksi yang dapat diganti, horizon tujuh hari,
+  penyimpanan hasil, dan evaluasi terhadap aktual
 
 Rencana folder berikutnya:
 
-- `predictions`
+- (tidak ada; fase prediksi sudah selesai)
 
 Aturan:
 

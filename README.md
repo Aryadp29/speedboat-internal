@@ -4,7 +4,7 @@ Sistem internal untuk operasional, biaya, dan laporan speedboat rute Makarti
 Jaya–Palembang. Aplikasi ini **bukan sistem e-tiket**: tidak ada pemesanan,
 pembayaran, atau akun penumpang.
 
-Status saat ini: **Fase 8 — Dashboard dan laporan selesai**.
+Status saat ini: **Fase 9 — Prediksi selesai**.
 
 ## Ruang lingkup
 
@@ -242,7 +242,8 @@ Halaman master data hanya dapat dibuka oleh Owner:
 - `/owner` menampilkan ringkasan 30 hari terakhir: penumpang, estimasi
   pendapatan, total biaya, estimasi laba bersih, tren harian, komposisi biaya,
   dan performa kapal. Tautan status operasional mengarah ke antrean verifikasi
-  atau halaman pelayaran.
+  atau halaman pelayaran. Tombol "Lihat prediksi" menuju perencanaan tujuh hari
+  ke depan.
 - `/owner/reports` menyediakan filter tanggal inklusif dan kapal, preset 7 hari,
   30 hari, bulan ini, dan bulan lalu, ringkasan KPI, grafik Recharts, rincian per
   kapal, rincian pelayaran, serta catatan perawatan pada periode tersebut.
@@ -260,6 +261,30 @@ Halaman master data hanya dapat dibuka oleh Owner:
   siap tampil dari komponen client.
 - Fase ini tidak menambah tabel atau migrasi baru; laporan memakai data
   pelayaran, pengeluaran, pendapatan, dan perawatan yang sudah ada.
+
+## Prediksi
+
+- `/owner/predictions` menampilkan perkiraan penumpang dan BBM untuk tujuh hari
+  ke depan, dimulai besok, beserta estimasi pendapatan dari tarif rute saat ini.
+- Model memakai rata-rata tertimbang per kombinasi jadwal dan hari dalam minggu.
+  Data terbaru lebih berpengaruh dengan bobot berkurang setengah setiap 14 hari.
+  Bila kombinasi jadwal–hari belum cukup, model memakai rata-rata jadwal, hari,
+  lalu seluruh riwayat sebagai cadangan.
+- Hanya trip `terverifikasi` dalam 180 hari terakhir yang menjadi dasar prediksi.
+  Prediksi tidak memakai library machine learning dan berada di balik interface
+  `ForecastModel` agar metode dapat diganti tanpa mengubah halaman. Model belum
+  memperhitungkan hari libur, cuaca, atau lonjakan permintaan khusus.
+- Prediksi dibuat otomatis saat halaman dibuka, tanpa cron. Baris untuk tanggal
+  yang masih di masa depan diperbarui pada kunjungan berikutnya, lalu dibiarkan
+  tetap setelah tanggal tersebut lewat agar dapat dibandingkan dengan aktual.
+- Prediksi lampau dalam 30 hari terakhir dibandingkan dengan penumpang aktual
+  trip terverifikasi. Halaman menampilkan MAE, MAPE, dan rincian selisih.
+- Prediksi BBM kosong bila belum ada riwayat BBM. Prediksi penumpang tidak
+  dipotong ke kapasitas kapal; bila melebihi kapasitas, baris diberi peringatan.
+  Pengaturan kapal dan pelayaran tetap menjadi keputusan Owner.
+- Tabel `predictions` sudah ada sejak migrasi awal. Fase ini tidak menambah
+  schema atau migrasi baru. Prediksi yang seluruhnya berasal dari data dummy
+  ikut ditandai `is_dummy` agar terhapus oleh `npm run db:clean:dummy`.
 
 ## Struktur folder
 
@@ -331,11 +356,11 @@ lingkungan nyata.
 
 ## Role
 
-| Role  | Ringkasan akses                                                          |
-| ----- | ------------------------------------------------------------------------ |
-| Owner | Akses penuh, kelola user dan master data, verifikasi, perawatan, laporan |
-| Sopir | Hanya pelayaran yang ditugaskan; isi jam dan kendala                     |
-| ABK   | Hanya pelayaran yang ditugaskan; isi penumpang dan pengeluaran           |
+| Role  | Ringkasan akses                                                                    |
+| ----- | ---------------------------------------------------------------------------------- |
+| Owner | Akses penuh, kelola user dan master data, verifikasi, perawatan, laporan, prediksi |
+| Sopir | Hanya pelayaran yang ditugaskan; isi jam dan kendala                               |
+| ABK   | Hanya pelayaran yang ditugaskan; isi penumpang dan pengeluaran                     |
 
 Pemeriksaan akses wajib dilakukan di server, bukan hanya menyembunyikan menu.
 Hanya ABK dengan `is_recorder = true` pada pelayaran tersebut yang boleh
@@ -354,7 +379,7 @@ menginput data penumpang dan pengeluaran.
 | 6    | Verifikasi                  | Selesai |
 | 7    | Perawatan                   | Selesai |
 | 8    | Dashboard dan laporan       | Selesai |
-| 9    | Prediksi                    | Belum   |
+| 9    | Prediksi                    | Selesai |
 | 10   | Pengerasan dan serah terima | Belum   |
 
 Setiap fase berhenti untuk konfirmasi sebelum fase berikutnya.

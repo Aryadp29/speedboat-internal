@@ -140,7 +140,7 @@ final dikonfirmasi.
 ## D-010 — Metode prediksi awal
 
 **Tanggal:** 2026-10-26
-**Status:** Direncanakan untuk Fase 9
+**Status:** Diterapkan, dirinci pada D-042
 
 **Keputusan:** Prediksi memakai rata-rata historis per kombinasi hari dalam
 minggu dan jadwal, dengan bobot lebih besar pada data terbaru. Tidak memakai
@@ -808,3 +808,63 @@ menerima data siap tampil.
 **Konsekuensi:** Grafik tidak mengakses database dan aturan laporan dapat diuji
 tanpa browser. Belum ada ekspor CSV atau pagination; keduanya dapat ditambahkan
 tanpa mengubah model data bila dibutuhkan pada fase berikutnya.
+
+---
+
+## D-042 — Prediksi memakai rata-rata tertimbang per jadwal dan hari
+
+**Tanggal:** 2026-10-27
+**Status:** Diterapkan
+
+**Konteks:** Fase 9 membutuhkan perkiraan penumpang dan BBM untuk perencanaan
+kapal, tetapi data historis tiap jadwal masih terbatas. Metode machine learning
+akan sulit dijelaskan dan diuji dengan volume data saat ini.
+
+**Keputusan:** Prediksi penumpang dan BBM memakai rata-rata tertimbang per
+kombinasi `schedule_id` dan hari dalam minggu. Bobot data adalah
+`0,5 ^ (umur_hari / 14)`, sehingga pengaruh data berkurang setengah setiap 14
+hari. Bila kombinasi jadwal–hari belum memiliki data, model memakai rata-rata
+jadwal, lalu hari dalam minggu lintas jadwal, lalu seluruh riwayat. Hanya trip
+`terverifikasi` dalam 180 hari terakhir yang dipakai. Perhitungan berada di
+`src/features/predictions/model.ts` di balik interface `ForecastModel`, tanpa
+library machine learning.
+
+Prediksi dibuat untuk tujuh hari mulai besok saat halaman
+`/owner/predictions` dibuka, tanpa cron. Baris tanggal mendatang diperbarui
+pada kunjungan berikutnya; setelah tanggal lewat, baris tidak diperbarui lagi
+sehingga tersedia sebagai prediksi satu hari sebelum operasional untuk
+dibandingkan dengan aktual. Hasil disimpan di tabel `predictions` yang sudah
+ada, dengan `method = weighted-dow-schedule-v1`. Prediksi yang seluruh datanya
+berasal dari data dummy ditandai `is_dummy = true`. Tidak ada migrasi baru.
+
+**Konsekuensi:** Prediksi bergantung pada rutinitas Owner membuka halaman.
+Bila halaman tidak dibuka pada hari sebelumnya, tidak ada prediksi tersimpan
+untuk tanggal tersebut, dan evaluasi aktual tidak dapat dilakukan. Prediksi
+penumpang tidak dipotong ke kapasitas; UI memberi peringatan bila melebihi
+kapasitas kapal yang ditugaskan. Prediksi BBM bernilai kosong bila tidak ada
+riwayat BBM yang sesuai. Model belum memperhitungkan hari libur, cuaca, atau
+lonjakan permintaan khusus.
+
+---
+
+## D-043 — Evaluasi prediksi memakai prediksi tersimpan versus aktual terverifikasi
+
+**Tanggal:** 2026-10-27
+**Status:** Diterapkan
+
+**Konteks:** Prediksi perlu dinilai tanpa mengubah data operasional dan tanpa
+mengklaim akurasi dari data yang belum final atau dari backtest yang tidak
+tersimpan.
+
+**Keputusan:** Evaluasi membandingkan prediksi tersimpan untuk tanggal lampau
+dalam 30 hari terakhir dengan `passenger_count` trip `terverifikasi` pada
+jadwal dan tanggal yang sama. Halaman menampilkan jumlah perbandingan, MAE
+(rata-rata selisih absolut), MAPE (rata-rata galat persentase), dan maksimal 10
+baris terbaru. MAPE tidak menghitung aktual nol agar tidak membagi nol.
+Ringkasan dan evaluasi berada di `src/features/predictions/rules.ts` sebagai
+fungsi murni.
+
+**Konsekuensi:** Angka akurasi baru muncul setelah ada prediksi yang tersimpan
+sebelum tanggal operasional dan trip aktualnya sudah diverifikasi. Evaluasi ini
+bukan jaminan performa model dan tidak memakai data `menunggu` atau
+`dikembalikan`. Halaman prediksi tidak mengubah laporan resmi Fase 8.
