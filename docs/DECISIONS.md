@@ -742,3 +742,69 @@ dapat ditambahkan pada fase laporan tanpa mengubah model data.
 **Konsekuensi:** Perawatan yang direncanakan untuk masa depan tidak dicatat
 sebagai biaya. Owner memakai status kapal `perawatan` untuk menandai rencana
 operasional, lalu mencatat biaya setelah pekerjaan dilakukan.
+
+---
+
+## D-039 — Laporan resmi hanya memakai trip terverifikasi
+
+**Tanggal:** 2026-10-26
+**Status:** Diterapkan
+
+**Konteks:** Verifikasi Fase 6 menetapkan data final dan mengunci perubahan.
+Laporan yang ikut menghitung trip `menunggu` atau `dikembalikan` akan berubah
+lagi setelah koreksi dan dapat menampilkan angka yang belum disetujui Owner.
+
+**Keputusan:** Dasbor dan halaman laporan hanya mengagregasi trip
+`terverifikasi`. Jumlah trip yang sudah lengkap tetapi masih `menunggu`, trip
+`dikembalikan`, dan trip belum lengkap ditampilkan terpisah sebagai peringatan
+operasional. Pendapatan dan laba bersih diberi label estimasi karena memakai
+nilai `Revenue` yang dihitung dari tarif rute saat laporan ABK disimpan.
+
+**Konsekuensi:** Laporan tidak langsung berubah saat laporan baru diisi, tetapi
+baru masuk setelah diverifikasi. Owner dapat melihat data yang belum masuk
+laporan dari tautan antrean verifikasi. Angka historis tetap mengikuti nilai
+pendapatan yang tersimpan, bukan tarif rute saat ini.
+
+---
+
+## D-040 — Perawatan masuk total biaya tetapi tidak dialokasikan ke pelayaran
+
+**Tanggal:** 2026-10-26
+**Status:** Diterapkan
+
+**Konteks:** Catatan perawatan dapat ditautkan ke satu trip, tetapi biayanya
+berlaku untuk kapal dan tidak selalu berasal dari trip. Mengalokasikan biaya ke
+pelayaran sumber akan membuat laba pelayaran terlihat lebih kecil sekaligus
+berisiko terhitung ganda bila satu catatan terkait satu trip.
+
+**Keputusan:** Biaya perawatan dijumlahkan berdasarkan tanggal dan filter kapal,
+masuk total biaya serta estimasi laba per kapal, tetapi tidak masuk kolom biaya
+atau laba baris pelayaran. Halaman laporan menampilkan tabel perawatan terpisah
+dan menjelaskan perlakuan ini.
+
+**Konsekuensi:** Laba per pelayaran hanya memuat BBM dan biaya lain yang melekat
+pada trip. Laba per kapal dan laba total mencerminkan seluruh biaya operasional
+pada periode. Tidak ada perubahan schema atau migrasi.
+
+---
+
+## D-041 — Filter laporan memakai tanggal WIB dan agregasi server-side
+
+**Tanggal:** 2026-10-26
+**Status:** Diterapkan
+
+**Konteks:** Halaman laporan perlu rentang tanggal yang mudah dipakai, aman
+terhadap parameter URL yang tidak valid, dan grafik yang tetap ringan di client.
+Data tanggal pelayaran disimpan sebagai `date` tanpa waktu.
+
+**Keputusan:** Filter laporan memakai tanggal inklusif `YYYY-MM-DD` dengan zona
+WIB, default 30 hari terakhir, serta preset 7 hari, 30 hari, bulan ini, dan bulan
+lalu. Parameter URL divalidasi Zod dan nilai tidak valid kembali ke default.
+Rentang terbalik ditolak dengan pesan yang terlihat. Agregasi, pengelompokan
+kapal/pelayaran, dan pengisian hari kosong dilakukan di
+`src/features/reports/rules.ts`; query Prisma berada di server dan Recharts hanya
+menerima data siap tampil.
+
+**Konsekuensi:** Grafik tidak mengakses database dan aturan laporan dapat diuji
+tanpa browser. Belum ada ekspor CSV atau pagination; keduanya dapat ditambahkan
+tanpa mengubah model data bila dibutuhkan pada fase berikutnya.

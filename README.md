@@ -4,7 +4,7 @@ Sistem internal untuk operasional, biaya, dan laporan speedboat rute Makarti
 Jaya–Palembang. Aplikasi ini **bukan sistem e-tiket**: tidak ada pemesanan,
 pembayaran, atau akun penumpang.
 
-Status saat ini: **Fase 7 — Perawatan kapal selesai**.
+Status saat ini: **Fase 8 — Dashboard dan laporan selesai**.
 
 ## Ruang lingkup
 
@@ -24,7 +24,7 @@ Status saat ini: **Fase 7 — Perawatan kapal selesai**.
 | Database    | PostgreSQL 16, Prisma 6.19.3 + Prisma Migrate |
 | Validasi    | Zod                                           |
 | Auth        | Cookie httpOnly bertanda tangan + bcrypt      |
-| Grafik      | Recharts (Fase 8)                             |
+| Grafik      | Recharts                                      |
 | Test        | Vitest + Playwright                           |
 | Lint/format | ESLint + Prettier                             |
 
@@ -237,6 +237,30 @@ Halaman master data hanya dapat dibuka oleh Owner:
   Status `aktif`/`perawatan` tetap dikelola dari menu Kapal agar tidak
   bertentangan dengan ketersediaan kapal untuk pelayaran.
 
+## Dasbor dan laporan
+
+- `/owner` menampilkan ringkasan 30 hari terakhir: penumpang, estimasi
+  pendapatan, total biaya, estimasi laba bersih, tren harian, komposisi biaya,
+  dan performa kapal. Tautan status operasional mengarah ke antrean verifikasi
+  atau halaman pelayaran.
+- `/owner/reports` menyediakan filter tanggal inklusif dan kapal, preset 7 hari,
+  30 hari, bulan ini, dan bulan lalu, ringkasan KPI, grafik Recharts, rincian per
+  kapal, rincian pelayaran, serta catatan perawatan pada periode tersebut.
+- Kedua halaman hanya menghitung trip berstatus `terverifikasi`. Trip yang masih
+  menunggu atau dikembalikan ditampilkan sebagai peringatan agar Owner tahu ada
+  data yang belum masuk laporan.
+- Pendapatan dan laba bersih diberi label estimasi karena berasal dari tarif
+  rute saat laporan ABK disimpan. Biaya BBM dan biaya lain hanya menghitung
+  pengeluaran aktif; perawatan dihitung pada tanggal catatannya.
+- Biaya perawatan masuk total biaya dan laba per kapal, tetapi tidak
+  dialokasikan ke baris pelayaran. Hal ini menjaga agar satu catatan perawatan
+  tidak terhitung ganda ketika ditautkan ke trip.
+- Agregasi laporan berada di `src/features/reports/rules.ts` dan dapat diuji
+  tanpa database. Data dibaca di server, sedangkan Recharts hanya menerima data
+  siap tampil dari komponen client.
+- Fase ini tidak menambah tabel atau migrasi baru; laporan memakai data
+  pelayaran, pengeluaran, pendapatan, dan perawatan yang sudah ada.
+
 ## Struktur folder
 
 ```
@@ -329,7 +353,7 @@ menginput data penumpang dan pengeluaran.
 | 5    | Pengeluaran dan foto nota   | Selesai |
 | 6    | Verifikasi                  | Selesai |
 | 7    | Perawatan                   | Selesai |
-| 8    | Dashboard dan laporan       | Belum   |
+| 8    | Dashboard dan laporan       | Selesai |
 | 9    | Prediksi                    | Belum   |
 | 10   | Pengerasan dan serah terima | Belum   |
 

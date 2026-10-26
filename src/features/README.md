@@ -20,10 +20,10 @@ Folder fitur saat ini:
 - `revenue` — perhitungan pendapatan yang diisolasi
 - `verification` — antrean, aturan, dan aksi verifikasi Owner
 - `maintenance` — riwayat servis, biaya, tautan trip, dan filter perawatan
+- `reports` — agregasi laporan, filter periode/kapal, dan data grafik Recharts
 
 Rencana folder berikutnya:
 
-- `reports`
 - `predictions`
 
 Aturan:
