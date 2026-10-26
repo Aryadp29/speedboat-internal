@@ -16,10 +16,11 @@ Folder fitur saat ini:
 - `users`
 - `master-data`
 - `voyages` — termasuk pelayaran harian, trip, penugasan, dan laporan sopir
+- `expenses` — penumpang, BBM, pengeluaran, foto nota, dan penyajian nota
+- `revenue` — perhitungan pendapatan yang diisolasi
 
 Rencana folder berikutnya:
 
-- `expenses` — penumpang, BBM, pengeluaran, dan foto nota
 - `verification`
 - `maintenance`
 - `reports`
