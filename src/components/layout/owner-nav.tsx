@@ -10,6 +10,7 @@ import {
   MapPin,
   Ship,
   Users,
+  Wrench,
 } from 'lucide-react';
 
 import { cn } from 'cn';
@@ -24,6 +25,7 @@ const navGroups = [
     items: [
       { href: '/owner/voyages', label: 'Pelayaran', icon: CalendarDays },
       { href: '/owner/verifications', label: 'Verifikasi', icon: ClipboardCheck },
+      { href: '/owner/maintenance', label: 'Perawatan', icon: Wrench },
     ],
   },
   {

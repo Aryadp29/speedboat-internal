@@ -19,10 +19,10 @@ Folder fitur saat ini:
 - `expenses` — penumpang, BBM, pengeluaran, foto nota, dan penyajian nota
 - `revenue` — perhitungan pendapatan yang diisolasi
 - `verification` — antrean, aturan, dan aksi verifikasi Owner
+- `maintenance` — riwayat servis, biaya, tautan trip, dan filter perawatan
 
 Rencana folder berikutnya:
 
-- `maintenance`
 - `reports`
 - `predictions`
 

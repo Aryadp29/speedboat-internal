@@ -676,3 +676,69 @@ tindakan.
 **Konsekuensi:** Antrean hanya berfungsi sebagai daftar kerja, bukan tempat
 verifikasi massal. Trip yang dikembalikan keluar dari antrean sampai pekerja
 menyimpan perbaikan.
+
+---
+
+## D-036 — Riwayat perawatan adalah catatan biaya yang dapat dikoreksi
+
+**Tanggal:** 2026-10-26
+**Status:** Diterapkan
+
+**Konteks:** Tabel `maintenance_records` sudah tersedia sejak migrasi awal,
+tetapi belum ada alur untuk mencatat servis dan biaya perawatan. Data ini
+menyangkut biaya operasional, sehingga kesalahan input harus dapat diperbaiki
+tanpa menghilangkan jejak.
+
+**Keputusan:** Perawatan dikelola dalam modul `maintenance` dengan halaman
+Owner `/owner/maintenance`, form tambah, dan form ubah. Field yang dipakai
+adalah kapal, tanggal, jenis perawatan, biaya bilangan bulat, keterangan
+opsional, dan trip sumber opsional. Catatan tidak dapat dihapus; koreksi
+dilakukan melalui form ubah dan dicatat sebagai `maintenance.create` atau
+`maintenance.update` pada `audit_logs`. Tidak ada perubahan schema atau migrasi
+baru karena tabel sudah ada.
+
+**Konsekuensi:** Riwayat biaya perawatan tetap tersedia untuk laporan Fase 8.
+Penghapusan data perawatan hanya dapat dilakukan lewat pembersihan data
+dummy/test, bukan dari UI operasional.
+
+---
+
+## D-037 — Tautan trip sumber diverifikasi terhadap kapal, status kapal tetap terpisah
+
+**Tanggal:** 2026-10-26
+**Status:** Diterapkan
+
+**Konteks:** Kendala trip merupakan sumber informasi perawatan yang penting.
+Tabel perawatan memiliki `source_trip_id`, sedangkan status kapal
+`aktif`/`perawatan` sudah dikelola di master data.
+
+**Keputusan:** Catatan perawatan dapat ditautkan ke trip. Di detail pelayaran,
+trip dengan kendala menampilkan tombol "Catat perawatan" yang membawa kapal dan
+trip sumber ke form. Service menolak tautan bila trip tidak ditemukan atau
+berasal dari kapal yang berbeda. Catatan perawatan tidak mengubah status kapal
+secara otomatis; status operasional tetap diubah Owner dari menu Kapal.
+
+**Konsekuensi:** Riwayat perawatan dan ketersediaan kapal tidak saling
+bertentangan. Owner dapat menandai kapal `perawatan` sebelum atau sesudah
+servis tanpa memaksa setiap catatan biaya mengubah status operasional.
+
+---
+
+## D-038 — Tanggal perawatan tidak boleh di masa depan dan daftar memakai filter
+
+**Tanggal:** 2026-10-26
+**Status:** Diterapkan
+
+**Konteks:** Catatan perawatan mewakili biaya yang sudah terjadi. Tanggal masa
+depan akan membuat total biaya terlihat seolah-olah sudah dikeluarkan. Jumlah
+catatan juga akan bertambah setiap bulan.
+
+**Keputusan:** Service menolak tanggal perawatan setelah tanggal WIB hari ini.
+Tanggal disimpan sebagai `date` tanpa waktu. Halaman riwayat menyediakan filter
+kapal serta rentang tanggal inklusif (`gte` dan `lte`), dan ringkasan mengikuti
+hasil filter. Belum ada pagination; bila volume data bertambah besar, pagination
+dapat ditambahkan pada fase laporan tanpa mengubah model data.
+
+**Konsekuensi:** Perawatan yang direncanakan untuk masa depan tidak dicatat
+sebagai biaya. Owner memakai status kapal `perawatan` untuk menandai rencana
+operasional, lalu mencatat biaya setelah pekerjaan dilakukan.

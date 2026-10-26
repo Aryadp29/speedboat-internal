@@ -4,7 +4,7 @@ Sistem internal untuk operasional, biaya, dan laporan speedboat rute Makarti
 Jaya–Palembang. Aplikasi ini **bukan sistem e-tiket**: tidak ada pemesanan,
 pembayaran, atau akun penumpang.
 
-Status saat ini: **Fase 6 — Verifikasi laporan selesai**.
+Status saat ini: **Fase 7 — Perawatan kapal selesai**.
 
 ## Ruang lingkup
 
@@ -219,6 +219,24 @@ Halaman master data hanya dapat dibuka oleh Owner:
 - Verifikasi dan pengembalian dicatat sebagai `trip.verify` dan `trip.return`
   pada `audit_logs`.
 
+## Perawatan kapal
+
+- `/owner/maintenance` menampilkan riwayat perawatan semua kapal, dengan filter
+  kapal dan rentang tanggal. Ringkasan menunjukkan jumlah catatan, total biaya
+  yang tampil, dan jumlah kapal berstatus `perawatan`.
+- Owner menambahkan catatan berisi tanggal perawatan, kapal, jenis pekerjaan,
+  biaya, dan keterangan opsional. Tanggal tidak boleh melewati hari ini karena
+  catatan mewakili biaya yang sudah terjadi.
+- Catatan dapat ditautkan ke trip yang memiliki kendala. Tombol "Catat
+  perawatan" pada detail pelayaran membawa kapal dan trip sumber ke form, dan
+  service memastikan trip sumber berasal dari kapal yang dipilih.
+- Catatan perawatan dapat dikoreksi, tetapi tidak dihapus permanen. Setiap
+  pembuatan dan perubahan dicatat sebagai `maintenance.create` dan
+  `maintenance.update` pada `audit_logs`.
+- Mencatat riwayat perawatan tidak otomatis mengubah status operasional kapal.
+  Status `aktif`/`perawatan` tetap dikelola dari menu Kapal agar tidak
+  bertentangan dengan ketersediaan kapal untuk pelayaran.
+
 ## Struktur folder
 
 ```
@@ -289,11 +307,11 @@ lingkungan nyata.
 
 ## Role
 
-| Role  | Ringkasan akses                                                |
-| ----- | -------------------------------------------------------------- |
-| Owner | Akses penuh, kelola user dan master data, verifikasi, laporan  |
-| Sopir | Hanya pelayaran yang ditugaskan; isi jam dan kendala           |
-| ABK   | Hanya pelayaran yang ditugaskan; isi penumpang dan pengeluaran |
+| Role  | Ringkasan akses                                                          |
+| ----- | ------------------------------------------------------------------------ |
+| Owner | Akses penuh, kelola user dan master data, verifikasi, perawatan, laporan |
+| Sopir | Hanya pelayaran yang ditugaskan; isi jam dan kendala                     |
+| ABK   | Hanya pelayaran yang ditugaskan; isi penumpang dan pengeluaran           |
 
 Pemeriksaan akses wajib dilakukan di server, bukan hanya menyembunyikan menu.
 Hanya ABK dengan `is_recorder = true` pada pelayaran tersebut yang boleh
@@ -310,7 +328,7 @@ menginput data penumpang dan pengeluaran.
 | 4    | Pelayaran dan trip          | Selesai |
 | 5    | Pengeluaran dan foto nota   | Selesai |
 | 6    | Verifikasi                  | Selesai |
-| 7    | Perawatan                   | Belum   |
+| 7    | Perawatan                   | Selesai |
 | 8    | Dashboard dan laporan       | Belum   |
 | 9    | Prediksi                    | Belum   |
 | 10   | Pengerasan dan serah terima | Belum   |
@@ -324,8 +342,8 @@ Setiap fase berhenti untuk konfirmasi sebelum fase berikutnya.
 - Password di-hash dengan bcrypt; tidak pernah disimpan dalam teks biasa.
 - Rahasia hanya di `.env`; `.env.example` tidak berisi nilai asli.
 - Upload dibatasi tipe dan ukuran, disimpan di luar `public/`.
-- Aksi penting dicatat ke `audit_logs`, termasuk verifikasi dan pengembalian
-  trip.
+- Aksi penting dicatat ke `audit_logs`, termasuk verifikasi, pengembalian trip,
+  dan perubahan catatan perawatan.
 - Foto nota divalidasi dari signature berkas, disimpan dengan nama acak di luar
   `public/`, dan hanya disajikan lewat route yang memeriksa sesi serta
   kepemilikan pelayaran.

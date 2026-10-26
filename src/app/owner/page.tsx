@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 import Link from 'next/link';
-import { CalendarDays, Database, LockKeyhole, ShieldCheck } from 'lucide-react';
+import { CalendarDays, Database, LockKeyhole, ShieldCheck, Wrench } from 'lucide-react';
 
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -21,10 +21,10 @@ const foundationCards = [
       'Area owner hanya dapat dibuka oleh akun Owner. Role lain diarahkan kembali ke area masing-masing.',
   },
   {
-    icon: ShieldCheck,
-    title: 'Sesi aman',
+    icon: Wrench,
+    title: 'Perawatan kapal',
     description:
-      'Sesi disimpan pada cookie httpOnly bertanda tangan. Akun nonaktif langsung kehilangan akses.',
+      'Catat servis dan biaya perawatan per kapal, termasuk catatan yang berasal dari kendala trip.',
   },
   {
     icon: Database,
@@ -48,14 +48,14 @@ export default async function OwnerDashboardPage() {
       <div>
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant="success">Sesi aktif</Badge>
-          <Badge variant="secondary">Fase 6 — Verifikasi</Badge>
+          <Badge variant="secondary">Fase 7 — Perawatan</Badge>
         </div>
         <h1 className="mt-3 text-2xl font-semibold tracking-tight md:text-3xl">
           Selamat datang, {user.name}
         </h1>
         <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          Pelayaran harian dibuat otomatis dari jadwal. Setelah Sopir dan ABK melengkapi laporan,
-          periksa trip di antrean verifikasi lalu verifikasi atau kembalikan dengan catatan.
+          Pelayaran harian dibuat otomatis dari jadwal. Setelah laporan lengkap, verifikasi trip di
+          antrean verifikasi. Catat servis dan biaya perawatan kapal dari menu Perawatan.
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
           <Button asChild className="h-10">
@@ -68,6 +68,12 @@ export default async function OwnerDashboardPage() {
             <Link href="/owner/verifications">
               <ShieldCheck aria-hidden="true" />
               Buka antrean verifikasi
+            </Link>
+          </Button>
+          <Button asChild variant="outline" className="h-10">
+            <Link href="/owner/maintenance/new">
+              <Wrench aria-hidden="true" />
+              Catat perawatan
             </Link>
           </Button>
         </div>
