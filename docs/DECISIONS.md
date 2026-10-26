@@ -79,16 +79,18 @@ pengembangan saat ini memakai Node 24.18.1 dan npm 11.16.0.
 ## D-006 — Prisma 6 dan PostgreSQL
 
 **Tanggal:** 2026-10-26
-**Status:** Direncanakan untuk Fase 1
+**Status:** Diterapkan
 
 **Keputusan:** Memakai PostgreSQL dengan Prisma Migrate. Versi Prisma yang
-dipilih adalah 6.x untuk kestabilan pola yang sudah matang. Prisma 7 belum
+dipilih adalah 6.19.3 untuk kestabilan pola yang sudah matang. Prisma 7 belum
 dipakai karena memerlukan driver adapter tambahan dan menambah kompleksitas
 konfigurasi awal.
 
-**Konsekuensi:** PostgreSQL harus tersedia sebelum Fase 1 dijalankan. Mesin
-pengembangan saat ini belum memiliki PostgreSQL, Docker, atau `psql`; ini
-menjadi penghalang Fase 1 dan perlu diselesaikan lebih dulu.
+**Konsekuensi:** Database menggunakan PostgreSQL 16. Pada mesin pengembangan,
+PostgreSQL dijalankan sebagai cluster lokal lewat `embedded-postgres`
+(lihat D-015); produksi tetap memakai PostgreSQL standar. Prisma 6.19.3
+memunculkan peringatan konfigurasi `package.json#prisma` yang akan berubah di
+Prisma 7, serta advisory keamanan dev-only yang dicatat di D-016.
 
 ---
 
@@ -166,7 +168,7 @@ tersebut, bukan zona waktu server.
 ## D-012 — Data dummy terpisah dan dapat dihapus
 
 **Tanggal:** 2026-10-26
-**Status:** Direncanakan untuk Fase 1
+**Status:** Diterapkan
 
 **Keputusan:** Semua data operasional dummy ditandai `is_dummy = true` dan
 disediakan perintah khusus untuk menghapusnya.
@@ -176,18 +178,21 @@ ikut terhapus.
 
 ---
 
-## D-013 — Git belum tersedia di mesin pengembangan
+## D-013 — Git dipasang dan repositori diinisialisasi
 
 **Tanggal:** 2026-10-26
-**Status:** Penghalang proses
+**Status:** Selesai
 
 **Konteks:** Perintah `git`, `docker`, dan `psql` tidak ditemukan di lingkungan
-pengembangan.
+pengembangan saat Fase 0 selesai.
 
-**Dampak:** Aturan commit kecil dan sering belum dapat dijalankan. Fase 0 tetap
-diselesaikan, tetapi commit baru dapat dilakukan setelah Git dipasang.
+**Tindakan:** Git 2.56.0.3 dipasang melalui `winget`. Repositori diinisialisasi
+di `speedboat-internal/` dan commit awal dibuat. Identitas Git lokal untuk
+proyek ini adalah `Capstone Developer <capstone@local>`.
 
-**Tindakan:** Meminta pengguna memasang Git (dan PostgreSQL untuk Fase 1).
+**Konsekuensi:** Commit kecil dan sering dapat dijalankan. Terminal yang sudah
+terbuka sebelum instalasi mungkin perlu dibuka ulang agar `git` tersedia di
+`PATH`. Identitas lokal dapat diganti dengan identitas tim bila diperlukan.
 
 ---
 
@@ -205,3 +210,83 @@ operasional yang berubah dan bergantung pada sesi pengguna.
 **Konsekuensi:** Halaman dirender dinamis sesuai kebutuhan tanpa kewajiban
 Suspense boundary untuk setiap akses data. Jika nanti ada halaman yang layak
 di-cache, caching dapat ditambahkan secara lokal.
+
+---
+
+## D-015 — PostgreSQL lokal lewat `embedded-postgres`
+
+**Tanggal:** 2026-10-26
+**Status:** Diterapkan, khusus development
+
+**Konteks:** Docker, `psql`, dan layanan PostgreSQL tidak tersedia di mesin
+pengembangan. Installer PostgreSQL resmi melalui `winget` gagal diunduh
+(HTTP 403). Fase 1 tetap memerlukan database sungguhan untuk migrasi dan seed.
+
+**Keputusan:** Memakai paket dev `embedded-postgres` versi `16.14.0-beta.17`
+(binari PostgreSQL 16.14) untuk menjalankan cluster lokal di `.pgdata`.
+Port, user, password, dan nama database dibaca dari `DATABASE_URL`. Inisialisasi
+memakai encoding UTF8, locale `C`, dan timezone server `Asia/Jakarta`. Perintah
+`npm run db:local` menjalankan cluster; Ctrl+C menghentikannya.
+
+**Konsekuensi:** Data lokal persisten di `.pgdata` dan diabaikan Git. Ini bukan
+pengganti PostgreSQL produksi: produksi tetap memakai server PostgreSQL standar
+dan `prisma migrate deploy`. Paket masih beta dan hanya menjadi dev dependency;
+jika PostgreSQL sistem tersedia, cukup arahkan `DATABASE_URL` ke server tersebut
+tanpa mengubah kode.
+
+---
+
+## D-016 — Advisory keamanan dev-only pada Prisma 6
+
+**Tanggal:** 2026-10-26
+**Status:** Diterima sementara, ditinjau ulang di Fase 10
+
+**Konteks:** `npm audit` melaporkan tiga temuan high dari `deepmerge-ts < 8`
+melalui `prisma -> @prisma/config`. Perbaikan otomatis memaksa Prisma 7.10.1,
+yang merupakan perubahan mayor. `npm ls deepmerge-ts` menunjukkan paket hanya
+berada di bawah CLI `prisma` (dev dependency), bukan di jalur runtime aplikasi.
+
+**Keputusan:** Tetap memakai Prisma 6.19.3 sampai fase pengerasan. Tidak memakai
+override `deepmerge-ts` 8 karena kompatibilitasnya dengan `@prisma/config` 6
+belum diuji.
+
+**Konsekuensi:** Temuan ini wajib ditinjau ulang saat upgrade Prisma atau di
+Fase 10. Jangan menjalankan perintah Prisma terhadap input konfigurasi yang
+tidak tepercaya.
+
+---
+
+## D-017 — Asumsi data master awal
+
+**Tanggal:** 2026-10-26
+**Status:** Menunggu konfirmasi owner
+
+**Keputusan:** Seed awal memakai nama kapal "Speedboat Makarti 01" sampai "04",
+kapasitas 32 penumpang, dan tanggal dokumen 2027–2028. Kapal 04 berstatus
+`perawatan`. Ada dua rute pulang-pergi dengan tarif sementara Rp 100.000.
+Jadwal voyage 1 adalah 06:00/12:00 dan voyage 2 adalah 08:00/15:00.
+
+Akun development: `owner1`/`owner2`, `sopir1`/`sopir2`, dan `abk1`–`abk4`
+dengan password contoh `owner123`, `sopir123`, dan `abk123`.
+
+**Konsekuensi:** Nama kapal, kapasitas, tarif, tanggal dokumen, dan akun harus
+diganti dengan data nyata sebelum dipakai di lingkungan sebenarnya. Password
+contoh hanya untuk development dan wajib diganti.
+
+---
+
+## D-018 — Representasi tanggal dan waktu
+
+**Tanggal:** 2026-10-26
+**Status:** Diterapkan
+
+**Keputusan:** Kolom `date` disimpan sebagai PostgreSQL `date` dan
+direpresentasikan sebagai `Date` UTC tengah malam. Helper `parseDateOnly` dan
+`formatDateOnly` mencegah pergeseran hari. Timestamp memakai `timestamptz`.
+Waktu aktual WIB dibentuk dengan `combineWibDateAndTime` (offset tetap +7, tanpa
+daylight saving). Tanggal "hari ini" dihitung memakai `Intl` pada zona
+`Asia/Jakarta`.
+
+**Konsekuensi:** Jangan memakai `new Date('YYYY-MM-DD')` atau
+`toLocaleDateString` tanpa `timeZone` untuk data operasional. Semua tampilan
+waktu memakai WIB.

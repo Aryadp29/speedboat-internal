@@ -4,7 +4,7 @@ Sistem internal untuk operasional, biaya, dan laporan speedboat rute Makarti
 Jaya–Palembang. Aplikasi ini **bukan sistem e-tiket**: tidak ada pemesanan,
 pembayaran, atau akun penumpang.
 
-Status saat ini: **Fase 0 — Fondasi selesai**.
+Status saat ini: **Fase 1 — Database dan seed selesai**.
 
 ## Ruang lingkup
 
@@ -16,17 +16,17 @@ Status saat ini: **Fase 0 — Fondasi selesai**.
 
 ## Teknologi
 
-| Lapisan     | Pilihan                              |
-| ----------- | ------------------------------------ |
-| Framework   | Next.js 16 (App Router), React 19    |
-| Bahasa      | TypeScript strict                    |
-| UI          | Tailwind CSS v4, shadcn/ui (Radix)   |
-| Database    | PostgreSQL + Prisma Migrate (Fase 1) |
-| Validasi    | Zod                                  |
-| Auth        | Cookie httpOnly + bcrypt (Fase 2)    |
-| Grafik      | Recharts (Fase 8)                    |
-| Test        | Vitest + Playwright                  |
-| Lint/format | ESLint + Prettier                    |
+| Lapisan     | Pilihan                                       |
+| ----------- | --------------------------------------------- |
+| Framework   | Next.js 16 (App Router), React 19             |
+| Bahasa      | TypeScript strict                             |
+| UI          | Tailwind CSS v4, shadcn/ui (Radix)            |
+| Database    | PostgreSQL 16, Prisma 6.19.3 + Prisma Migrate |
+| Validasi    | Zod                                           |
+| Auth        | Cookie httpOnly + bcrypt (Fase 2)             |
+| Grafik      | Recharts (Fase 8)                             |
+| Test        | Vitest + Playwright                           |
+| Lint/format | ESLint + Prettier                             |
 
 Keputusan teknis lengkap ada di [`docs/DECISIONS.md`](docs/DECISIONS.md).
 
@@ -34,43 +34,69 @@ Keputusan teknis lengkap ada di [`docs/DECISIONS.md`](docs/DECISIONS.md).
 
 - Node.js **20.9 atau lebih baru** (mesin ini: 24.18.1).
 - npm (mesin ini: 11.16.0).
-- PostgreSQL 16+ untuk Fase 1 dan seterusnya.
-- Git untuk version control.
+- Git.
+- PostgreSQL 16+ untuk produksi. Untuk development, proyek menyediakan
+  PostgreSQL lokal lewat `embedded-postgres`; Docker tidak diperlukan.
 - Browser Chromium untuk Playwright (unduh manual, lihat bawah).
-
-> Mesin pengembangan saat ini belum memiliki Git, PostgreSQL, Docker, dan
-> `psql`. Fase 0 tidak membutuhkannya, tetapi Fase 1 tidak dapat dijalankan
-> sebelum PostgreSQL tersedia.
 
 ## Menjalankan proyek
 
 ```bash
 npm install
 cp .env.example .env
+```
+
+Isi `AUTH_SECRET` dengan nilai acak yang panjang. `DATABASE_URL` default sudah
+cocok dengan database lokal yang dijalankan proyek.
+
+Jalankan database lokal di terminal pertama:
+
+```bash
+npm run db:local
+```
+
+Di terminal kedua, siapkan skema dan data:
+
+```bash
+npm run db:migrate
+npm run db:seed
+npm run db:seed:dummy
 npm run dev
 ```
 
 Buka <http://localhost:3000>.
 
-Pada Fase 0 belum ada koneksi database. Variabel `DATABASE_URL` baru dipakai
-mulai Fase 1.
+Pada Windows PowerShell, gunakan `Copy-Item .env.example .env` sebagai
+pengganti `cp`. Database lokal ditulis ke `.pgdata/` (diabaikan Git). Tekan
+Ctrl+C di terminal database untuk menghentikannya.
+
+Untuk produksi, gunakan server PostgreSQL biasa, jalankan
+`npx prisma migrate deploy`, lalu `npm run build && npm start`. Jangan memakai
+cluster `embedded-postgres` untuk produksi.
 
 ## Script
 
-| Perintah               | Fungsi                         |
-| ---------------------- | ------------------------------ |
-| `npm run dev`          | Menjalankan development server |
-| `npm run build`        | Build produksi                 |
-| `npm start`            | Menjalankan hasil build        |
-| `npm run lint`         | ESLint                         |
-| `npm run lint:fix`     | ESLint dengan auto-fix         |
-| `npm run format`       | Prettier (menulis)             |
-| `npm run format:check` | Prettier (memeriksa)           |
-| `npm run typecheck`    | TypeScript tanpa emit          |
-| `npm run test`         | Unit test Vitest               |
-| `npm run test:watch`   | Vitest mode watch              |
-| `npm run test:e2e`     | Playwright                     |
-| `npm run check`        | lint + typecheck + unit test   |
+| Perintah                 | Fungsi                                   |
+| ------------------------ | ---------------------------------------- |
+| `npm run dev`            | Menjalankan development server           |
+| `npm run build`          | Build produksi                           |
+| `npm start`              | Menjalankan hasil build                  |
+| `npm run lint`           | ESLint                                   |
+| `npm run lint:fix`       | ESLint dengan auto-fix                   |
+| `npm run format`         | Prettier (menulis)                       |
+| `npm run format:check`   | Prettier (memeriksa)                     |
+| `npm run typecheck`      | TypeScript tanpa emit                    |
+| `npm run test`           | Unit test Vitest                         |
+| `npm run test:watch`     | Vitest mode watch                        |
+| `npm run test:e2e`       | Playwright                               |
+| `npm run check`          | lint + typecheck + unit test             |
+| `npm run db:local`       | Menjalankan PostgreSQL lokal development |
+| `npm run db:generate`    | Menghasilkan Prisma Client               |
+| `npm run db:migrate`     | Membuat/menerapkan migrasi development   |
+| `npm run db:seed`        | Seed data master dan akun development    |
+| `npm run db:seed:dummy`  | Seed data operasional dummy 56 hari      |
+| `npm run db:clean:dummy` | Menghapus semua data operasional dummy   |
+| `npm run db:studio`      | Prisma Studio                            |
 
 Untuk Playwright, unduh browser sekali:
 
@@ -90,16 +116,22 @@ speedboat-internal/
 │   │   └── shared/          # komponen lintas fitur
 │   ├── features/            # fitur terpisah (service, schema, UI)
 │   ├── hooks/               # hook client
-│   ├── lib/                 # utilitas murni (format, konstanta)
+│   ├── lib/                 # utilitas murni (format, tanggal, konstanta)
 │   └── server/              # kode khusus server (db, auth, audit)
+├── prisma/
+│   ├── schema.prisma
+│   ├── migrations/
+│   └── seed*.ts             # seed master, dummy, dan pembersih dummy
+├── scripts/
+│   └── local-db.ts          # PostgreSQL lokal development
 ├── tests/
 │   ├── unit/                # Vitest
 │   └── e2e/                 # Playwright
 ├── storage/receipts/        # foto nota, di luar public
 ├── docs/
 │   └── DECISIONS.md
-├── prisma/                  # Fase 1
-└── .env.example
+├── .env.example
+└── .pgdata/                 # data PostgreSQL lokal, diabaikan Git
 ```
 
 Aturan arsitektur:
@@ -108,6 +140,37 @@ Aturan arsitektur:
 - Pemeriksaan role dan kepemilikan dilakukan di server.
 - Komponen client tidak mengimpor Prisma.
 - Data operasional tidak dihapus permanen; gunakan status/nonaktif.
+- Data dummy hanya dihapus lewat `npm run db:clean:dummy`.
+
+## Data seed
+
+Seed master membuat:
+
+- 8 akun development: 2 owner, 2 sopir, 4 ABK.
+- 4 kapal; kapal 04 berstatus `perawatan`.
+- 2 rute pulang-pergi dengan tarif sementara Rp 100.000.
+- 4 jadwal: voyage 1 pukul 06:00/12:00, voyage 2 pukul 08:00/15:00.
+
+Seed dummy membuat data 56 hari terakhir (sampai kemarin): 112 pelayaran,
+224 trip, 293 pengeluaran, 223 pendapatan, dan 10 catatan perawatan. Pola
+penumpang membedakan hari kerja/akhir pekan dan jadwal 06:00/08:00. Semua baris
+operasional dummy memiliki `is_dummy = true`.
+
+### Akun development
+
+| Username | Password | Role  |
+| -------- | -------- | ----- |
+| owner1   | owner123 | Owner |
+| owner2   | owner123 | Owner |
+| sopir1   | sopir123 | Sopir |
+| sopir2   | sopir123 | Sopir |
+| abk1     | abk123   | ABK   |
+| abk2     | abk123   | ABK   |
+| abk3     | abk123   | ABK   |
+| abk4     | abk123   | ABK   |
+
+Password tersebut **hanya untuk development**. Ganti sebelum dipakai di
+lingkungan nyata.
 
 ## Role
 
@@ -118,13 +181,15 @@ Aturan arsitektur:
 | ABK   | Hanya pelayaran yang ditugaskan; isi penumpang dan pengeluaran |
 
 Pemeriksaan akses wajib dilakukan di server, bukan hanya menyembunyikan menu.
+Hanya ABK dengan `is_recorder = true` pada pelayaran tersebut yang boleh
+menginput data penumpang dan pengeluaran.
 
 ## Fase
 
 | Fase | Cakupan                     | Status  |
 | ---- | --------------------------- | ------- |
 | 0    | Fondasi proyek              | Selesai |
-| 1    | Database dan seed           | Belum   |
+| 1    | Database dan seed           | Selesai |
 | 2    | Autentikasi dan role        | Belum   |
 | 3    | Master data                 | Belum   |
 | 4    | Pelayaran dan trip          | Belum   |
@@ -141,11 +206,20 @@ Setiap fase berhenti untuk konfirmasi sebelum fase berikutnya.
 
 - Semua input divalidasi dengan Zod di klien dan server.
 - Akses data diperiksa berdasarkan role dan kepemilikan.
-- Password tidak pernah disimpan dalam bentuk teks biasa.
+- Password di-hash dengan bcrypt; tidak pernah disimpan dalam teks biasa.
 - Rahasia hanya di `.env`; `.env.example` tidak berisi nilai asli.
 - Upload dibatasi tipe dan ukuran, disimpan di luar `public/`.
 - Aksi penting dicatat ke `audit_logs`.
+- Login rate limiting ditambahkan pada Fase 2.
 - Backup database dan prosedur restore didokumentasikan pada Fase 10.
+
+## Catatan Prisma
+
+Prisma 6.19.3 masih memakai konfigurasi seed di `package.json`, sehingga CLI
+menampilkan peringatan deprecation untuk Prisma 7. Ada advisory keamanan
+dev-only pada rantai dependensi CLI; lihat D-016 di
+[`docs/DECISIONS.md`](docs/DECISIONS.md). Rencana upgrade Prisma ditinjau pada
+Fase 10.
 
 ## Lisensi
 
