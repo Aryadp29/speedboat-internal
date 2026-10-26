@@ -113,14 +113,14 @@ model Voyage {
   id           String   @id @default(cuid())
   date         DateTime @db.Date
   voyageNumber Int      @map("voyage_number")
-  vesselId     String   @map("vessel_id")
-  driverId     String   @map("driver_id")
+  vesselId     String?  @map("vessel_id")
+  driverId     String?  @map("driver_id")
   isDummy      Boolean  @default(false) @map("is_dummy")
   createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
 
-  vessel Vessel       @relation(fields: [vesselId], references: [id])
-  driver User         @relation("VoyageDriver", fields: [driverId], references: [id])
+  vessel Vessel?      @relation(fields: [vesselId], references: [id])
+  driver User?        @relation("VoyageDriver", fields: [driverId], references: [id])
   crew   VoyageCrew[]
   trips  Trip[]
 

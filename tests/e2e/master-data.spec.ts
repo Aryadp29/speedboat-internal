@@ -179,14 +179,34 @@ test('owner dapat menambah rute, jadwal, lalu mengubah jam jadwal', async ({ pag
       });
       const scheduleIds = schedules.map((schedule) => schedule.id);
 
-      if (scheduleIds.length > 0) {
-        await prisma.auditLog.deleteMany({ where: { entityId: { in: scheduleIds } } });
-        await prisma.schedule.deleteMany({ where: { id: { in: scheduleIds } } });
-      }
+      const trips = await prisma.trip.findMany({
+        where: { scheduleId: { in: scheduleIds } },
+        select: { id: true, voyageId: true },
+      });
+      const tripIds = trips.map((trip) => trip.id);
+      const voyageIds = [...new Set(trips.map((trip) => trip.voyageId))];
 
-      await prisma.auditLog.deleteMany({ where: { entityId: routeId } });
-      await prisma.route.delete({ where: { id: routeId } }).catch((error) => {
-        console.warn('Failed to clean up test route', error);
+      await prisma.$transaction(async (tx) => {
+        await tx.auditLog.deleteMany({
+          where: {
+            entityId: {
+              in: [...(routeId ? [routeId] : []), ...scheduleIds, ...tripIds, ...voyageIds],
+            },
+          },
+        });
+        await tx.trip.deleteMany({ where: { id: { in: tripIds } } });
+
+        for (const voyageId of voyageIds) {
+          const remainingTrips = await tx.trip.count({ where: { voyageId } });
+
+          if (remainingTrips === 0) {
+            await tx.voyageCrew.deleteMany({ where: { voyageId } });
+            await tx.voyage.delete({ where: { id: voyageId } });
+          }
+        }
+
+        await tx.schedule.deleteMany({ where: { id: { in: scheduleIds } } });
+        await tx.route.delete({ where: { id: routeId } });
       });
     }
   }

@@ -3,6 +3,7 @@ export const WIB_UTC_OFFSET_HOURS = 7;
 
 const DATE_ONLY_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
 const TIME_PATTERN = /^([01]\d|2[0-3]):([0-5]\d)$/;
+const DATE_TIME_LOCAL_PATTERN = /^(\d{4})-(\d{2})-(\d{2})T([01]\d|2[0-3]):([0-5]\d)$/;
 
 /**
  * Creates a UTC-midnight Date from a `YYYY-MM-DD` string.
@@ -42,6 +43,17 @@ export function formatDateOnlyLong(date: Date): string {
     timeZone: 'UTC',
     day: 'numeric',
     month: 'short',
+    year: 'numeric',
+  }).format(date);
+}
+
+/** Formats a UTC-midnight Date with its weekday, for example `Senin, 26 Oktober 2026`. */
+export function formatDateOnlyFull(date: Date): string {
+  return new Intl.DateTimeFormat('id-ID', {
+    timeZone: 'UTC',
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
     year: 'numeric',
   }).format(date);
 }
@@ -106,6 +118,61 @@ export function combineWibDateAndTime(date: Date, time: string): Date {
 export function formatWibTime(date: Date): string {
   return new Intl.DateTimeFormat('en-GB', {
     timeZone: WIB_TIME_ZONE,
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  }).format(date);
+}
+
+/**
+ * Parses a browser `datetime-local` value as WIB.
+ * The input must use the `YYYY-MM-DDTHH:mm` format produced by the helper below.
+ */
+export function parseWibDateTimeLocal(value: string): Date {
+  const match = DATE_TIME_LOCAL_PATTERN.exec(value);
+
+  if (!match) {
+    throw new Error(`Tanggal dan jam tidak valid: ${value}`);
+  }
+
+  const date = parseDateOnly(`${match[1]}-${match[2]}-${match[3]}`);
+
+  return combineWibDateAndTime(date, `${match[4]}:${match[5]}`);
+}
+
+/** Formats an absolute Date as `YYYY-MM-DDTHH:mm` in WIB for datetime-local inputs. */
+export function formatWibDateTimeLocal(date: Date): string {
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: WIB_TIME_ZONE,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  }).formatToParts(date);
+
+  const values = new Map(parts.map((part) => [part.type, part.value]));
+  const year = values.get('year');
+  const month = values.get('month');
+  const day = values.get('day');
+  const hour = values.get('hour');
+  const minute = values.get('minute');
+
+  if (!year || !month || !day || !hour || !minute) {
+    throw new Error('Gagal memformat tanggal dan jam WIB');
+  }
+
+  return `${year}-${month}-${day}T${hour}:${minute}`;
+}
+
+/** Formats an absolute Date for display in WIB, for example `26 Okt 2026, 06.10`. */
+export function formatWibDateTime(date: Date): string {
+  return new Intl.DateTimeFormat('id-ID', {
+    timeZone: WIB_TIME_ZONE,
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
     hour: '2-digit',
     minute: '2-digit',
     hourCycle: 'h23',
