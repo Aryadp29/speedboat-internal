@@ -127,8 +127,8 @@ export default async function AbkDashboardPage() {
         </CardHeader>
         <CardContent>
           <p className="text-xs leading-relaxed text-muted-foreground">
-            Hanya ABK yang ditandai sebagai pencatat yang dapat mengisi penumpang dan pengeluaran.
-            Form pencatatan tersedia pada Fase 5.
+            Hanya ABK yang ditandai sebagai pencatat yang dapat mengisi penumpang, BBM, pengeluaran,
+            dan foto nota. Buka detail pelayaran untuk mulai mencatat.
           </p>
           <Button asChild variant="outline" className="mt-3 h-10 w-full">
             <Link href="/abk">Muat ulang tugas</Link>

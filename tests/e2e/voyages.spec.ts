@@ -258,7 +258,8 @@ test('ABK hanya dapat membuka pelayaran tempat ia ditugaskan', async ({ page }) 
     await page.goto(`/abk/voyages/${voyageId}`);
 
     await expect(page.getByText('Anda pencatat').first()).toBeVisible();
-    await expect(page.getByText(/Form penumpang, BBM, dan pengeluaran/)).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Simpan laporan ABK' }).first()).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Tambah pengeluaran' }).first()).toBeVisible();
     await expect(page.getByRole('button', { name: 'Simpan laporan trip' })).toHaveCount(0);
 
     const forbidden = await page.goto(`/abk/voyages/${otherVoyage.id}`);

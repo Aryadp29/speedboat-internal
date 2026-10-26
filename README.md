@@ -4,7 +4,7 @@ Sistem internal untuk operasional, biaya, dan laporan speedboat rute Makarti
 Jaya–Palembang. Aplikasi ini **bukan sistem e-tiket**: tidak ada pemesanan,
 pembayaran, atau akun penumpang.
 
-Status saat ini: **Fase 4 — Pelayaran dan trip selesai**.
+Status saat ini: **Fase 5 — Penumpang, BBM, pengeluaran, dan foto nota selesai**.
 
 ## Ruang lingkup
 
@@ -47,7 +47,9 @@ cp .env.example .env
 ```
 
 Isi `AUTH_SECRET` dengan nilai acak yang panjang. `DATABASE_URL` default sudah
-cocok dengan database lokal yang dijalankan proyek.
+cocok dengan database lokal yang dijalankan proyek. Foto nota disimpan di
+`UPLOAD_DIR` (default `./storage/receipts`) dan ukuran unggahannya dibatasi
+`MAX_UPLOAD_SIZE_MB`.
 
 Jalankan database lokal di terminal pertama:
 
@@ -161,16 +163,41 @@ Halaman master data hanya dapat dibuka oleh Owner:
 - Sopir membuka `/sopir` untuk melihat tugas hari ini. Pada setiap trip, Sopir
   mengisi jam berangkat aktual, jam tiba aktual, dan catatan kendala opsional.
   Waktu diisi dalam WIB dan waktu tiba harus setelah waktu berangkat.
-- ABK membuka `/abk` untuk melihat pelayaran tempat ia ditugaskan. Form
-  penumpang, BBM, dan pengeluaran baru tersedia pada Fase 5; hanya ABK pencatat
-  yang nantinya dapat mengisi.
+- ABK membuka `/abk` untuk melihat pelayaran tempat ia ditugaskan. Hanya ABK
+  pencatat yang melihat form input; ABK lain dapat melihat data yang sudah
+  tercatat.
+- ABK pencatat mengisi jumlah penumpang, volume dan biaya BBM, foto nota BBM,
+  serta dapat menambah pengeluaran lain beserta foto notanya.
 - Completeness trip: `belum` (belum ada isian), `sebagian` (baru sopir atau ABK),
   dan `lengkap` (sopir dan ABK sudah mengisi). Status warna: hijau untuk lengkap/
   terverifikasi, kuning untuk sebagian/menunggu, dan merah untuk dikembalikan.
 - Data trip yang sudah terverifikasi tidak dapat diubah. Laporan yang
-  dikembalikan dapat diperbaiki Sopir dan otomatis masuk kembali ke antrean
-  verifikasi.
-- Penugasan dan laporan sopir dicatat ke `audit_logs`.
+  dikembalikan dapat diperbaiki Sopir atau ABK pencatat dan otomatis masuk
+  kembali ke antrean verifikasi.
+- Penugasan, laporan sopir, laporan ABK, dan perubahan pengeluaran dicatat ke
+  `audit_logs`.
+
+## Pengeluaran dan foto nota
+
+- Setiap trip memiliki satu pengeluaran BBM aktif. Menyimpan ulang laporan ABK
+  memperbarui nominal BBM, bukan membuat baris baru.
+- Pengeluaran lain (misalnya biaya pelabuhan atau konsumsi kru) ditambahkan
+  sebagai baris terpisah. Pengeluaran yang salah dibatalkan dengan status
+  `voided_at`/`voided_by`, bukan dihapus permanen. Total hanya menghitung baris
+  aktif.
+- Foto nota wajib untuk BBM pertama dan setiap pengeluaran lain. Berkas diterima
+  bila isinya benar-benar JPEG, PNG, WebP, atau PDF, dengan ukuran maksimal dari
+  `MAX_UPLOAD_SIZE_MB`.
+- Berkas disimpan di luar `public/` dengan nama UUID dan disajikan melalui
+  `/api/receipts/[id]`. Owner, sopir pelayaran, dan ABK yang ditugaskan dapat
+  membuka nota; pengguna lain menerima 404.
+- Foto nota pengganti tidak menghapus berkas lama dari disk agar bukti
+  sebelumnya tidak hilang. Aplikasi hanya menampilkan referensi terbaru.
+- Menambah atau membatalkan pengeluaran tidak menandai ABK selesai; status
+  `crew_filled_at` baru diisi saat laporan penumpang dan BBM disimpan.
+- Estimasi pendapatan penumpang dihitung oleh modul terpisah
+  `src/features/revenue/calculate.ts` dan disimpan sebagai `Revenue` dengan
+  sumber `penumpang`. Nilai ini masih estimasi operasional.
 
 ## Struktur folder
 
@@ -261,7 +288,7 @@ menginput data penumpang dan pengeluaran.
 | 2    | Autentikasi dan role        | Selesai |
 | 3    | Master data                 | Selesai |
 | 4    | Pelayaran dan trip          | Selesai |
-| 5    | Pengeluaran dan foto nota   | Belum   |
+| 5    | Pengeluaran dan foto nota   | Selesai |
 | 6    | Verifikasi                  | Belum   |
 | 7    | Perawatan                   | Belum   |
 | 8    | Dashboard dan laporan       | Belum   |
@@ -278,6 +305,9 @@ Setiap fase berhenti untuk konfirmasi sebelum fase berikutnya.
 - Rahasia hanya di `.env`; `.env.example` tidak berisi nilai asli.
 - Upload dibatasi tipe dan ukuran, disimpan di luar `public/`.
 - Aksi penting dicatat ke `audit_logs`.
+- Foto nota divalidasi dari signature berkas, disimpan dengan nama acak di luar
+  `public/`, dan hanya disajikan lewat route yang memeriksa sesi serta
+  kepemilikan pelayaran.
 - Login rate limiting diterapkan pada Fase 2; penyimpanan masih in-memory.
 - Sesi bertanda tangan memakai `AUTH_SECRET`; role diperiksa ulang di server.
 - Backup database dan prosedur restore didokumentasikan pada Fase 10.

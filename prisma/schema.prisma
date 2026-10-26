@@ -57,6 +57,7 @@ model User {
   crewFilledTrips   Trip[]       @relation("TripCrewFiller")
   verifiedTrips     Trip[]       @relation("TripVerifier")
   expensesCreated   Expense[]    @relation("ExpenseCreator")
+  expensesVoided    Expense[]    @relation("ExpenseVoider")
   auditLogs         AuditLog[]
 
   @@map("users")
@@ -193,14 +194,17 @@ model Expense {
   description      String?     @db.Text
   receiptPhotoPath String?     @map("receipt_photo_path") @db.Text
   createdById      String      @map("created_by")
+  voidedById       String?     @map("voided_by")
+  voidedAt         DateTime?   @map("voided_at") @db.Timestamptz(3)
   isDummy          Boolean     @default(false) @map("is_dummy")
   createdAt        DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt        DateTime    @updatedAt @map("updated_at") @db.Timestamptz(3)
 
-  trip      Trip @relation(fields: [tripId], references: [id], onDelete: Cascade)
-  createdBy User @relation("ExpenseCreator", fields: [createdById], references: [id])
+  trip      Trip  @relation(fields: [tripId], references: [id], onDelete: Cascade)
+  createdBy User  @relation("ExpenseCreator", fields: [createdById], references: [id])
+  voidedBy  User? @relation("ExpenseVoider", fields: [voidedById], references: [id])
 
-  @@index([tripId])
+  @@index([tripId, voidedAt])
   @@map("expenses")
 }
 

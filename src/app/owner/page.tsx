@@ -48,14 +48,14 @@ export default async function OwnerDashboardPage() {
       <div>
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant="success">Sesi aktif</Badge>
-          <Badge variant="secondary">Fase 4 — Pelayaran</Badge>
+          <Badge variant="secondary">Fase 5 — Pencatatan</Badge>
         </div>
         <h1 className="mt-3 text-2xl font-semibold tracking-tight md:text-3xl">
           Selamat datang, {user.name}
         </h1>
         <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          Pelayaran harian sekarang dibuat otomatis dari jadwal. Gunakan menu Pelayaran untuk
-          menetapkan kapal, sopir, dan ABK sebelum trip diisi.
+          Pelayaran harian dibuat otomatis dari jadwal. Setelah penugasan, ABK pencatat dapat
+          mengisi penumpang, BBM, pengeluaran, dan foto nota dari area ABK.
         </p>
         <div className="mt-4">
           <Button asChild className="h-10">

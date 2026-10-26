@@ -112,7 +112,7 @@ mudah diaudit. Detail token dan masa berlaku session ditetapkan pada Fase 2.
 ## D-008 — Upload nota di luar folder publik
 
 **Tanggal:** 2026-10-26
-**Status:** Direncanakan untuk Fase 5
+**Status:** Diterapkan pada Fase 5 (lihat D-030)
 
 **Keputusan:** Foto nota disimpan di `storage/receipts/` (di luar `public/`).
 Akses dilakukan melalui route server yang memeriksa sesi dan kepemilikan.
@@ -126,7 +126,7 @@ Nama file diacak, tipe file dibatasi, dan ukuran maksimum diambil dari
 ## D-009 — Asumsi pendapatan sementara
 
 **Tanggal:** 2026-10-26
-**Status:** Diterapkan sebagai asumsi, belum dikonfirmasi owner
+**Status:** Diterapkan sebagai asumsi, belum dikonfirmasi owner (lihat D-032)
 
 **Keputusan:** Pendapatan per trip dihitung sebagai `passenger_count × fare`
 rute. Perhitungan diisolasi dalam modul tersendiri agar mudah diganti bila owner
@@ -514,3 +514,98 @@ Pemeriksaan kepemilikan sopir (`voyage.driver_id`) dilakukan di query service,
 bukan hanya di halaman. Kolom `crew_filled_at` baru diisi pada Fase 5, sehingga
 setelah Fase 4 laporan sopir menghasilkan status `sebagian` sampai data ABK
 tersedia.
+
+---
+
+## D-029 — Satu BBM aktif per trip dan pembatalan pengeluaran tanpa hapus
+
+**Tanggal:** 2026-10-26
+**Status:** Diterapkan
+
+**Konteks:** ABK pencatat perlu mengoreksi nominal BBM atau membatalkan
+pengeluaran lain yang salah tanpa membuat baris ganda. Data operasional juga
+tidak boleh dihapus permanen karena sudah menjadi bagian riwayat pelayaran.
+
+**Keputusan:** Laporan ABK memakai satu pengeluaran BBM aktif per trip; bila
+sudah ada, baris tersebut diperbarui, bukan ditambah. Pengeluaran lain dibuat
+sebagai baris terpisah bertipe `lainnya`. Koreksi pengeluaran lain memakai
+`voided_at` dan `voided_by`, bukan penghapusan. Hanya baris dengan
+`voided_at = null` yang dihitung pada total dan ditampilkan. Penambahan maupun
+pembatalan pengeluaran hanya boleh dilakukan oleh ABK pencatat pada trip yang
+belum `terverifikasi`; trip `dikembalikan` kembali ke `menunggu` setelah
+diperbaiki.
+
+**Konsekuensi:** Riwayat pengeluaran yang dibatalkan tetap tersimpan untuk
+audit. Penugasan tetap terkunci setelah pengeluaran pertama, meskipun kemudian
+dibatalkan. Foto nota lama yang diganti tidak dihapus dari disk agar bukti lama
+tidak hilang; hanya referensi terbaru yang dipakai aplikasi.
+
+---
+
+## D-030 — Foto nota divalidasi dari isi berkas dan disajikan lewat route ber-otorisasi
+
+**Tanggal:** 2026-10-26
+**Status:** Diterapkan
+
+**Konteks:** Foto nota adalah bukti pengeluaran. Berkas tidak boleh dapat diakses
+publik hanya karena diletakkan di `public/`, dan tipe berkas dari browser tidak
+dapat dipercaya.
+
+**Keputusan:** Berkas disimpan di `storage/receipts/` (di luar `public/`) dengan
+nama UUID dan ekstensi yang ditentukan dari signature berkas. Tipe yang diterima
+adalah JPEG, PNG, WebP, dan PDF. Ukuran maksimal dibaca dari
+`MAX_UPLOAD_SIZE_MB` (default 5 MB), dan batas body Server Action diatur 10 MB
+agar ada ruang untuk overhead multipart. Berkas disajikan melalui
+`/api/receipts/[id]`; route memeriksa sesi dan hanya mengizinkan Owner, sopir
+pelayaran tersebut, atau ABK yang ditugaskan. Respons memakai
+`Cache-Control: private, no-store` dan `X-Content-Type-Options: nosniff`.
+
+**Konsekuensi:** Tidak ada URL publik langsung ke nota. Pengguna yang tidak
+berhak menerima 404 agar keberadaan record tidak bocor. Berkas seed dummy
+berformat SVG tetap dapat dibaca untuk data contoh dan diberi CSP sandbox;
+unggahan pengguna tidak menerima SVG. Bila `MAX_UPLOAD_SIZE_MB` dinaikkan di
+atas 9 MB, batas body Server Action harus ikut dinaikkan sebelum unggahan
+tersebut dapat diterima.
+
+---
+
+## D-031 — Laporan BBM menandai ABK selesai, pengeluaran tambahan tidak
+
+**Tanggal:** 2026-10-26
+**Status:** Diterapkan
+
+**Konteks:** Completeness harus mencerminkan apakah bagian operasional utama
+sudah diisi, bukan sekadar apakah ada satu baris pengeluaran.
+
+**Keputusan:** Menyimpan laporan ABK (jumlah penumpang, BBM, dan nota BBM)
+menetapkan `crew_filled_at`, `crew_filled_by`, serta completeness berdasarkan
+`driver_filled_at`. Menambah atau membatalkan pengeluaran lain tidak mengubah
+`crew_filled_at`. Trip `terverifikasi` ditolak di service, dan perbaikan trip
+`dikembalikan` membersihkan catatan verifikasi serta mengembalikan status ke
+`menunggu`.
+
+**Konsekuensi:** Status `lengkap` baru muncul setelah sopir dan ABK sama-sama
+mengisi. Data yang sudah terverifikasi tidak dapat diubah lewat UI maupun service
+sampai alur verifikasi Fase 6 memberikan mekanisme pembukaan yang disengaja.
+
+---
+
+## D-032 — Perhitungan pendapatan penumpang diisolasi
+
+**Tanggal:** 2026-10-26
+**Status:** Diterapkan, asumsi sementara
+
+**Konteks:** Spesifikasi meminta logika pendapatan dan prediksi tidak tersebar
+di komponen UI, karena rumusnya masih dapat berubah.
+
+**Keputusan:** Perhitungan pendapatan penumpang ditempatkan di
+`src/features/revenue/calculate.ts` sebagai fungsi murni. Saat laporan ABK
+disimpan, service memperbarui atau membuat `Revenue` dengan sumber `penumpang`
+dan nilai `jumlah penumpang × tarif rute`. Bila rute belum memiliki tarif,
+tidak ada baris baru yang dibuat.
+
+**Konsekuensi:** Perubahan asumsi tarif atau rumus cukup dilakukan di modul
+tersebut. Pendapatan ini masih estimasi operasional, bukan pembukuan final, dan
+belum menggantikan laporan Fase 8. Bila tarif rute berubah setelah data
+tersimpan, nilai lama tidak dihitung ulang sampai laporan ABK disimpan kembali
+sebelum verifikasi.

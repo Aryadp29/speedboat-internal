@@ -33,6 +33,9 @@ const SAVED_MESSAGES: Record<string, string> = {
   updated: 'Perubahan berhasil disimpan.',
   assigned: 'Penugasan pelayaran berhasil disimpan.',
   reported: 'Laporan trip berhasil disimpan.',
+  crew_report: 'Laporan ABK berhasil disimpan.',
+  expense_added: 'Pengeluaran berhasil ditambahkan.',
+  expense_voided: 'Pengeluaran dibatalkan. Riwayatnya tetap tersimpan.',
 };
 
 export function SavedBanner({ saved }: { saved?: string }) {

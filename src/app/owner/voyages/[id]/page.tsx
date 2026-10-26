@@ -9,6 +9,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { DIRECTION_LABELS, formatRouteLabel } from '@/features/master-data/labels';
+import { ExpenseList } from '@/features/expenses/components/expense-list';
 import { assignVoyageAction } from '@/features/voyages/actions';
 import {
   AssignmentBadge,
@@ -282,6 +283,15 @@ export default async function VoyageDetailPage({ params, searchParams }: VoyageD
                   </div>
                 ) : null}
               </dl>
+
+              <div className="mt-4 border-t pt-4">
+                <h4 className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+                  Pengeluaran
+                </h4>
+                <div className="mt-2">
+                  <ExpenseList tripId={trip.id} expenses={trip.expenses} />
+                </div>
+              </div>
             </section>
           ))}
         </CardContent>
