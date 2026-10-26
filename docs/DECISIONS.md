@@ -586,7 +586,8 @@ menetapkan `crew_filled_at`, `crew_filled_by`, serta completeness berdasarkan
 
 **Konsekuensi:** Status `lengkap` baru muncul setelah sopir dan ABK sama-sama
 mengisi. Data yang sudah terverifikasi tidak dapat diubah lewat UI maupun service
-sampai alur verifikasi Fase 6 memberikan mekanisme pembukaan yang disengaja.
+sampai Owner sengaja mengembalikannya melalui alur verifikasi Fase 6 (lihat
+D-034).
 
 ---
 
@@ -609,3 +610,69 @@ tersebut. Pendapatan ini masih estimasi operasional, bukan pembukuan final, dan
 belum menggantikan laporan Fase 8. Bila tarif rute berubah setelah data
 tersimpan, nilai lama tidak dihitung ulang sampai laporan ABK disimpan kembali
 sebelum verifikasi.
+
+---
+
+## D-033 — Verifikasi hanya untuk laporan lengkap dan langsung mengunci data
+
+**Tanggal:** 2026-10-26
+**Status:** Diterapkan
+
+**Konteks:** Owner perlu menyetujui laporan sebelum data operasional dianggap
+final. Verifikasi pada laporan yang masih terpotong akan menghasilkan data resmi
+yang tidak lengkap.
+
+**Keputusan:** Verifikasi hanya dapat dilakukan pada trip berstatus `menunggu`
+yang sudah memiliki `driver_filled_at` dan `crew_filled_at`. Service memeriksa
+kedua timestamp, bukan hanya nilai completeness yang tersimpan. Verifikasi
+menetapkan `verification_status = terverifikasi`, `verified_by`,
+`verified_at = now`, dan menghapus catatan pengembalian lama. Halaman detail
+Owner menampilkan kondisi siap verifikasi, tombol verifikasi, dan tombol
+pengembalian dengan catatan wajib. Aksi dicatat sebagai `trip.verify`.
+
+**Konsekuensi:** Form Sopir dan ABK hilang setelah verifikasi, dan service
+menolak perubahan meskipun aksi dikirim langsung. Trip yang belum lengkap tidak
+bisa diverifikasi dan harus diselesaikan terlebih dahulu.
+
+---
+
+## D-034 — Pengembalian trip terverifikasi adalah pembukaan data yang disengaja
+
+**Tanggal:** 2026-10-26
+**Status:** Diterapkan
+
+**Konteks:** Kesalahan tetap mungkin ditemukan setelah data diverifikasi. Data
+final tidak boleh berubah diam-diam, tetapi Owner memerlukan jalur koreksi resmi.
+
+**Keputusan:** Owner dapat mengembalikan trip berstatus `menunggu` atau
+`terverifikasi` selama laporannya lengkap. Pengembalian wajib memiliki catatan
+3–1.000 karakter, menetapkan `verification_status = dikembalikan`,
+`verified_by`/`verified_at` sebagai jejak peninjau, dan menyimpan catatan untuk
+Sopir/ABK. Trip `dikembalikan` tidak dapat diverifikasi sampai Sopir atau ABK
+menyimpan perbaikan; penyimpanan tersebut mengosongkan jejak verifikasi dan
+mengembalikan status ke `menunggu`. Aksi dicatat sebagai `trip.return`.
+
+**Konsekuensi:** Data terverifikasi tetap terkunci untuk pengguna operasional,
+tetapi Owner memiliki mekanisme pembukaan yang eksplisit dan tercatat. Catatan
+pengembalian lama tampil di area pekerja sampai perbaikan disimpan.
+
+---
+
+## D-035 — Antrean verifikasi memakai detail trip sebagai ruang pemeriksaan
+
+**Tanggal:** 2026-10-26
+**Status:** Diterapkan
+
+**Konteks:** Owner perlu menemukan laporan yang sudah lengkap tanpa membuka
+setiap tanggal satu per satu. Pemeriksaan tetap membutuhkan konteks penugasan,
+foto nota, dan data aktual.
+
+**Keputusan:** `/owner/verifications` menampilkan trip `menunggu` yang sudah
+lengkap, diurutkan dari tanggal paling lama. Setiap baris menautkan ke anchor
+trip pada halaman detail pelayaran. Form verifikasi dan pengembalian hanya
+berada di detail trip agar Owner melihat data dan nota sebelum mengambil
+tindakan.
+
+**Konsekuensi:** Antrean hanya berfungsi sebagai daftar kerja, bukan tempat
+verifikasi massal. Trip yang dikembalikan keluar dari antrean sampai pekerja
+menyimpan perbaikan.

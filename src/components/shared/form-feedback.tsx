@@ -36,6 +36,8 @@ const SAVED_MESSAGES: Record<string, string> = {
   crew_report: 'Laporan ABK berhasil disimpan.',
   expense_added: 'Pengeluaran berhasil ditambahkan.',
   expense_voided: 'Pengeluaran dibatalkan. Riwayatnya tetap tersimpan.',
+  verified: 'Trip berhasil diverifikasi dan data telah dikunci.',
+  returned: 'Trip dikembalikan untuk diperbaiki Sopir atau ABK.',
 };
 
 export function SavedBanner({ saved }: { saved?: string }) {

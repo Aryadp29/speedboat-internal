@@ -4,7 +4,7 @@ Sistem internal untuk operasional, biaya, dan laporan speedboat rute Makarti
 Jaya–Palembang. Aplikasi ini **bukan sistem e-tiket**: tidak ada pemesanan,
 pembayaran, atau akun penumpang.
 
-Status saat ini: **Fase 5 — Penumpang, BBM, pengeluaran, dan foto nota selesai**.
+Status saat ini: **Fase 6 — Verifikasi laporan selesai**.
 
 ## Ruang lingkup
 
@@ -174,8 +174,10 @@ Halaman master data hanya dapat dibuka oleh Owner:
 - Data trip yang sudah terverifikasi tidak dapat diubah. Laporan yang
   dikembalikan dapat diperbaiki Sopir atau ABK pencatat dan otomatis masuk
   kembali ke antrean verifikasi.
-- Penugasan, laporan sopir, laporan ABK, dan perubahan pengeluaran dicatat ke
-  `audit_logs`.
+- Trip dengan laporan Sopir dan ABK yang lengkap muncul di
+  `/owner/verifications` untuk diperiksa Owner.
+- Penugasan, laporan sopir, laporan ABK, perubahan pengeluaran, verifikasi, dan
+  pengembalian trip dicatat ke `audit_logs`.
 
 ## Pengeluaran dan foto nota
 
@@ -198,6 +200,24 @@ Halaman master data hanya dapat dibuka oleh Owner:
 - Estimasi pendapatan penumpang dihitung oleh modul terpisah
   `src/features/revenue/calculate.ts` dan disimpan sebagai `Revenue` dengan
   sumber `penumpang`. Nilai ini masih estimasi operasional.
+
+## Verifikasi Owner
+
+- Antrean `/owner/verifications` hanya menampilkan trip yang laporan Sopir dan
+  ABK-nya sudah lengkap serta masih berstatus `menunggu`. Urutannya dari tanggal
+  paling lama agar tidak ada laporan yang terlewat.
+- Owner memverifikasi dari detail pelayaran setelah memeriksa jam aktual,
+  penumpang, pengeluaran, dan foto nota. Verifikasi menetapkan status
+  `terverifikasi`, penyetuju, dan waktu verifikasi.
+- Data trip `terverifikasi` dikunci. Sopir dan ABK tidak lagi melihat form input,
+  dan service menolak perubahan meskipun permintaan dikirim langsung.
+- Pengembalian wajib disertai catatan. Status berubah menjadi `dikembalikan`,
+  catatan tampil di area Sopir dan ABK, dan setelah laporan diperbaiki status
+  kembali ke `menunggu` untuk diperiksa ulang.
+- Owner dapat membuka kembali trip yang sudah terverifikasi melalui tindakan
+  pengembalian yang disengaja. Tindakan ini juga wajib disertai catatan.
+- Verifikasi dan pengembalian dicatat sebagai `trip.verify` dan `trip.return`
+  pada `audit_logs`.
 
 ## Struktur folder
 
@@ -289,7 +309,7 @@ menginput data penumpang dan pengeluaran.
 | 3    | Master data                 | Selesai |
 | 4    | Pelayaran dan trip          | Selesai |
 | 5    | Pengeluaran dan foto nota   | Selesai |
-| 6    | Verifikasi                  | Belum   |
+| 6    | Verifikasi                  | Selesai |
 | 7    | Perawatan                   | Belum   |
 | 8    | Dashboard dan laporan       | Belum   |
 | 9    | Prediksi                    | Belum   |
@@ -304,7 +324,8 @@ Setiap fase berhenti untuk konfirmasi sebelum fase berikutnya.
 - Password di-hash dengan bcrypt; tidak pernah disimpan dalam teks biasa.
 - Rahasia hanya di `.env`; `.env.example` tidak berisi nilai asli.
 - Upload dibatasi tipe dan ukuran, disimpan di luar `public/`.
-- Aksi penting dicatat ke `audit_logs`.
+- Aksi penting dicatat ke `audit_logs`, termasuk verifikasi dan pengembalian
+  trip.
 - Foto nota divalidasi dari signature berkas, disimpan dengan nama acak di luar
   `public/`, dan hanya disajikan lewat route yang memeriksa sesi serta
   kepemilikan pelayaran.

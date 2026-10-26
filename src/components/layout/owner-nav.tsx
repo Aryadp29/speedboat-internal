@@ -2,7 +2,15 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { CalendarDays, Clock, LayoutDashboard, MapPin, Ship, Users } from 'lucide-react';
+import {
+  CalendarDays,
+  ClipboardCheck,
+  Clock,
+  LayoutDashboard,
+  MapPin,
+  Ship,
+  Users,
+} from 'lucide-react';
 
 import { cn } from 'cn';
 
@@ -13,7 +21,10 @@ const navGroups = [
   },
   {
     label: 'Operasional',
-    items: [{ href: '/owner/voyages', label: 'Pelayaran', icon: CalendarDays }],
+    items: [
+      { href: '/owner/voyages', label: 'Pelayaran', icon: CalendarDays },
+      { href: '/owner/verifications', label: 'Verifikasi', icon: ClipboardCheck },
+    ],
   },
   {
     label: 'Master data',
