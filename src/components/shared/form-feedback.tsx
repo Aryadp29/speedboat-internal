@@ -28,8 +28,17 @@ export function FieldError({ id, message }: { id: string; message?: string }) {
   );
 }
 
+const SAVED_MESSAGES: Record<string, string> = {
+  created: 'Data berhasil ditambahkan.',
+  updated: 'Perubahan berhasil disimpan.',
+  assigned: 'Penugasan pelayaran berhasil disimpan.',
+  reported: 'Laporan trip berhasil disimpan.',
+};
+
 export function SavedBanner({ saved }: { saved?: string }) {
-  if (saved !== 'created' && saved !== 'updated') {
+  const message = saved ? SAVED_MESSAGES[saved] : undefined;
+
+  if (!message) {
     return null;
   }
 
@@ -39,9 +48,7 @@ export function SavedBanner({ saved }: { saved?: string }) {
       className="flex gap-2 rounded-lg border border-success/20 bg-success/10 px-3 py-2.5 text-sm text-success"
     >
       <CheckCircle2 className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-      <span>
-        {saved === 'created' ? 'Data berhasil ditambahkan.' : 'Perubahan berhasil disimpan.'}
-      </span>
+      <span>{message}</span>
     </div>
   );
 }

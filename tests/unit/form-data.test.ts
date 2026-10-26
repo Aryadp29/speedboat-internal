@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { getFormBoolean, getFormString } from '@/lib/form-data';
+import { getFormBoolean, getFormString, getFormStrings } from '@/lib/form-data';
 
 describe('form data helpers', () => {
   it('reads string values and falls back to empty strings', () => {
@@ -23,5 +23,14 @@ describe('form data helpers', () => {
     expect(getFormBoolean(hiddenTrue, 'active')).toBe(true);
     expect(getFormBoolean(hiddenFalse, 'active')).toBe(false);
     expect(getFormBoolean(new FormData(), 'active')).toBe(false);
+  });
+
+  it('reads repeated checkbox values as strings', () => {
+    const data = new FormData();
+    data.append('crewIds', 'user-1');
+    data.append('crewIds', 'user-2');
+
+    expect(getFormStrings(data, 'crewIds')).toEqual(['user-1', 'user-2']);
+    expect(getFormStrings(data, 'missing')).toEqual([]);
   });
 });

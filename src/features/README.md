@@ -10,14 +10,16 @@ src/features/<nama-fitur>/
 └── queries.ts       # akses data (server-only)
 ```
 
-Rencana folder fitur:
+Folder fitur saat ini:
 
 - `auth`
 - `users`
 - `master-data`
-- `voyages`
-- `trips`
-- `expenses`
+- `voyages` — termasuk pelayaran harian, trip, penugasan, dan laporan sopir
+
+Rencana folder berikutnya:
+
+- `expenses` — penumpang, BBM, pengeluaran, dan foto nota
 - `verification`
 - `maintenance`
 - `reports`

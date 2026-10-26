@@ -1,0 +1,291 @@
+import type { Metadata } from 'next';
+
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { ArrowLeft, Clock, Info, LockKeyhole, Ship, Users } from 'lucide-react';
+
+import { SavedBanner } from '@/components/shared/form-feedback';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { DIRECTION_LABELS, formatRouteLabel } from '@/features/master-data/labels';
+import { assignVoyageAction } from '@/features/voyages/actions';
+import {
+  AssignmentBadge,
+  CompletenessBadge,
+  VerificationBadge,
+} from '@/features/voyages/components/status-badges';
+import { VoyageAssignmentForm } from '@/features/voyages/components/voyage-assignment-form';
+import { formatVoyageLabel } from '@/features/voyages/labels';
+import { getVoyageById, listVoyageAssignmentOptions } from '@/features/voyages/queries';
+import { hasVoyageOperationalData, summarizeVoyageCompleteness } from '@/features/voyages/rules';
+import { formatDateOnly, formatDateOnlyFull, formatWibDateTime } from '@/lib/date';
+import { requireRole } from '@/server/auth/guard';
+
+export const metadata: Metadata = {
+  title: 'Detail Pelayaran',
+};
+
+interface VoyageDetailPageProps {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ saved?: string }>;
+}
+
+export default async function VoyageDetailPage({ params, searchParams }: VoyageDetailPageProps) {
+  await requireRole('owner');
+  const { id } = await params;
+  const { saved } = await searchParams;
+  const voyage = await getVoyageById(id);
+
+  if (!voyage) {
+    notFound();
+  }
+
+  const locked = hasVoyageOperationalData(voyage.trips);
+  const options = locked ? null : await listVoyageAssignmentOptions();
+  const assigned = Boolean(voyage.vessel && voyage.driver && voyage.crew.length >= 2);
+  const completeness = summarizeVoyageCompleteness(voyage.trips);
+  const inactiveCrew = voyage.crew.filter((member) => !member.user.active);
+  const activeCrewIds = voyage.crew
+    .filter((member) => member.user.active)
+    .map((member) => member.userId);
+  const initialRecorderId =
+    voyage.crew.find((member) => member.isRecorder && member.user.active)?.userId ?? '';
+
+  return (
+    <div className="mx-auto max-w-5xl space-y-6">
+      <div>
+        <Button asChild variant="ghost" size="sm" className="mb-2 -ml-2">
+          <Link href={`/owner/voyages?date=${formatDateOnly(voyage.date)}`}>
+            <ArrowLeft aria-hidden="true" />
+            Kembali ke pelayaran
+          </Link>
+        </Button>
+        <div className="flex flex-wrap items-center gap-2">
+          <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">
+            {formatVoyageLabel(voyage.voyageNumber)}
+          </h1>
+          <AssignmentBadge assigned={assigned} />
+          <CompletenessBadge status={completeness} />
+          {locked ? (
+            <Badge variant="outline">
+              <LockKeyhole aria-hidden="true" />
+              Terkunci
+            </Badge>
+          ) : null}
+        </div>
+        <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+          {formatDateOnlyFull(voyage.date)} · {voyage.trips.length} trip pulang-pergi
+        </p>
+      </div>
+
+      <SavedBanner saved={saved} />
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Ringkasan penugasan</CardTitle>
+          <CardDescription>Kapal, sopir, dan ABK yang bertanggung jawab.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <dl className="grid gap-4 text-sm sm:grid-cols-2">
+            <div className="flex gap-2">
+              <Ship className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+              <div>
+                <dt className="text-xs text-muted-foreground">Kapal</dt>
+                <dd className="mt-0.5 font-medium">{voyage.vessel?.name ?? 'Belum ditugaskan'}</dd>
+              </div>
+            </div>
+            <div className="flex gap-2">
+              <Users className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+              <div>
+                <dt className="text-xs text-muted-foreground">Sopir</dt>
+                <dd className="mt-0.5 font-medium">{voyage.driver?.name ?? 'Belum ditugaskan'}</dd>
+              </div>
+            </div>
+            <div className="flex gap-2 sm:col-span-2">
+              <Users className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+              <div>
+                <dt className="text-xs text-muted-foreground">ABK</dt>
+                <dd className="mt-0.5 font-medium">
+                  {voyage.crew.length > 0
+                    ? voyage.crew.map((member) => member.user.name).join(', ')
+                    : 'Belum ditugaskan'}
+                </dd>
+                {voyage.crew.some((member) => member.isRecorder) ? (
+                  <dd className="mt-1 text-xs text-muted-foreground">
+                    Pencatat: {voyage.crew.find((member) => member.isRecorder)?.user.name ?? '-'}
+                  </dd>
+                ) : null}
+              </div>
+            </div>
+          </dl>
+        </CardContent>
+      </Card>
+
+      {locked ? (
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <LockKeyhole className="size-4 text-warning" aria-hidden="true" />
+              Penugasan terkunci
+            </CardTitle>
+            <CardDescription>
+              Trip pada pelayaran ini sudah memiliki data operasional atau verifikasi. Penugasan
+              tidak dapat diubah agar riwayat tetap konsisten.
+            </CardDescription>
+          </CardHeader>
+        </Card>
+      ) : (
+        <Card>
+          <CardHeader>
+            <CardTitle>Atur penugasan</CardTitle>
+            <CardDescription>
+              Hanya kapal aktif dan akun aktif yang dapat dipilih. Penugasan dapat diubah sampai
+              trip mulai diisi.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            {inactiveCrew.length > 0 ? (
+              <div className="flex gap-2 rounded-lg border border-warning/25 bg-warning/10 px-3 py-2.5 text-sm text-muted-foreground">
+                <Info className="mt-0.5 size-4 shrink-0 text-warning" aria-hidden="true" />
+                <span>
+                  ABK nonaktif pada penugasan saat ini:{' '}
+                  {inactiveCrew.map((member) => member.user.name).join(', ')}. Pilih ABK aktif
+                  sebagai pengganti.
+                </span>
+              </div>
+            ) : null}
+
+            {options && options.vessels.length === 0 ? (
+              <div className="rounded-lg border border-destructive/20 bg-destructive/10 px-3 py-2.5 text-sm text-destructive">
+                Belum ada kapal aktif.{' '}
+                <Link href="/owner/vessels" className="font-medium underline">
+                  Kelola kapal
+                </Link>
+                .
+              </div>
+            ) : null}
+
+            {options && options.drivers.length === 0 ? (
+              <div className="rounded-lg border border-destructive/20 bg-destructive/10 px-3 py-2.5 text-sm text-destructive">
+                Belum ada sopir aktif.{' '}
+                <Link href="/owner/users" className="font-medium underline">
+                  Kelola akun
+                </Link>
+                .
+              </div>
+            ) : null}
+
+            {options && options.crewMembers.length < 2 ? (
+              <div className="rounded-lg border border-destructive/20 bg-destructive/10 px-3 py-2.5 text-sm text-destructive">
+                Dibutuhkan minimal dua ABK aktif.{' '}
+                <Link href="/owner/users" className="font-medium underline">
+                  Kelola akun
+                </Link>
+                .
+              </div>
+            ) : null}
+
+            {options ? (
+              <VoyageAssignmentForm
+                action={assignVoyageAction}
+                voyageId={voyage.id}
+                vessels={options.vessels}
+                drivers={options.drivers}
+                crewMembers={options.crewMembers}
+                initialVesselId={voyage.vessel?.id ?? ''}
+                initialDriverId={voyage.driver?.id ?? ''}
+                initialCrewIds={activeCrewIds}
+                initialRecorderId={initialRecorderId}
+              />
+            ) : null}
+          </CardContent>
+        </Card>
+      )}
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Trip pelayaran</CardTitle>
+          <CardDescription>Status pengisian dan verifikasi setiap trip.</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-3">
+          {voyage.trips.map((trip) => (
+            <section
+              key={trip.id}
+              className="rounded-lg border p-4"
+              aria-label={DIRECTION_LABELS[trip.schedule.direction]}
+            >
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+                <div>
+                  <h3 className="font-medium">
+                    {DIRECTION_LABELS[trip.schedule.direction]} ·{' '}
+                    {formatRouteLabel(trip.schedule.route)}
+                  </h3>
+                  <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
+                    <Clock className="size-3" aria-hidden="true" />
+                    Jadwal berangkat {trip.schedule.departureTime} WIB
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <CompletenessBadge status={trip.completenessStatus} />
+                  <VerificationBadge status={trip.verificationStatus} />
+                </div>
+              </div>
+
+              <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
+                <div>
+                  <dt className="text-xs text-muted-foreground">Berangkat aktual</dt>
+                  <dd className="mt-0.5 font-medium">
+                    {trip.actualDeparture
+                      ? `${formatWibDateTime(trip.actualDeparture)} WIB`
+                      : 'Belum diisi'}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-muted-foreground">Tiba aktual</dt>
+                  <dd className="mt-0.5 font-medium">
+                    {trip.actualArrival
+                      ? `${formatWibDateTime(trip.actualArrival)} WIB`
+                      : 'Belum diisi'}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-muted-foreground">Diisi sopir</dt>
+                  <dd className="mt-0.5">
+                    {trip.driverFilledBy?.name ?? 'Belum diisi'}
+                    {trip.driverFilledAt ? ` · ${formatWibDateTime(trip.driverFilledAt)} WIB` : ''}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-muted-foreground">Diisi ABK</dt>
+                  <dd className="mt-0.5">
+                    {trip.crewFilledBy?.name ?? 'Belum diisi'}
+                    {trip.crewFilledAt ? ` · ${formatWibDateTime(trip.crewFilledAt)} WIB` : ''}
+                  </dd>
+                </div>
+                {trip.passengerCount !== null ? (
+                  <div>
+                    <dt className="text-xs text-muted-foreground">Penumpang</dt>
+                    <dd className="mt-0.5 font-medium">{trip.passengerCount} orang</dd>
+                  </div>
+                ) : null}
+                {trip.issueNotes ? (
+                  <div className="sm:col-span-2">
+                    <dt className="text-xs text-muted-foreground">Kendala</dt>
+                    <dd className="mt-0.5 whitespace-pre-wrap">{trip.issueNotes}</dd>
+                  </div>
+                ) : null}
+                {trip.verificationNotes ? (
+                  <div className="sm:col-span-2">
+                    <dt className="text-xs text-muted-foreground">Catatan verifikasi</dt>
+                    <dd className="mt-0.5 whitespace-pre-wrap">{trip.verificationNotes}</dd>
+                  </div>
+                ) : null}
+              </dl>
+            </section>
+          ))}
+        </CardContent>
+      </Card>
+    </div>
+  );
+}

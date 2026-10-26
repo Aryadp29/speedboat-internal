@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
 
-import { Database, LockKeyhole, ShieldCheck } from 'lucide-react';
+import Link from 'next/link';
+import { CalendarDays, Database, LockKeyhole, ShieldCheck } from 'lucide-react';
 
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { requireRole } from '@/server/auth/guard';
 import { getRoleLabel } from '@/server/auth/roles';
@@ -27,8 +29,13 @@ const foundationCards = [
   {
     icon: Database,
     title: 'Master data siap',
+    description: 'Akun pengguna, kapal, rute, dan jadwal dapat dikelola dari menu Master data.',
+  },
+  {
+    icon: CalendarDays,
+    title: 'Pelayaran harian',
     description:
-      'Akun pengguna, kapal, rute, dan jadwal dapat dikelola dari menu Master data. Pelayaran dan laporan menyusul bertahap.',
+      'Dua pelayaran dibuat otomatis dari jadwal. Tetapkan kapal, sopir, dan ABK pada menu Pelayaran.',
   },
 ];
 
@@ -41,18 +48,26 @@ export default async function OwnerDashboardPage() {
       <div>
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant="success">Sesi aktif</Badge>
-          <Badge variant="secondary">Fase 3 — Master data</Badge>
+          <Badge variant="secondary">Fase 4 — Pelayaran</Badge>
         </div>
         <h1 className="mt-3 text-2xl font-semibold tracking-tight md:text-3xl">
           Selamat datang, {user.name}
         </h1>
         <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          Login, sesi, dan master data sudah berjalan. Gunakan menu Master data untuk mengelola
-          akun, kapal, rute, dan jadwal.
+          Pelayaran harian sekarang dibuat otomatis dari jadwal. Gunakan menu Pelayaran untuk
+          menetapkan kapal, sopir, dan ABK sebelum trip diisi.
         </p>
+        <div className="mt-4">
+          <Button asChild className="h-10">
+            <Link href="/owner/voyages">
+              <CalendarDays aria-hidden="true" />
+              Buka pelayaran hari ini
+            </Link>
+          </Button>
+        </div>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         {foundationCards.map(({ icon: Icon, title, description }) => (
           <Card key={title}>
             <CardHeader>

@@ -4,7 +4,7 @@ Sistem internal untuk operasional, biaya, dan laporan speedboat rute Makarti
 Jaya–Palembang. Aplikasi ini **bukan sistem e-tiket**: tidak ada pemesanan,
 pembayaran, atau akun penumpang.
 
-Status saat ini: **Fase 3 — Master data selesai**.
+Status saat ini: **Fase 4 — Pelayaran dan trip selesai**.
 
 ## Ruang lingkup
 
@@ -105,9 +105,11 @@ npx playwright install chromium
 ```
 
 Pastikan database lokal berjalan dan seed master sudah diterapkan sebelum
-menjalankan `npm run test:e2e`. Pengujian login memakai akun development, dan
-pengujian master data membuat record uji unik lalu membersihkannya kembali
-melalui Prisma setelah selesai.
+menjalankan `npm run test:e2e`. Pengujian login memakai akun development.
+Pengujian master data dan pelayaran membuat record uji unik pada tanggal jauh di
+masa depan, lalu membersihkannya kembali melalui Prisma setelah selesai. E2E
+dijalankan serial (`workers: 1`) karena tes berbagi satu database dan jadwal
+sementara pada tes master data dapat memengaruhi pembuatan pelayaran otomatis.
 
 ## Autentikasi
 
@@ -145,6 +147,30 @@ Halaman master data hanya dapat dibuka oleh Owner:
 - Perubahan jadwal memengaruhi label perencanaan pada trip yang memakai jadwal
   tersebut. Jam aktual, catatan, dan verifikasi trip tidak berubah.
 - Setiap perubahan master data dicatat ke `audit_logs`.
+
+## Pelayaran dan trip
+
+- `/owner/voyages` menampilkan pelayaran berdasarkan tanggal. Saat Owner membuka
+  hari ini atau tanggal mendatang, sistem membuat dua pelayaran dan trip
+  pulang-pergi secara otomatis dari jadwal aktif tanpa cron. Tanggal lampau tidak
+  dibuatkan pelayaran baru.
+- Owner menetapkan satu kapal aktif, satu sopir aktif, dan 2–3 ABK aktif dengan
+  tepat satu pencatat pada `/owner/voyages/[id]`.
+- Penugasan terkunci setelah trip memiliki data operasional atau verifikasi.
+  Sebelum itu, penugasan masih dapat diubah.
+- Sopir membuka `/sopir` untuk melihat tugas hari ini. Pada setiap trip, Sopir
+  mengisi jam berangkat aktual, jam tiba aktual, dan catatan kendala opsional.
+  Waktu diisi dalam WIB dan waktu tiba harus setelah waktu berangkat.
+- ABK membuka `/abk` untuk melihat pelayaran tempat ia ditugaskan. Form
+  penumpang, BBM, dan pengeluaran baru tersedia pada Fase 5; hanya ABK pencatat
+  yang nantinya dapat mengisi.
+- Completeness trip: `belum` (belum ada isian), `sebagian` (baru sopir atau ABK),
+  dan `lengkap` (sopir dan ABK sudah mengisi). Status warna: hijau untuk lengkap/
+  terverifikasi, kuning untuk sebagian/menunggu, dan merah untuk dikembalikan.
+- Data trip yang sudah terverifikasi tidak dapat diubah. Laporan yang
+  dikembalikan dapat diperbaiki Sopir dan otomatis masuk kembali ke antrean
+  verifikasi.
+- Penugasan dan laporan sopir dicatat ke `audit_logs`.
 
 ## Struktur folder
 
@@ -234,7 +260,7 @@ menginput data penumpang dan pengeluaran.
 | 1    | Database dan seed           | Selesai |
 | 2    | Autentikasi dan role        | Selesai |
 | 3    | Master data                 | Selesai |
-| 4    | Pelayaran dan trip          | Belum   |
+| 4    | Pelayaran dan trip          | Selesai |
 | 5    | Pengeluaran dan foto nota   | Belum   |
 | 6    | Verifikasi                  | Belum   |
 | 7    | Perawatan                   | Belum   |

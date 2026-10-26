@@ -420,3 +420,97 @@ dipisah agar form tetap sederhana dan dapat diuji dengan Playwright.
 **Konsekuensi:** Pemeriksaan role tidak bergantung pada layout. Pesan duplikat
 dan aturan bisnis dapat ditampilkan dekat field terkait. Form client tidak
 mengimpor Prisma atau kode server-only.
+
+---
+
+## D-025 — Pelayaran otomatis boleh belum memiliki kapal dan sopir
+
+**Tanggal:** 2026-10-26
+**Status:** Diterapkan
+
+**Konteks:** Pelayaran harian dibuat otomatis dari jadwal, tetapi kapal, sopir,
+dan ABK ditetapkan Owner setelahnya. Skema awal mewajibkan `vessel_id` dan
+`driver_id`, sehingga pembuatan otomatis tidak mungkin dilakukan tanpa memilih
+kapal dan sopir secara sembarang.
+
+**Keputusan:** `Voyage.vesselId` dan `Voyage.driverId` dibuat opsional melalui
+migrasi `voyage_assignment_optional`. Relasi kapal dan sopir juga opsional.
+Pelayaran tanpa penugasan ditampilkan sebagai "Belum ditugaskan" dan tidak
+muncul di halaman Sopir/ABK karena query pekerja memfilter berdasarkan
+penugasan.
+
+**Konsekuensi:** Database tidak dapat menjamin setiap pelayaran sudah ditugaskan;
+jaminan tersebut berada di alur UI dan service. Input operasional hanya dapat
+dilakukan setelah penugasan karena halaman pekerja memerlukan kecocokan
+`driver_id` atau `voyage_crew.user_id`. Penghapusan penugasan tidak disediakan.
+
+---
+
+## D-026 — Pembuatan pelayaran idempoten saat halaman diakses
+
+**Tanggal:** 2026-10-26
+**Status:** Diterapkan
+
+**Konteks:** Spesifikasi meminta dua pelayaran per tanggal tanpa cron. Server
+juga harus aman bila dua pengguna membuka halaman yang sama hampir bersamaan.
+
+**Keputusan:** `ensureVoyagesForDate` mengelompokkan jadwal berdasarkan
+`voyageNumber`, lalu melakukan upsert unik `(date, voyageNumber)` dan
+`createMany` trip dengan `skipDuplicates`. Operasi berjalan dalam transaksi
+serializable dengan maksimal tiga percobaan ulang untuk konflik sementara.
+Fungsi dipanggil saat Owner membuka tanggal hari ini atau tanggal mendatang,
+serta saat Sopir/ABK membuka beranda hari ini.
+
+**Konsekuensi:** Tanggal lampau tidak dibuatkan pelayaran kosong secara otomatis
+agar riwayat tidak terisi data rekaan; data lampau yang sudah ada tetap
+ditampilkan. Menambah jadwal baru akan melengkapi trip yang belum ada pada
+kunjungan berikutnya. Bila tidak ada pengguna membuka halaman suatu tanggal,
+tidak ada proses yang membuat baris untuk tanggal tersebut.
+
+---
+
+## D-027 — Penugasan terkunci setelah ada data operasional
+
+**Tanggal:** 2026-10-26
+**Status:** Diterapkan
+
+**Konteks:** Mengubah kapal, sopir, atau ABK setelah trip diisi akan membuat
+riwayat tidak konsisten dan dapat memindahkan tanggung jawab data yang sudah
+tercatat.
+
+**Keputusan:** Penugasan hanya dapat diubah selama seluruh trip masih kosong.
+Service memeriksa ulang status di dalam transaksi sebelum menghapus dan membuat
+ulang `voyage_crew`. Faktor pengunci meliputi waktu aktual, kendala, jumlah
+penumpang, pengisian sopir/ABK, pengeluaran, pendapatan, dan status verifikasi.
+Hanya kapal berstatus `aktif` serta akun Sopir/ABK aktif yang dapat dipilih,
+dengan 2–3 ABK dan tepat satu pencatat.
+
+**Konsekuensi:** Setelah data pertama disimpan, koreksi penugasan tidak tersedia
+lewat UI. Ini melindungi audit dan kepemilikan data. Bila operasional benar-benar
+memerlukan perubahan, diperlukan prosedur administratif khusus pada fase
+pengerasan, bukan edit bebas dari halaman Owner.
+
+---
+
+## D-028 — Waktu aktual disimpan sebagai timestamptz dan laporan dikembalikan ke antrean verifikasi
+
+**Tanggal:** 2026-10-26
+**Status:** Diterapkan
+
+**Konteks:** Form browser mengirim `datetime-local` tanpa zona waktu. Data harus
+tetap benar meskipun server berjalan di zona waktu berbeda, dan laporan yang
+diperbaiki setelah dikembalikan perlu diverifikasi ulang.
+
+**Keputusan:** Input `YYYY-MM-DDTHH:mm` ditafsirkan sebagai WIB (UTC+7) lalu
+disimpan sebagai `timestamptz`. Waktu tiba wajib setelah waktu berangkat.
+Penyimpanan laporan Sopir menetapkan `driver_filled_at` dan memperbarui
+completeness: `belum` bila belum ada isian, `sebagian` bila baru satu pihak,
+`lengkap` bila sopir dan ABK sudah mengisi. Trip `terverifikasi` ditolak di
+service. Trip `dikembalikan` yang diperbaiki Sopir kembali ke `menunggu` dan
+catatan verifikasi lama dibersihkan agar Owner memeriksa ulang data terbaru.
+
+**Konsekuensi:** Data aktual tidak bergantung pada zona waktu proses Node.js.
+Pemeriksaan kepemilikan sopir (`voyage.driver_id`) dilakukan di query service,
+bukan hanya di halaman. Kolom `crew_filled_at` baru diisi pada Fase 5, sehingga
+setelah Fase 4 laporan sopir menghasilkan status `sebagian` sampai data ABK
+tersedia.

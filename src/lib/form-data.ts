@@ -9,3 +9,7 @@ export function getFormBoolean(formData: FormData, key: string): boolean {
 
   return value === 'on' || value === 'true' || value === '1';
 }
+
+export function getFormStrings(formData: FormData, key: string): string[] {
+  return formData.getAll(key).filter((value): value is string => typeof value === 'string');
+}
