@@ -26,9 +26,9 @@ const foundationCards = [
   },
   {
     icon: Database,
-    title: 'Fondasi siap',
+    title: 'Master data siap',
     description:
-      'Login dan pembatasan role aktif. Modul master data, pelayaran, dan laporan menyusul bertahap.',
+      'Akun pengguna, kapal, rute, dan jadwal dapat dikelola dari menu Master data. Pelayaran dan laporan menyusul bertahap.',
   },
 ];
 
@@ -41,14 +41,14 @@ export default async function OwnerDashboardPage() {
       <div>
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant="success">Sesi aktif</Badge>
-          <Badge variant="secondary">Fase 2 — Autentikasi</Badge>
+          <Badge variant="secondary">Fase 3 — Master data</Badge>
         </div>
         <h1 className="mt-3 text-2xl font-semibold tracking-tight md:text-3xl">
           Selamat datang, {user.name}
         </h1>
         <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          Login, sesi, dan pembatasan role sudah berjalan. Dasbor operasional akan diisi pada fase
-          berikutnya.
+          Login, sesi, dan master data sudah berjalan. Gunakan menu Master data untuk mengelola
+          akun, kapal, rute, dan jadwal.
         </p>
       </div>
 

@@ -46,6 +46,9 @@ test('sopir masuk ke area sopir dan tidak dapat membuka area owner', async ({ pa
   await page.goto('/owner');
   await expect(page).toHaveURL(/\/sopir$/);
 
+  await page.goto('/owner/users');
+  await expect(page).toHaveURL(/\/sopir$/);
+
   await page.getByRole('button', { name: 'Keluar', exact: true }).click();
   await expect(page).toHaveURL(/\/login$/);
 });
@@ -64,6 +67,10 @@ test('pengunjung tanpa sesi tidak dapat membuka halaman terlindungi', async ({ p
   await expect(page.getByText('Masuk ke akun', { exact: true })).toBeVisible();
 
   await page.goto('/abk');
+
+  await expect(page).toHaveURL(/\/login$/);
+
+  await page.goto('/owner/vessels');
 
   await expect(page).toHaveURL(/\/login$/);
 });

@@ -4,7 +4,7 @@ Sistem internal untuk operasional, biaya, dan laporan speedboat rute Makarti
 Jaya–Palembang. Aplikasi ini **bukan sistem e-tiket**: tidak ada pemesanan,
 pembayaran, atau akun penumpang.
 
-Status saat ini: **Fase 2 — Autentikasi dan role selesai**.
+Status saat ini: **Fase 3 — Master data selesai**.
 
 ## Ruang lingkup
 
@@ -105,7 +105,9 @@ npx playwright install chromium
 ```
 
 Pastikan database lokal berjalan dan seed master sudah diterapkan sebelum
-menjalankan `npm run test:e2e`, karena pengujian login memakai akun development.
+menjalankan `npm run test:e2e`. Pengujian login memakai akun development, dan
+pengujian master data membuat record uji unik lalu membersihkannya kembali
+melalui Prisma setelah selesai.
 
 ## Autentikasi
 
@@ -122,6 +124,27 @@ menjalankan `npm run test:e2e`, karena pengujian login memakai akun development.
   penyimpanan bersama jika aplikasi dijalankan lebih dari satu instance.
 - Login dan logout dicatat ke `audit_logs` secara best-effort.
 - `AUTH_SECRET` wajib diisi minimal 32 karakter dan tidak boleh dibagikan.
+
+## Master data
+
+Halaman master data hanya dapat dibuka oleh Owner:
+
+| Halaman            | Fungsi                                                         |
+| ------------------ | -------------------------------------------------------------- |
+| `/owner/users`     | Tambah/ubah akun, role, status aktif, dan reset password       |
+| `/owner/vessels`   | Tambah/ubah kapal, kapasitas, status, dan masa berlaku dokumen |
+| `/owner/routes`    | Tambah/ubah asal, tujuan, dan tarif per penumpang              |
+| `/owner/schedules` | Tambah/ubah jadwal voyage berangkat/pulang                     |
+
+- Data master tidak dihapus permanen. Akun dicabut aksesnya lewat status
+  nonaktif, sedangkan kapal yang tidak beroperasi memakai status `perawatan`.
+- Owner tidak dapat menonaktifkan akun sendiri, mengubah role akun sendiri, atau
+  menghapus akses owner aktif terakhir.
+- Password baru minimal 8 karakter. Saat mengubah akun, kolom password boleh
+  dikosongkan bila tidak ingin mengganti password.
+- Perubahan jadwal memengaruhi label perencanaan pada trip yang memakai jadwal
+  tersebut. Jam aktual, catatan, dan verifikasi trip tidak berubah.
+- Setiap perubahan master data dicatat ke `audit_logs`.
 
 ## Struktur folder
 
@@ -210,7 +233,7 @@ menginput data penumpang dan pengeluaran.
 | 0    | Fondasi proyek              | Selesai |
 | 1    | Database dan seed           | Selesai |
 | 2    | Autentikasi dan role        | Selesai |
-| 3    | Master data                 | Belum   |
+| 3    | Master data                 | Selesai |
 | 4    | Pelayaran dan trip          | Belum   |
 | 5    | Pengeluaran dan foto nota   | Belum   |
 | 6    | Verifikasi                  | Belum   |

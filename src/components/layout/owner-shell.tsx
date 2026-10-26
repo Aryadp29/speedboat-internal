@@ -1,13 +1,12 @@
 import type { ReactNode } from 'react';
 
-import Link from 'next/link';
-import { LayoutDashboard } from 'lucide-react';
-
 import { AppLogo } from '@/components/shared/app-logo';
 import { getRoleLabel } from '@/server/auth/roles';
 import type { AuthUser } from '@/server/auth/guard';
 
 import { LogoutButton } from './logout-button';
+import { OwnerMobileNav } from './owner-mobile-nav';
+import { OwnerNavLinks } from './owner-nav';
 
 interface OwnerShellProps {
   user: AuthUser;
@@ -29,16 +28,7 @@ export function OwnerShell({ user, children }: OwnerShellProps) {
           </div>
         </div>
 
-        <nav aria-label="Navigasi utama" className="flex-1 px-3 py-4">
-          <Link
-            href="/owner"
-            aria-current="page"
-            className="flex h-10 items-center gap-2 rounded-lg bg-sidebar-accent px-3 text-sm font-medium text-sidebar-accent-foreground"
-          >
-            <LayoutDashboard className="size-4" aria-hidden="true" />
-            Dasbor
-          </Link>
-        </nav>
+        <OwnerNavLinks className="flex-1 overflow-y-auto px-3 py-4" />
 
         <div className="border-t border-sidebar-border p-4">
           <div className="flex items-center gap-3">
@@ -58,7 +48,8 @@ export function OwnerShell({ user, children }: OwnerShellProps) {
 
       <div className="md:pl-64">
         <header className="sticky top-0 z-10 flex h-16 items-center justify-between border-b bg-background/95 px-4 backdrop-blur md:hidden">
-          <div className="flex min-w-0 items-center gap-2">
+          <div className="flex min-w-0 items-center gap-1">
+            <OwnerMobileNav />
             <AppLogo className="size-8" />
             <span className="truncate text-sm font-semibold">Speedboat Internal</span>
           </div>

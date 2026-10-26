@@ -271,7 +271,8 @@ dengan password contoh `owner123`, `sopir123`, dan `abk123`.
 
 **Konsekuensi:** Nama kapal, kapasitas, tarif, tanggal dokumen, dan akun harus
 diganti dengan data nyata sebelum dipakai di lingkungan sebenarnya. Password
-contoh hanya untuk development dan wajib diganti.
+contoh hanya untuk development dan wajib diganti. Sejak Fase 3, data tersebut
+dapat dikoreksi oleh Owner melalui halaman master data tanpa mengubah kode.
 
 ---
 
@@ -360,3 +361,62 @@ pemeriksaan halaman.
 service datanya, bukan hanya mengandalkan layout. Pemeriksaan kepemilikan
 pelayaran akan ditambahkan pada fase operasional. Login dan logout dicatat ke
 `audit_logs` secara best-effort agar gangguan pencatatan tidak mengunci staf.
+
+---
+
+## D-022 — Master data tidak dihapus permanen
+
+**Tanggal:** 2026-10-26
+**Status:** Diterapkan
+
+**Konteks:** Data master sudah dipakai oleh relasi operasional. Menghapus kapal,
+rute, jadwal, atau akun dapat merusak riwayat pelayaran dan audit.
+
+**Keputusan:** Tidak ada tombol hapus pada halaman master data. Akun dicabut
+aksesnya dengan status nonaktif; kapal yang tidak beroperasi memakai status
+`perawatan`. Owner tidak dapat menonaktifkan akun sendiri, mengubah role akun
+sendiri, atau menghilangkan akses owner aktif terakhir. Aturan ini diperiksa
+kembali di dalam transaksi database serializable.
+
+**Konsekuensi:** Data lama tetap dapat dibaca. Koreksi data dilakukan lewat
+ubah, bukan hapus. Penghapusan hanya tersedia untuk data dummy melalui perintah
+khusus dan untuk record uji Playwright melalui pembersihan Prisma.
+
+---
+
+## D-023 — Perubahan jadwal dan data historis
+
+**Tanggal:** 2026-10-26
+**Status:** Diterapkan
+
+**Konteks:** Trip menyimpan referensi ke jadwal master. Perubahan jam atau rute
+jadwal akan mengubah label perencanaan yang terlihat pada trip lama.
+
+**Keputusan:** Jadwal tetap dapat diubah oleh Owner, tetapi halaman ubah
+menampilkan peringatan bila jadwal sudah dipakai trip. Waktu aktual, catatan,
+pengeluaran, pendapatan, dan status verifikasi trip tidak ikut berubah karena
+disimpan pada trip. Perubahan jadwal dicatat ke audit log.
+
+**Konsekuensi:** Owner harus menambah jadwal baru daripada mengubah jadwal lama
+bila ingin mempertahankan label perencanaan historis secara ketat. Versioning
+jadwal tidak ditambahkan pada Fase 3 agar tidak memperluas skema.
+
+---
+
+## D-024 — Form master data memakai server action dan service layer
+
+**Tanggal:** 2026-10-26
+**Status:** Diterapkan
+
+**Konteks:** Fase 3 membutuhkan validasi, pemeriksaan role, audit, dan pesan
+kesalahan yang konsisten tanpa menambah API route.
+
+**Keputusan:** Form memakai React `useActionState` dan server action Next.js.
+Setiap action memanggil `requireRole('owner')`, memvalidasi input dengan Zod,
+lalu memanggil service. Service mengembalikan hasil terstruktur untuk kesalahan
+yang dapat diperkirakan seperti duplikat atau aturan owner. Halaman create/edit
+dipisah agar form tetap sederhana dan dapat diuji dengan Playwright.
+
+**Konsekuensi:** Pemeriksaan role tidak bergantung pada layout. Pesan duplikat
+dan aturan bisnis dapat ditampilkan dekat field terkait. Form client tidak
+mengimpor Prisma atau kode server-only.
