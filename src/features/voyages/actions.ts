@@ -102,6 +102,7 @@ export async function saveDriverTripReportAction(
   revalidatePath('/sopir');
   revalidatePath(`/sopir/voyages/${saved.voyageId}`);
   revalidatePath('/owner/voyages');
+  revalidatePath('/owner/verifications');
   revalidatePath(`/owner/voyages/${saved.voyageId}`);
   revalidatePath('/abk');
   revalidatePath(`/abk/voyages/${saved.voyageId}`);

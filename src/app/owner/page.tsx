@@ -32,10 +32,10 @@ const foundationCards = [
     description: 'Akun pengguna, kapal, rute, dan jadwal dapat dikelola dari menu Master data.',
   },
   {
-    icon: CalendarDays,
-    title: 'Pelayaran harian',
+    icon: ShieldCheck,
+    title: 'Verifikasi laporan',
     description:
-      'Dua pelayaran dibuat otomatis dari jadwal. Tetapkan kapal, sopir, dan ABK pada menu Pelayaran.',
+      'Trip dengan laporan lengkap masuk antrean verifikasi. Verifikasi mengunci data, sedangkan pengembalian meminta perbaikan.',
   },
 ];
 
@@ -48,20 +48,26 @@ export default async function OwnerDashboardPage() {
       <div>
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant="success">Sesi aktif</Badge>
-          <Badge variant="secondary">Fase 5 — Pencatatan</Badge>
+          <Badge variant="secondary">Fase 6 — Verifikasi</Badge>
         </div>
         <h1 className="mt-3 text-2xl font-semibold tracking-tight md:text-3xl">
           Selamat datang, {user.name}
         </h1>
         <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          Pelayaran harian dibuat otomatis dari jadwal. Setelah penugasan, ABK pencatat dapat
-          mengisi penumpang, BBM, pengeluaran, dan foto nota dari area ABK.
+          Pelayaran harian dibuat otomatis dari jadwal. Setelah Sopir dan ABK melengkapi laporan,
+          periksa trip di antrean verifikasi lalu verifikasi atau kembalikan dengan catatan.
         </p>
-        <div className="mt-4">
+        <div className="mt-4 flex flex-wrap gap-2">
           <Button asChild className="h-10">
             <Link href="/owner/voyages">
               <CalendarDays aria-hidden="true" />
               Buka pelayaran hari ini
+            </Link>
+          </Button>
+          <Button asChild variant="outline" className="h-10">
+            <Link href="/owner/verifications">
+              <ShieldCheck aria-hidden="true" />
+              Buka antrean verifikasi
             </Link>
           </Button>
         </div>

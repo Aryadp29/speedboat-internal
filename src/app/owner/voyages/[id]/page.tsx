@@ -10,6 +10,9 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { DIRECTION_LABELS, formatRouteLabel } from '@/features/master-data/labels';
 import { ExpenseList } from '@/features/expenses/components/expense-list';
+import { returnTripAction, verifyTripAction } from '@/features/verification/actions';
+import { TripVerificationPanel } from '@/features/verification/components/trip-verification-panel';
+import { canReturnTrip, canVerifyTrip } from '@/features/verification/rules';
 import { assignVoyageAction } from '@/features/voyages/actions';
 import {
   AssignmentBadge,
@@ -210,90 +213,112 @@ export default async function VoyageDetailPage({ params, searchParams }: VoyageD
           <CardDescription>Status pengisian dan verifikasi setiap trip.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
-          {voyage.trips.map((trip) => (
-            <section
-              key={trip.id}
-              className="rounded-lg border p-4"
-              aria-label={DIRECTION_LABELS[trip.schedule.direction]}
-            >
-              <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
-                <div>
-                  <h3 className="font-medium">
-                    {DIRECTION_LABELS[trip.schedule.direction]} ·{' '}
-                    {formatRouteLabel(trip.schedule.route)}
-                  </h3>
-                  <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
-                    <Clock className="size-3" aria-hidden="true" />
-                    Jadwal berangkat {trip.schedule.departureTime} WIB
-                  </p>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  <CompletenessBadge status={trip.completenessStatus} />
-                  <VerificationBadge status={trip.verificationStatus} />
-                </div>
-              </div>
+          {voyage.trips.map((trip) => {
+            const canVerify = canVerifyTrip(trip);
+            const canReturn = canReturnTrip(trip);
+            const reviewedAt = trip.verifiedAt ? `${formatWibDateTime(trip.verifiedAt)} WIB` : null;
 
-              <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
-                <div>
-                  <dt className="text-xs text-muted-foreground">Berangkat aktual</dt>
-                  <dd className="mt-0.5 font-medium">
-                    {trip.actualDeparture
-                      ? `${formatWibDateTime(trip.actualDeparture)} WIB`
-                      : 'Belum diisi'}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-xs text-muted-foreground">Tiba aktual</dt>
-                  <dd className="mt-0.5 font-medium">
-                    {trip.actualArrival
-                      ? `${formatWibDateTime(trip.actualArrival)} WIB`
-                      : 'Belum diisi'}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-xs text-muted-foreground">Diisi sopir</dt>
-                  <dd className="mt-0.5">
-                    {trip.driverFilledBy?.name ?? 'Belum diisi'}
-                    {trip.driverFilledAt ? ` · ${formatWibDateTime(trip.driverFilledAt)} WIB` : ''}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-xs text-muted-foreground">Diisi ABK</dt>
-                  <dd className="mt-0.5">
-                    {trip.crewFilledBy?.name ?? 'Belum diisi'}
-                    {trip.crewFilledAt ? ` · ${formatWibDateTime(trip.crewFilledAt)} WIB` : ''}
-                  </dd>
-                </div>
-                {trip.passengerCount !== null ? (
+            return (
+              <section
+                key={trip.id}
+                id={`trip-${trip.id}`}
+                className="scroll-mt-24 rounded-lg border p-4"
+                aria-label={DIRECTION_LABELS[trip.schedule.direction]}
+              >
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                   <div>
-                    <dt className="text-xs text-muted-foreground">Penumpang</dt>
-                    <dd className="mt-0.5 font-medium">{trip.passengerCount} orang</dd>
+                    <h3 className="font-medium">
+                      {DIRECTION_LABELS[trip.schedule.direction]} ·{' '}
+                      {formatRouteLabel(trip.schedule.route)}
+                    </h3>
+                    <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
+                      <Clock className="size-3" aria-hidden="true" />
+                      Jadwal berangkat {trip.schedule.departureTime} WIB
+                    </p>
                   </div>
-                ) : null}
-                {trip.issueNotes ? (
-                  <div className="sm:col-span-2">
-                    <dt className="text-xs text-muted-foreground">Kendala</dt>
-                    <dd className="mt-0.5 whitespace-pre-wrap">{trip.issueNotes}</dd>
+                  <div className="flex flex-wrap gap-2">
+                    <CompletenessBadge status={trip.completenessStatus} />
+                    <VerificationBadge status={trip.verificationStatus} />
                   </div>
-                ) : null}
-                {trip.verificationNotes ? (
-                  <div className="sm:col-span-2">
-                    <dt className="text-xs text-muted-foreground">Catatan verifikasi</dt>
-                    <dd className="mt-0.5 whitespace-pre-wrap">{trip.verificationNotes}</dd>
-                  </div>
-                ) : null}
-              </dl>
-
-              <div className="mt-4 border-t pt-4">
-                <h4 className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-                  Pengeluaran
-                </h4>
-                <div className="mt-2">
-                  <ExpenseList tripId={trip.id} expenses={trip.expenses} />
                 </div>
-              </div>
-            </section>
-          ))}
+
+                <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
+                  <div>
+                    <dt className="text-xs text-muted-foreground">Berangkat aktual</dt>
+                    <dd className="mt-0.5 font-medium">
+                      {trip.actualDeparture
+                        ? `${formatWibDateTime(trip.actualDeparture)} WIB`
+                        : 'Belum diisi'}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-xs text-muted-foreground">Tiba aktual</dt>
+                    <dd className="mt-0.5 font-medium">
+                      {trip.actualArrival
+                        ? `${formatWibDateTime(trip.actualArrival)} WIB`
+                        : 'Belum diisi'}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-xs text-muted-foreground">Diisi sopir</dt>
+                    <dd className="mt-0.5">
+                      {trip.driverFilledBy?.name ?? 'Belum diisi'}
+                      {trip.driverFilledAt
+                        ? ` · ${formatWibDateTime(trip.driverFilledAt)} WIB`
+                        : ''}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-xs text-muted-foreground">Diisi ABK</dt>
+                    <dd className="mt-0.5">
+                      {trip.crewFilledBy?.name ?? 'Belum diisi'}
+                      {trip.crewFilledAt ? ` · ${formatWibDateTime(trip.crewFilledAt)} WIB` : ''}
+                    </dd>
+                  </div>
+                  {trip.passengerCount !== null ? (
+                    <div>
+                      <dt className="text-xs text-muted-foreground">Penumpang</dt>
+                      <dd className="mt-0.5 font-medium">{trip.passengerCount} orang</dd>
+                    </div>
+                  ) : null}
+                  {trip.issueNotes ? (
+                    <div className="sm:col-span-2">
+                      <dt className="text-xs text-muted-foreground">Kendala</dt>
+                      <dd className="mt-0.5 whitespace-pre-wrap">{trip.issueNotes}</dd>
+                    </div>
+                  ) : null}
+                </dl>
+
+                <div className="mt-4 border-t pt-4">
+                  <h4 className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+                    Pengeluaran
+                  </h4>
+                  <div className="mt-2">
+                    <ExpenseList tripId={trip.id} expenses={trip.expenses} />
+                  </div>
+                </div>
+
+                <div className="mt-4 border-t pt-4">
+                  <h4 className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+                    Verifikasi Owner
+                  </h4>
+                  <div className="mt-2">
+                    <TripVerificationPanel
+                      tripId={trip.id}
+                      verificationStatus={trip.verificationStatus}
+                      canVerify={canVerify}
+                      canReturn={canReturn}
+                      verificationNotes={trip.verificationNotes}
+                      verifiedByName={trip.verifiedBy?.name ?? null}
+                      verifiedAtLabel={reviewedAt}
+                      verifyAction={verifyTripAction}
+                      returnAction={returnTripAction}
+                    />
+                  </div>
+                </div>
+              </section>
+            );
+          })}
         </CardContent>
       </Card>
     </div>

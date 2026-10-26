@@ -71,7 +71,7 @@ export default async function VoyagesPage({ searchParams }: VoyagesPageProps) {
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <p className="text-sm font-medium text-primary">Operasional</p>
-            <Badge variant="secondary">Fase 5 — Operasional</Badge>
+            <Badge variant="secondary">Fase 6 — Operasional</Badge>
           </div>
           <h1 className="mt-1 text-2xl font-semibold tracking-tight md:text-3xl">Pelayaran</h1>
           <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">

@@ -79,6 +79,11 @@ export const voyageDetailSelect = {
           name: true,
         },
       },
+      verifiedBy: {
+        select: {
+          name: true,
+        },
+      },
       expenses: {
         where: { voidedAt: null },
         orderBy: { createdAt: 'asc' },

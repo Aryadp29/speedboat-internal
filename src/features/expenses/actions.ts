@@ -25,6 +25,7 @@ function revalidateTrip(voyageId: string): void {
   revalidatePath('/abk');
   revalidatePath(`/abk/voyages/${voyageId}`);
   revalidatePath('/owner/voyages');
+  revalidatePath('/owner/verifications');
   revalidatePath(`/owner/voyages/${voyageId}`);
   revalidatePath('/sopir');
 }
