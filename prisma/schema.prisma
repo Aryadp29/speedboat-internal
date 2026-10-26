@@ -1,0 +1,276 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  owner
+  sopir
+  abk
+}
+
+enum VesselStatus {
+  aktif
+  perawatan
+}
+
+enum Direction {
+  berangkat
+  pulang
+}
+
+enum CompletenessStatus {
+  belum
+  sebagian
+  lengkap
+}
+
+enum VerificationStatus {
+  menunggu
+  terverifikasi
+  dikembalikan
+}
+
+enum ExpenseType {
+  bbm
+  lainnya
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String   @db.VarChar(100)
+  username     String   @unique @db.VarChar(50)
+  passwordHash String   @map("password_hash")
+  role         Role
+  phone        String?  @db.VarChar(20)
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  voyagesAsDriver   Voyage[]     @relation("VoyageDriver")
+  crewAssignments   VoyageCrew[]
+  driverFilledTrips Trip[]       @relation("TripDriverFiller")
+  crewFilledTrips   Trip[]       @relation("TripCrewFiller")
+  verifiedTrips     Trip[]       @relation("TripVerifier")
+  expensesCreated   Expense[]    @relation("ExpenseCreator")
+  auditLogs         AuditLog[]
+
+  @@map("users")
+}
+
+model Vessel {
+  id                 String       @id @default(cuid())
+  name               String       @unique @db.VarChar(100)
+  capacity           Int
+  status             VesselStatus @default(aktif)
+  documentExpiryDate DateTime     @map("document_expiry_date") @db.Date
+  createdAt          DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt          DateTime     @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  voyages            Voyage[]
+  maintenanceRecords MaintenanceRecord[]
+
+  @@map("vessels")
+}
+
+model Route {
+  id          String   @id @default(cuid())
+  origin      String   @db.VarChar(100)
+  destination String   @db.VarChar(100)
+  fare        Int?
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  schedules Schedule[]
+
+  @@unique([origin, destination])
+  @@map("routes")
+}
+
+model Schedule {
+  id            String    @id @default(cuid())
+  routeId       String    @map("route_id")
+  departureTime String    @map("departure_time") @db.VarChar(5)
+  voyageNumber  Int       @map("voyage_number")
+  direction     Direction
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt     DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  route       Route        @relation(fields: [routeId], references: [id])
+  trips       Trip[]
+  predictions Prediction[]
+
+  @@unique([routeId, voyageNumber, direction])
+  @@index([voyageNumber, direction])
+  @@map("schedules")
+}
+
+model Voyage {
+  id           String   @id @default(cuid())
+  date         DateTime @db.Date
+  voyageNumber Int      @map("voyage_number")
+  vesselId     String   @map("vessel_id")
+  driverId     String   @map("driver_id")
+  isDummy      Boolean  @default(false) @map("is_dummy")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  vessel Vessel       @relation(fields: [vesselId], references: [id])
+  driver User         @relation("VoyageDriver", fields: [driverId], references: [id])
+  crew   VoyageCrew[]
+  trips  Trip[]
+
+  @@unique([date, voyageNumber])
+  @@index([date])
+  @@index([vesselId])
+  @@map("voyages")
+}
+
+model VoyageCrew {
+  id         String   @id @default(cuid())
+  voyageId   String   @map("voyage_id")
+  userId     String   @map("user_id")
+  isRecorder Boolean  @default(false) @map("is_recorder")
+  isDummy    Boolean  @default(false) @map("is_dummy")
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt  DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  voyage Voyage @relation(fields: [voyageId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id])
+
+  @@unique([voyageId, userId])
+  @@index([userId])
+  @@map("voyage_crew")
+}
+
+model Trip {
+  id                 String             @id @default(cuid())
+  voyageId           String             @map("voyage_id")
+  scheduleId         String             @map("schedule_id")
+  date               DateTime           @db.Date
+  actualDeparture    DateTime?          @map("actual_departure") @db.Timestamptz(3)
+  actualArrival      DateTime?          @map("actual_arrival") @db.Timestamptz(3)
+  issueNotes         String?            @map("issue_notes") @db.Text
+  driverFilledById   String?            @map("driver_filled_by")
+  driverFilledAt     DateTime?          @map("driver_filled_at") @db.Timestamptz(3)
+  passengerCount     Int?               @map("passenger_count")
+  crewFilledById     String?            @map("crew_filled_by")
+  crewFilledAt       DateTime?          @map("crew_filled_at") @db.Timestamptz(3)
+  completenessStatus CompletenessStatus @default(belum) @map("completeness_status")
+  verificationStatus VerificationStatus @default(menunggu) @map("verification_status")
+  verifiedById       String?            @map("verified_by")
+  verifiedAt         DateTime?          @map("verified_at") @db.Timestamptz(3)
+  verificationNotes  String?            @map("verification_notes") @db.Text
+  isDummy            Boolean            @default(false) @map("is_dummy")
+  createdAt          DateTime           @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt          DateTime           @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  voyage             Voyage              @relation(fields: [voyageId], references: [id], onDelete: Cascade)
+  schedule           Schedule            @relation(fields: [scheduleId], references: [id])
+  driverFilledBy     User?               @relation("TripDriverFiller", fields: [driverFilledById], references: [id])
+  crewFilledBy       User?               @relation("TripCrewFiller", fields: [crewFilledById], references: [id])
+  verifiedBy         User?               @relation("TripVerifier", fields: [verifiedById], references: [id])
+  expenses           Expense[]
+  revenues           Revenue[]
+  maintenanceRecords MaintenanceRecord[]
+
+  @@unique([voyageId, scheduleId])
+  @@index([date])
+  @@index([verificationStatus])
+  @@map("trips")
+}
+
+model Expense {
+  id               String      @id @default(cuid())
+  tripId           String      @map("trip_id")
+  type             ExpenseType
+  liters           Decimal?    @db.Decimal(10, 2)
+  amount           Int
+  description      String?     @db.Text
+  receiptPhotoPath String?     @map("receipt_photo_path") @db.Text
+  createdById      String      @map("created_by")
+  isDummy          Boolean     @default(false) @map("is_dummy")
+  createdAt        DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt        DateTime    @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  trip      Trip @relation(fields: [tripId], references: [id], onDelete: Cascade)
+  createdBy User @relation("ExpenseCreator", fields: [createdById], references: [id])
+
+  @@index([tripId])
+  @@map("expenses")
+}
+
+model Revenue {
+  id        String   @id @default(cuid())
+  tripId    String   @map("trip_id")
+  amount    Int
+  source    String   @default("penumpang") @db.VarChar(50)
+  isDummy   Boolean  @default(false) @map("is_dummy")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  trip Trip @relation(fields: [tripId], references: [id], onDelete: Cascade)
+
+  @@index([tripId])
+  @@map("revenues")
+}
+
+model MaintenanceRecord {
+  id           String   @id @default(cuid())
+  vesselId     String   @map("vessel_id")
+  date         DateTime @db.Date
+  serviceType  String   @map("service_type") @db.VarChar(100)
+  cost         Int
+  description  String?  @db.Text
+  sourceTripId String?  @map("source_trip_id")
+  isDummy      Boolean  @default(false) @map("is_dummy")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  vessel     Vessel @relation(fields: [vesselId], references: [id])
+  sourceTrip Trip?  @relation(fields: [sourceTripId], references: [id], onDelete: SetNull)
+
+  @@index([vesselId])
+  @@index([date])
+  @@map("maintenance_records")
+}
+
+model Prediction {
+  id                  String   @id @default(cuid())
+  targetDate          DateTime @map("target_date") @db.Date
+  scheduleId          String   @map("schedule_id")
+  predictedPassengers Int      @map("predicted_passengers")
+  predictedFuelLiters Decimal  @map("predicted_fuel_liters") @db.Decimal(10, 2)
+  method              String   @db.VarChar(50)
+  isDummy             Boolean  @default(false) @map("is_dummy")
+  createdAt           DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt           DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  schedule Schedule @relation(fields: [scheduleId], references: [id], onDelete: Cascade)
+
+  @@unique([targetDate, scheduleId, method])
+  @@index([targetDate])
+  @@map("predictions")
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String   @map("user_id")
+  action    String   @db.VarChar(100)
+  entity    String   @db.VarChar(100)
+  entityId  String   @map("entity_id")
+  timestamp DateTime @default(now()) @db.Timestamptz(3)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+  @@index([timestamp])
+  @@index([entity, entityId])
+  @@map("audit_logs")
+}
