@@ -56,9 +56,9 @@ export async function listTripsAwaitingVerification() {
   return prisma.trip.findMany({
     where: {
       verificationStatus: 'menunggu',
-      completenessStatus: 'lengkap',
-      driverFilledAt: { not: null },
-      crewFilledAt: { not: null },
+      // Laporan yang sudah diisi langsung terlihat Owner, meskipun pasangannya
+      // belum lengkap. Verifikasi tetap menunggu kedua laporan.
+      OR: [{ driverFilledAt: { not: null } }, { crewFilledAt: { not: null } }],
     },
     orderBy: [
       { date: 'asc' },

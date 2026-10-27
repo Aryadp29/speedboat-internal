@@ -19,6 +19,8 @@ Cakupan yang diserahkan:
   pengeluaran, foto nota).
 - Verifikasi Owner, pengembalian laporan, dan penguncian data terverifikasi.
 - Riwayat perawatan kapal dan biayanya.
+- Dasbor ABK dan Sopir dengan ringkasan per leg Berangkat/Pulang, status isian,
+  total biaya, dan catatan pengembalian.
 - Dasbor Owner, laporan terverifikasi, dan prediksi tujuh hari.
 
 Di luar cakupan: pemesanan penumpang, e-tiket, pembayaran penumpang, akun
@@ -35,6 +37,8 @@ secara terbatas sebelum go-live.
 - [ ] Menambah/mengubah akun, kapal, rute, dan jadwal.
 - [ ] Menugaskan kapal, sopir, ABK, dan satu pencatat pada pelayaran.
 - [ ] Melihat antrean verifikasi dan memverifikasi trip lengkap.
+- [ ] Melihat laporan yang baru diisi ABK meskipun laporan Sopir belum lengkap.
+      Tombol verifikasi belum tersedia sampai kedua laporan lengkap.
 - [ ] Mengembalikan trip dengan catatan, lalu melihatnya masuk kembali ke
       antrean setelah diperbaiki.
 - [ ] Membuka foto nota dari detail pelayaran.
@@ -52,6 +56,7 @@ secara terbatas sebelum go-live.
 ### ABK
 
 - [ ] Hanya melihat pelayaran yang ditugaskan.
+- [ ] Melihat ringkasan dua leg dan status isian di dasbor.
 - [ ] ABK pencatat dapat mengisi penumpang, BBM, pengeluaran, dan foto nota.
 - [ ] ABK bukan pencatat hanya dapat melihat data.
 - [ ] Status kelengkapan berubah `belum` → `sebagian` → `lengkap`.
@@ -100,6 +105,7 @@ Sebelum go-live:
   tanggal tersebut dan evaluasi aktual tidak tersedia.
 - Prediksi memakai rata-rata tertimbang, bukan machine learning, dan belum
   memperhitungkan hari libur, cuaca, atau lonjakan khusus.
+- Dasbor pekerja hanya menampilkan tugas hari ini; riwayat belum tersedia.
 - Data terverifikasi dikunci. Koreksi dilakukan lewat pengembalian oleh Owner
   agar jejak audit tetap ada.
 - Perawatan masuk total biaya dan laba per kapal, tetapi tidak dialokasikan ke

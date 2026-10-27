@@ -178,12 +178,17 @@ Halaman master data hanya dapat dibuka oleh Owner:
   tepat satu pencatat pada `/owner/voyages/[id]`.
 - Penugasan terkunci setelah trip memiliki data operasional atau verifikasi.
   Sebelum itu, penugasan masih dapat diubah.
-- Sopir membuka `/sopir` untuk melihat tugas hari ini. Pada setiap trip, Sopir
-  mengisi jam berangkat aktual, jam tiba aktual, dan catatan kendala opsional.
-  Waktu diisi dalam WIB dan waktu tiba harus setelah waktu berangkat.
-- ABK membuka `/abk` untuk melihat pelayaran tempat ia ditugaskan. Hanya ABK
-  pencatat yang melihat form input; ABK lain dapat melihat data yang sudah
-  tercatat.
+- Sopir membuka `/sopir` untuk melihat ringkasan tugas hari ini. Setiap leg
+  Berangkat dan Pulang menampilkan jam aktual, status laporan, catatan
+  pengembalian, dan tombol aksi. Pada setiap trip, Sopir mengisi jam berangkat
+  aktual, jam tiba aktual, dan catatan kendala opsional. Waktu diisi dalam WIB
+  dan waktu tiba harus setelah waktu berangkat.
+- ABK membuka `/abk` untuk melihat ringkasan pelayaran tempat ia ditugaskan,
+  termasuk dua leg Berangkat dan Pulang beserta penumpang, BBM, total biaya, dan
+  status isian. Hanya ABK pencatat yang melihat form input; ABK lain dapat
+  melihat data yang sudah tercatat.
+- Laporan yang sudah diisi langsung terlihat Owner, meskipun laporan pasangannya
+  belum lengkap. Verifikasi tetap menunggu laporan Sopir dan ABK lengkap.
 - ABK pencatat mengisi jumlah penumpang, volume dan biaya BBM, foto nota BBM,
   serta dapat menambah pengeluaran lain beserta foto notanya.
 - Completeness trip: `belum` (belum ada isian), `sebagian` (baru sopir atau ABK),
@@ -192,8 +197,8 @@ Halaman master data hanya dapat dibuka oleh Owner:
 - Data trip yang sudah terverifikasi tidak dapat diubah. Laporan yang
   dikembalikan dapat diperbaiki Sopir atau ABK pencatat dan otomatis masuk
   kembali ke antrean verifikasi.
-- Trip dengan laporan Sopir dan ABK yang lengkap muncul di
-  `/owner/verifications` untuk diperiksa Owner.
+- Trip yang laporannya sudah diisi muncul di `/owner/verifications`; tombol
+  verifikasi baru tersedia setelah laporan Sopir dan ABK lengkap.
 - Penugasan, laporan sopir, laporan ABK, perubahan pengeluaran, verifikasi, dan
   pengembalian trip dicatat ke `audit_logs`.
 
@@ -221,9 +226,11 @@ Halaman master data hanya dapat dibuka oleh Owner:
 
 ## Verifikasi Owner
 
-- Antrean `/owner/verifications` hanya menampilkan trip yang laporan Sopir dan
-  ABK-nya sudah lengkap serta masih berstatus `menunggu`. Urutannya dari tanggal
-  paling lama agar tidak ada laporan yang terlewat.
+- Antrean `/owner/verifications` menampilkan trip berstatus `menunggu` yang sudah
+  memiliki setidaknya satu laporan tersimpan. Laporan yang belum lengkap diberi
+  label "Menunggu laporan Sopir/ABK", sedangkan verifikasi hanya tersedia setelah
+  laporan Sopir dan ABK lengkap. Urutannya dari tanggal paling lama agar tidak
+  ada laporan yang terlewat.
 - Owner memverifikasi dari detail pelayaran setelah memeriksa jam aktual,
   penumpang, pengeluaran, dan foto nota. Verifikasi menetapkan status
   `terverifikasi`, penyetuju, dan waktu verifikasi.

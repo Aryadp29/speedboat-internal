@@ -955,3 +955,36 @@ keamanan dari `next.config.ts`.
 status hidup/mati. Tidak ada detail error, versi, atau kredensial pada respons.
 Pemantauan uptime harus diperlakukan sebagai sinyal, bukan pengganti pemeriksaan
 log dan database.
+
+---
+
+## D-047 — Dasbor pekerja per leg dan antrean Owner yang langsung terlihat
+
+**Tanggal:** 2026-10-27
+**Status:** Diterapkan
+
+**Konteks:** Dasbor `/abk` dan `/sopir` sebelumnya hanya menampilkan daftar
+pelayaran dengan jadwal. Owner baru melihat laporan setelah Sopir dan ABK
+sama-sama mengisi, sehingga laporan ABK yang sudah masuk tidak terlihat sampai
+Sopir menyelesaikan bagiannya. Pekerja juga perlu melihat status Berangkat dan
+Pulang tanpa membuka detail satu per satu.
+
+**Keputusan:** Dasbor ABK dan Sopir menampilkan ringkasan harian dan kartu per
+pelayaran dengan dua leg, yaitu Berangkat dan Pulang. Setiap leg menampilkan jam
+aktual, jumlah penumpang, BBM, total biaya, status isian Sopir/ABK, status
+verifikasi, catatan pengembalian, dan tombol aksi. ABK pencatat tetap mengisi
+penumpang, BBM, pengeluaran, dan nota di halaman detail; Sopir tetap menjadi
+pencatat jam aktual. Aturan tampilan berada di
+`src/features/voyages/dashboard.ts` sebagai fungsi murni.
+
+Antrean `/owner/verifications` kini menampilkan trip `menunggu` yang sudah
+memiliki setidaknya satu laporan tersimpan, dengan label "Menunggu laporan
+Sopir/ABK" bila pasangannya belum mengisi. Verifikasi tetap memakai
+`canVerifyTrip`, sehingga tombol verifikasi baru tersedia setelah kedua laporan
+lengkap. Tidak ada perubahan skema atau migrasi.
+
+**Konsekuensi:** Owner dapat memantau laporan yang masuk lebih awal dan
+mengetahui bagian yang masih ditunggu, tanpa kehilangan penguncian data.
+Hitungan "Menunggu verifikasi" pada dasbor Owner tetap menghitung laporan yang
+sudah lengkap, sedangkan antrean menampilkan total laporan yang masuk. Dasbor
+pekerja hanya menampilkan tugas hari ini; riwayat dan ekspor belum ditambahkan.

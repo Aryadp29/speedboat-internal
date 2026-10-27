@@ -19,6 +19,8 @@ interface TripVerificationPanelProps {
   verificationStatus: VerificationStatus;
   canVerify: boolean;
   canReturn: boolean;
+  driverFilled: boolean;
+  crewFilled: boolean;
   verificationNotes: string | null;
   verifiedByName: string | null;
   verifiedAtLabel: string | null;
@@ -31,6 +33,8 @@ export function TripVerificationPanel({
   verificationStatus,
   canVerify,
   canReturn,
+  driverFilled,
+  crewFilled,
   verificationNotes,
   verifiedByName,
   verifiedAtLabel,
@@ -141,10 +145,15 @@ export function TripVerificationPanel({
   }
 
   if (!canVerify) {
+    const missingReporter = !driverFilled ? 'Sopir' : !crewFilled ? 'ABK' : 'Sopir dan ABK';
+
     return (
       <div className="flex gap-2 rounded-lg border border-dashed px-3 py-2.5 text-sm text-muted-foreground">
         <LockKeyhole className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-        <span>Menunggu laporan lengkap dari Sopir dan ABK sebelum dapat diverifikasi.</span>
+        <span>
+          Menunggu laporan {missingReporter} sebelum dapat diverifikasi. Laporan yang sudah masuk
+          tetap dapat diperiksa sekarang.
+        </span>
       </div>
     );
   }

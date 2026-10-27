@@ -15,7 +15,8 @@ Folder fitur saat ini:
 - `auth`
 - `users`
 - `master-data`
-- `voyages` — termasuk pelayaran harian, trip, penugasan, dan laporan sopir
+- `voyages` — termasuk pelayaran harian, trip, penugasan, laporan sopir, dan
+  aturan dasbor pekerja per leg
 - `expenses` — penumpang, BBM, pengeluaran, foto nota, dan penyajian nota
 - `revenue` — perhitungan pendapatan yang diisolasi
 - `verification` — antrean, aturan, dan aksi verifikasi Owner
