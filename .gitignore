@@ -40,6 +40,9 @@ yarn-error.log*
 # local embedded PostgreSQL data
 /.pgdata
 
+# database backups
+/backups
+
 # runtime storage (foto nota, dsb.)
 /storage/*
 !/storage/.gitkeep
