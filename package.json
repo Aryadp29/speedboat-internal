@@ -25,6 +25,8 @@
     "db:seed": "tsx prisma/seed.ts",
     "db:seed:dummy": "tsx prisma/seed-dummy.ts",
     "db:clean:dummy": "tsx prisma/delete-dummy.ts",
+    "db:backup": "tsx scripts/backup-db.ts",
+    "db:restore": "tsx scripts/restore-db.ts",
     "db:studio": "prisma studio"
   },
   "prisma": {

@@ -239,7 +239,7 @@ tanpa mengubah kode.
 ## D-016 — Advisory keamanan dev-only pada Prisma 6
 
 **Tanggal:** 2026-10-26
-**Status:** Diterima sementara, ditinjau ulang di Fase 10
+**Status:** Diterima; ditinjau ulang di Fase 10
 
 **Konteks:** `npm audit` melaporkan tiga temuan high dari `deepmerge-ts < 8`
 melalui `prisma -> @prisma/config`. Perbaikan otomatis memaksa Prisma 7.10.1,
@@ -253,6 +253,13 @@ belum diuji.
 **Konsekuensi:** Temuan ini wajib ditinjau ulang saat upgrade Prisma atau di
 Fase 10. Jangan menjalankan perintah Prisma terhadap input konfigurasi yang
 tidak tepercaya.
+
+**Tinjauan Fase 10 (2026-10-27):** Tetap memakai Prisma 6.19.3. Rantai terdampak
+hanya CLI Prisma untuk development dan tidak dipakai saat aplikasi melayani
+permintaan. Upgrade ke Prisma 7 ditunda karena memerlukan driver adapter dan
+penyesuaian konfigurasi; lakukan sebagai pekerjaan terpisah dengan pengujian
+migrasi penuh. Mitigasi saat ini: CLI hanya dijalankan oleh pengelola pada
+mesin tepercaya, dan `node_modules` tidak pernah dipublikasikan.
 
 ---
 
@@ -868,3 +875,83 @@ fungsi murni.
 sebelum tanggal operasional dan trip aktualnya sudah diverifikasi. Evaluasi ini
 bukan jaminan performa model dan tidak memakai data `menunggu` atau
 `dikembalikan`. Halaman prediksi tidak mengubah laporan resmi Fase 8.
+
+---
+
+## D-044 — Header keamanan, CSP ber-nonce, dan cache halaman staf
+
+**Tanggal:** 2026-10-27
+**Status:** Diterapkan
+
+**Konteks:** Fase 10 membutuhkan pengerasan sebelum serah terima. Aplikasi
+menyajikan data operasional dan foto nota, sehingga perlu perlindungan terhadap
+clickjacking, sniffing tipe konten, dan penyimpanan cache bersama. CSP ketat
+dengan nonce lebih kuat daripada `script-src 'unsafe-inline'`, tetapi harus
+kompatibel dengan Next.js, React, Recharts, dan mode development.
+
+**Keputusan:** `src/proxy.ts` membuat nonce acak pada setiap permintaan dokumen,
+mengirim `Content-Security-Policy` pada request agar Next.js memberi nonce pada
+script bawaannya, lalu mengirim CSP yang sama pada response. `script-src`
+memakai `'strict-dynamic'`; `style-src` tetap mengizinkan inline style karena
+React, Recharts, dan Tailwind memakainya. Mode development menambahkan
+`'unsafe-eval'` dan `ws:`/`wss:` untuk HMR; produksi menambahkan
+`upgrade-insecure-requests`. Proxy melewati aset statis dan `/api/health`.
+Header lain (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`,
+`Permissions-Policy`, COOP, CORP, dan HSTS di produksi) dipasang lewat
+`next.config.ts`. Header `X-Powered-By` dimatikan. Halaman `/owner`, `/sopir`,
+`/abk`, dan `/login` diberi `Cache-Control: private, no-store`.
+
+**Konsekuensi:** Menambah sumber eksternal (script, font, gambar, API) harus
+disertakan pada CSP di `src/server/security/csp.ts`. CSP ber-nonce membuat
+halaman dirender dinamis; aplikasi memang sudah dinamis karena sesi cookie.
+Proxy berjalan pada setiap permintaan dokumen dan server action, bukan pada aset
+statis. Bila proxy dihapus atau diganti, nonce dan CSP ikut hilang.
+
+---
+
+## D-045 — Backup dan restore memakai pg_dump/pg_restore dengan runbook
+
+**Tanggal:** 2026-10-27
+**Status:** Diterapkan
+
+**Konteks:** Backup database dan prosedur restore harus terdokumentasi sebelum
+serah terima. Cluster `embedded-postgres` untuk development tidak menyertakan
+`pg_dump`/`pg_restore`, sedangkan produksi memakai PostgreSQL standar. Restore
+yang salah dapat menghapus data operasional.
+
+**Keputusan:** Menambahkan `npm run db:backup` dan `npm run db:restore` yang
+membungkus `pg_dump` format custom dan `pg_restore --clean --single-transaction`.
+Kredensial diambil dari `DATABASE_URL`; `PG_BIN_DIR` dapat menunjuk folder
+client tools bila tidak ada di `PATH`. Backup ditulis ke `BACKUP_DIR` (default
+`./backups`) dan diabaikan Git. Restore wajib memakai `CONFIRM_RESTORE=yes` dan
+mendukung `--dry-run`. Folder `UPLOAD_DIR` dicadangkan terpisah karena berisi
+foto nota yang dirujuk database. Prosedur lengkap, jadwal retensi, dan langkah
+verifikasi berada di `docs/OPERATIONS.md`.
+
+**Konsekuensi:** Server produksi wajib memiliki PostgreSQL client tools 16.
+`pg_restore --clean` mengganti objek database, sehingga aplikasi harus berhenti
+dan backup terbaru harus dibuat sebelum restore. Backup database tanpa folder
+foto nota dianggap tidak lengkap. Uji restore ke database terpisah disarankan
+setiap tiga bulan.
+
+---
+
+## D-046 — Health check minimal tanpa data operasional
+
+**Tanggal:** 2026-10-27
+**Status:** Diterapkan
+
+**Konteks:** Pengelola perlu memantau aplikasi dan koneksi database setelah
+serah terima tanpa membuka halaman internal atau mengekspos data operasional.
+
+**Keputusan:** `GET /api/health` mengembalikan `status`, `database`, dan
+`checkedAt`. Respons 200 berarti aplikasi dan database sehat; 503 berarti
+database tidak terjangkau. Endpoint tidak memerlukan sesi, tidak memuat data
+pelayaran atau pengguna, dan memakai `Cache-Control: no-store`. Endpoint
+dikecualikan dari proxy CSP agar pemantauan ringan, tetapi tetap mendapat header
+keamanan dari `next.config.ts`.
+
+**Konsekuensi:** Siapa pun yang dapat menjangkau jaringan aplikasi dapat melihat
+status hidup/mati. Tidak ada detail error, versi, atau kredensial pada respons.
+Pemantauan uptime harus diperlakukan sebagai sinyal, bukan pengganti pemeriksaan
+log dan database.

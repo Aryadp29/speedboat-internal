@@ -4,7 +4,7 @@ Sistem internal untuk operasional, biaya, dan laporan speedboat rute Makarti
 Jaya–Palembang. Aplikasi ini **bukan sistem e-tiket**: tidak ada pemesanan,
 pembayaran, atau akun penumpang.
 
-Status saat ini: **Fase 9 — Prediksi selesai**.
+Status saat ini: **Fase 10 — Pengerasan dan serah terima selesai**.
 
 ## Ruang lingkup
 
@@ -29,6 +29,9 @@ Status saat ini: **Fase 9 — Prediksi selesai**.
 | Lint/format | ESLint + Prettier                             |
 
 Keputusan teknis lengkap ada di [`docs/DECISIONS.md`](docs/DECISIONS.md).
+Panduan operasional, backup, dan restore ada di
+[`docs/OPERATIONS.md`](docs/OPERATIONS.md). Checklist penerimaan dan batasan
+yang diketahui ada di [`docs/HANDOVER.md`](docs/HANDOVER.md).
 
 ## Prasyarat
 
@@ -76,6 +79,19 @@ Untuk produksi, gunakan server PostgreSQL biasa, jalankan
 `npx prisma migrate deploy`, lalu `npm run build && npm start`. Jangan memakai
 cluster `embedded-postgres` untuk produksi.
 
+## Backup dan operasi
+
+- `npm run db:backup` membuat dump PostgreSQL format custom ke `./backups`
+  (diabaikan Git). `npm run db:restore -- <berkas.dump>` memulihkannya dan
+  memerlukan `CONFIRM_RESTORE=yes`.
+- Keduanya memerlukan PostgreSQL client tools 16 (`pg_dump`/`pg_restore`).
+  Bila tidak ada di `PATH`, set `PG_BIN_DIR`.
+- Folder `UPLOAD_DIR` berisi foto nota dan harus dicadangkan bersama database.
+- Endpoint `GET /api/health` mengembalikan 200 saat aplikasi dan database sehat,
+  atau 503 saat database tidak terjangkau.
+- Prosedur lengkap, jadwal retensi, pemantauan, dan penanganan masalah ada di
+  [`docs/OPERATIONS.md`](docs/OPERATIONS.md).
+
 ## Script
 
 | Perintah                 | Fungsi                                   |
@@ -98,6 +114,8 @@ cluster `embedded-postgres` untuk produksi.
 | `npm run db:seed`        | Seed data master dan akun development    |
 | `npm run db:seed:dummy`  | Seed data operasional dummy 56 hari      |
 | `npm run db:clean:dummy` | Menghapus semua data operasional dummy   |
+| `npm run db:backup`      | Backup database dengan `pg_dump`         |
+| `npm run db:restore`     | Restore database dari berkas dump        |
 | `npm run db:studio`      | Prisma Studio                            |
 
 Untuk Playwright, unduh browser sekali:
@@ -380,7 +398,7 @@ menginput data penumpang dan pengeluaran.
 | 7    | Perawatan                   | Selesai |
 | 8    | Dashboard dan laporan       | Selesai |
 | 9    | Prediksi                    | Selesai |
-| 10   | Pengerasan dan serah terima | Belum   |
+| 10   | Pengerasan dan serah terima | Selesai |
 
 Setiap fase berhenti untuk konfirmasi sebelum fase berikutnya.
 
@@ -398,15 +416,28 @@ Setiap fase berhenti untuk konfirmasi sebelum fase berikutnya.
   kepemilikan pelayaran.
 - Login rate limiting diterapkan pada Fase 2; penyimpanan masih in-memory.
 - Sesi bertanda tangan memakai `AUTH_SECRET`; role diperiksa ulang di server.
-- Backup database dan prosedur restore didokumentasikan pada Fase 10.
+- Semua respons mendapat header `X-Content-Type-Options`, `X-Frame-Options`,
+  `Referrer-Policy`, `Permissions-Policy`, COOP, dan CORP. HSTS aktif saat
+  `NODE_ENV=production`.
+- Halaman aplikasi memakai CSP ber-nonce per permintaan melalui `src/proxy.ts`.
+  Script inline lain tidak diizinkan; gaya inline masih diizinkan untuk React,
+  Recharts, dan Tailwind.
+- Halaman `/owner`, `/sopir`, `/abk`, dan `/login` mengirim
+  `Cache-Control: private, no-store`.
+- Backup database dan prosedur restore didokumentasikan di
+  [`docs/OPERATIONS.md`](docs/OPERATIONS.md); restore memerlukan konfirmasi
+  eksplisit dan menghapus objek database saat ini.
+- `GET /api/health` hanya memeriksa koneksi database dan tidak memuat data
+  operasional.
 
 ## Catatan Prisma
 
 Prisma 6.19.3 masih memakai konfigurasi seed di `package.json`, sehingga CLI
 menampilkan peringatan deprecation untuk Prisma 7. Ada advisory keamanan
 dev-only pada rantai dependensi CLI; lihat D-016 di
-[`docs/DECISIONS.md`](docs/DECISIONS.md). Rencana upgrade Prisma ditinjau pada
-Fase 10.
+[`docs/DECISIONS.md`](docs/DECISIONS.md). Fase 10 meninjau ulang temuan ini dan
+memutuskan tetap memakai Prisma 6.19.3; upgrade ke Prisma 7 dikerjakan terpisah
+karena memerlukan driver adapter dan pengujian migrasi penuh.
 
 ## Lisensi
 
