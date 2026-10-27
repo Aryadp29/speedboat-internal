@@ -370,6 +370,8 @@ export default async function VoyageDetailPage({ params, searchParams }: VoyageD
                       verificationStatus={trip.verificationStatus}
                       canVerify={canVerify}
                       canReturn={canReturn}
+                      driverFilled={trip.driverFilledAt !== null}
+                      crewFilled={trip.crewFilledAt !== null}
                       verificationNotes={trip.verificationNotes}
                       verifiedByName={trip.verifiedBy?.name ?? null}
                       verifiedAtLabel={reviewedAt}

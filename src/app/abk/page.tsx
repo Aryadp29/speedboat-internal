@@ -1,17 +1,16 @@
 import type { Metadata } from 'next';
 
 import Link from 'next/link';
-import { ArrowRight, CalendarDays, ClipboardList, Clock, Ship, Users } from 'lucide-react';
+import { AlertTriangle, CalendarDays, ClipboardList, Info, Ship } from 'lucide-react';
 
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { DIRECTION_LABELS, formatRouteLabel } from '@/features/master-data/labels';
-import { CompletenessBadge, VerificationBadge } from '@/features/voyages/components/status-badges';
+import { WorkerDaySummaryCards } from '@/features/voyages/components/worker-day-summary';
+import { WorkerVoyageCard } from '@/features/voyages/components/worker-voyage-card';
+import { summarizeWorkerDay } from '@/features/voyages/dashboard';
 import { ensureVoyagesForDate } from '@/features/voyages/generation';
-import { formatVoyageLabel } from '@/features/voyages/labels';
 import { listCrewVoyagesForDate } from '@/features/voyages/queries';
-import { summarizeVoyageCompleteness } from '@/features/voyages/rules';
 import { formatDateOnlyFull, getWibDateOnly } from '@/lib/date';
 import { requireRole } from '@/server/auth/guard';
 
@@ -25,6 +24,8 @@ export default async function AbkDashboardPage() {
 
   await ensureVoyagesForDate(today);
   const voyages = await listCrewVoyagesForDate(user.id, today);
+  const trips = voyages.flatMap((voyage) => voyage.trips);
+  const summary = summarizeWorkerDay(trips, 'abk');
 
   return (
     <div className="space-y-4">
@@ -36,16 +37,30 @@ export default async function AbkDashboardPage() {
         </p>
       </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <CalendarDays className="size-4 text-primary" aria-hidden="true" />
-            Tugas hari ini
-          </CardTitle>
-          <CardDescription>Hanya pelayaran tempat Anda bertugas yang ditampilkan.</CardDescription>
-        </CardHeader>
-        <CardContent>
-          {voyages.length === 0 ? (
+      <WorkerDaySummaryCards summary={summary} voyageCount={voyages.length} role="abk" />
+
+      {summary.returned > 0 ? (
+        <div className="flex gap-2 rounded-lg border border-destructive/20 bg-destructive/10 px-3 py-2.5 text-xs leading-relaxed text-muted-foreground">
+          <AlertTriangle className="mt-0.5 size-4 shrink-0 text-destructive" aria-hidden="true" />
+          <p>
+            Ada {summary.returned} leg yang dikembalikan Owner. Baca catatan pada kartu pelayaran,
+            lalu perbaiki laporan Anda.
+          </p>
+        </div>
+      ) : null}
+
+      {voyages.length === 0 ? (
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <CalendarDays className="size-4 text-primary" aria-hidden="true" />
+              Tugas hari ini
+            </CardTitle>
+            <CardDescription>
+              Hanya pelayaran tempat Anda bertugas yang ditampilkan.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
             <div className="rounded-lg border border-dashed px-4 py-8 text-center">
               <Ship className="mx-auto size-8 text-muted-foreground" aria-hidden="true" />
               <p className="mt-3 text-sm font-medium">Belum ada tugas</p>
@@ -53,70 +68,21 @@ export default async function AbkDashboardPage() {
                 Hubungi Owner bila pelayaran hari ini belum ditugaskan kepada Anda.
               </p>
             </div>
-          ) : (
-            <div className="space-y-3">
-              {voyages.map((voyage) => {
-                const membership = voyage.crew.find((member) => member.userId === user.id);
-
-                return (
-                  <Link
-                    key={voyage.id}
-                    href={`/abk/voyages/${voyage.id}`}
-                    className="block rounded-xl border bg-background p-4 transition-colors hover:bg-muted/40 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
-                  >
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="min-w-0">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <p className="font-semibold">{formatVoyageLabel(voyage.voyageNumber)}</p>
-                          <Badge variant={membership?.isRecorder ? 'success' : 'outline'}>
-                            {membership?.isRecorder ? 'Pencatat' : 'ABK'}
-                          </Badge>
-                        </div>
-                        <p className="mt-1 flex items-center gap-1 text-sm text-muted-foreground">
-                          <Ship className="size-4 shrink-0" aria-hidden="true" />
-                          {voyage.vessel?.name ?? 'Kapal belum ditugaskan'}
-                        </p>
-                      </div>
-                      <ArrowRight
-                        className="mt-1 size-4 shrink-0 text-muted-foreground"
-                        aria-hidden="true"
-                      />
-                    </div>
-
-                    <div className="mt-3 flex flex-wrap gap-2">
-                      <CompletenessBadge status={summarizeVoyageCompleteness(voyage.trips)} />
-                      {voyage.trips.map((trip) => (
-                        <VerificationBadge key={trip.id} status={trip.verificationStatus} />
-                      ))}
-                    </div>
-
-                    <div className="mt-4 space-y-2 border-t pt-3">
-                      {voyage.trips.map((trip) => (
-                        <div
-                          key={trip.id}
-                          className="flex flex-col gap-1 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between"
-                        >
-                          <span className="flex items-center gap-1">
-                            <Clock className="size-3" aria-hidden="true" />
-                            {DIRECTION_LABELS[trip.schedule.direction]} ·{' '}
-                            {formatRouteLabel(trip.schedule.route)}
-                          </span>
-                          <span>{trip.schedule.departureTime} WIB</span>
-                        </div>
-                      ))}
-                    </div>
-
-                    <div className="mt-3 flex items-center gap-1 text-xs text-muted-foreground">
-                      <Users className="size-3" aria-hidden="true" />
-                      {voyage.crew.length} ABK · buka detail pelayaran
-                    </div>
-                  </Link>
-                );
-              })}
-            </div>
-          )}
-        </CardContent>
-      </Card>
+          </CardContent>
+        </Card>
+      ) : (
+        <div className="space-y-3">
+          {voyages.map((voyage) => (
+            <WorkerVoyageCard
+              key={voyage.id}
+              voyage={voyage}
+              role="abk"
+              userId={user.id}
+              href={`/abk/voyages/${voyage.id}`}
+            />
+          ))}
+        </div>
+      )}
 
       <Card size="sm">
         <CardHeader>
@@ -125,12 +91,19 @@ export default async function AbkDashboardPage() {
             Pencatatan
           </CardTitle>
         </CardHeader>
-        <CardContent>
+        <CardContent className="space-y-3">
           <p className="text-xs leading-relaxed text-muted-foreground">
             Hanya ABK yang ditandai sebagai pencatat yang dapat mengisi penumpang, BBM, pengeluaran,
-            dan foto nota. Buka detail pelayaran untuk mulai mencatat.
+            dan foto nota. Laporan yang sudah disimpan langsung masuk antrean Owner, tetapi baru
+            dapat diverifikasi setelah laporan Sopir juga lengkap.
           </p>
-          <Button asChild variant="outline" className="mt-3 h-10 w-full">
+          {summary.readyForReview > 0 ? (
+            <p className="flex items-start gap-1.5 rounded-md bg-primary/5 px-2.5 py-2 text-xs leading-relaxed text-muted-foreground">
+              <Info className="mt-0.5 size-3.5 shrink-0 text-primary" aria-hidden="true" />
+              {summary.readyForReview} leg sudah lengkap dan siap diperiksa Owner.
+            </p>
+          ) : null}
+          <Button asChild variant="outline" className="h-10 w-full">
             <Link href="/abk">Muat ulang tugas</Link>
           </Button>
         </CardContent>

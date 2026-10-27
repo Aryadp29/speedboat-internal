@@ -372,6 +372,43 @@ test('owner mengembalikan trip lengkap dengan catatan wajib', async ({ page }) =
   }
 });
 
+test('laporan ABK yang sudah diisi langsung tampil di antrean Owner', async ({ page }) => {
+  const date = uniqueFutureDate();
+
+  try {
+    const { voyageId, tripIds } = await createCompleteVoyage(date);
+
+    // Simulasikan ABK menyimpan lebih dulu; Sopir belum mengisi.
+    await prisma.trip.updateMany({
+      where: { voyageId },
+      data: {
+        actualDeparture: null,
+        actualArrival: null,
+        driverFilledById: null,
+        driverFilledAt: null,
+        completenessStatus: 'sebagian',
+      },
+    });
+
+    await loginAs(page, 'owner1', 'owner123', /\/owner$/);
+    await page.goto('/owner/verifications');
+
+    await expect(page.getByText('Menunggu laporan Sopir').first()).toBeVisible();
+
+    const queueLink = page.locator(`a[href="/owner/voyages/${voyageId}#trip-${tripIds[0]}"]`);
+    await expect(queueLink).toBeVisible();
+    await queueLink.click();
+
+    const outbound = page.getByRole('region', { name: 'Berangkat' });
+    await expect(
+      outbound.getByText(/Menunggu laporan Sopir sebelum dapat diverifikasi/),
+    ).toBeVisible();
+    await expect(outbound.getByRole('button', { name: 'Verifikasi trip' })).toHaveCount(0);
+  } finally {
+    await cleanupVoyagesForDate(date);
+  }
+});
+
 test('role selain owner tidak dapat membuka antrean verifikasi', async ({ page }) => {
   await loginAs(page, 'abk1', 'abk123', /\/abk$/);
   await page.goto('/owner/verifications');
