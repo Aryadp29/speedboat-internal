@@ -270,9 +270,12 @@ test('owner memverifikasi trip lengkap, mengunci data, lalu dapat membuka kembal
         entity: 'trip',
         entityId: outboundTripId,
       },
-      select: { id: true },
+      select: { id: true, metadata: true },
     });
     expect(returnAudit).not.toBeNull();
+    expect(returnAudit?.metadata).toEqual({
+      notes: 'Nominal BBM perlu dicocokkan ulang dengan nota.',
+    });
 
     const returningDriver = await openNewContextPage(browser, 'sopir1', 'sopir123', /\/sopir$/);
 
@@ -413,4 +416,139 @@ test('role selain owner tidak dapat membuka antrean verifikasi', async ({ page }
   await loginAs(page, 'abk1', 'abk123', /\/abk$/);
   await page.goto('/owner/verifications');
   await expect(page).toHaveURL(/\/abk$/);
+});
+
+test('owner membatalkan trip dengan alasan wajib dan pekerja tidak dapat mengubahnya', async ({
+  page,
+  browser,
+}) => {
+  const date = uniqueFutureDate();
+
+  try {
+    const { voyageId, tripIds } = await createCompleteVoyage(date);
+    const outboundTripId = tripIds[0];
+    const reason = 'Cuaca buruk, trip tidak diberangkatkan.';
+
+    await loginAs(page, 'owner1', 'owner123', /\/owner$/);
+    await page.goto(`/owner/voyages/${voyageId}`);
+
+    const outbound = page.getByRole('region', { name: 'Berangkat' });
+    await outbound.getByRole('button', { name: 'Batalkan trip' }).click();
+    await outbound.getByRole('button', { name: 'Ya, batalkan trip' }).click();
+
+    await expect(outbound.getByText('Alasan pembatalan minimal 5 karakter.')).toBeVisible();
+
+    await outbound.getByLabel('Alasan pembatalan').fill(reason);
+    await outbound.getByRole('button', { name: 'Ya, batalkan trip' }).click();
+
+    await expect(page).toHaveURL(/saved=cancelled$/);
+    await expect(
+      page.getByText('Trip berhasil dibatalkan. Data yang sudah tercatat tetap tersimpan.'),
+    ).toBeVisible();
+    await expect(outbound.getByText('Trip dibatalkan', { exact: true })).toBeVisible();
+    await expect(outbound.getByText(reason)).toBeVisible();
+
+    const cancelledTrip = await prisma.trip.findUniqueOrThrow({
+      where: { id: outboundTripId },
+      select: {
+        verificationStatus: true,
+        cancellationReason: true,
+        cancelledAt: true,
+        cancelledBy: {
+          select: { username: true },
+        },
+      },
+    });
+
+    expect(cancelledTrip.verificationStatus).toBe('dibatalkan');
+    expect(cancelledTrip.cancellationReason).toBe(reason);
+    expect(cancelledTrip.cancelledAt).not.toBeNull();
+    expect(cancelledTrip.cancelledBy?.username).toBe('owner1');
+
+    const cancelAudit = await prisma.auditLog.findFirst({
+      where: {
+        action: 'trip.cancel',
+        entity: 'trip',
+        entityId: outboundTripId,
+      },
+      select: { id: true, metadata: true },
+    });
+    expect(cancelAudit).not.toBeNull();
+    expect(cancelAudit?.metadata).toEqual({ reason });
+
+    await page.goto('/owner/verifications');
+    await expect(
+      page.locator(`a[href="/owner/voyages/${voyageId}#trip-${outboundTripId}"]`),
+    ).toHaveCount(0);
+
+    const driver = await openNewContextPage(browser, 'sopir1', 'sopir123', /\/sopir$/);
+
+    try {
+      await driver.page.goto(`/sopir/voyages/${voyageId}`);
+      const driverOutbound = driver.page.getByRole('region', { name: 'Trip Berangkat' });
+      await expect(driverOutbound.getByText(/Trip dibatalkan Owner/)).toBeVisible();
+      await expect(driverOutbound.getByText(reason)).toBeVisible();
+      await expect(driverOutbound.getByRole('button', { name: 'Simpan laporan trip' })).toHaveCount(
+        0,
+      );
+    } finally {
+      await driver.close();
+    }
+
+    const crew = await openNewContextPage(browser, 'abk1', 'abk123', /\/abk$/);
+
+    try {
+      await crew.page.goto(`/abk/voyages/${voyageId}`);
+      const crewOutbound = crew.page.getByRole('region', { name: 'Trip Berangkat' });
+      await expect(crewOutbound.getByText(/Trip dibatalkan Owner/)).toBeVisible();
+      await expect(crewOutbound.getByText(reason)).toBeVisible();
+      await expect(crewOutbound.getByRole('button', { name: 'Simpan laporan ABK' })).toHaveCount(0);
+    } finally {
+      await crew.close();
+    }
+  } finally {
+    await cleanupVoyagesForDate(date);
+  }
+});
+
+test('trip terverifikasi harus dibuka kembali sebelum dapat dibatalkan', async ({ page }) => {
+  const date = uniqueFutureDate();
+
+  try {
+    const { voyageId, tripIds } = await createCompleteVoyage(date);
+    const outboundTripId = tripIds[0];
+
+    await prisma.trip.update({
+      where: { id: outboundTripId },
+      data: {
+        verificationStatus: 'terverifikasi',
+        verifiedAt: new Date(),
+        verifiedById: (
+          await prisma.user.findUniqueOrThrow({
+            where: { username: 'owner1' },
+            select: { id: true },
+          })
+        ).id,
+      },
+    });
+
+    await loginAs(page, 'owner1', 'owner123', /\/owner$/);
+    await page.goto(`/owner/voyages/${voyageId}`);
+
+    const outbound = page.getByRole('region', { name: 'Berangkat' });
+    await expect(outbound.getByRole('button', { name: 'Batalkan trip' })).toHaveCount(0);
+    await expect(
+      outbound.getByText(
+        'Trip sudah terverifikasi. Buka kembali trip untuk perbaikan sebelum membatalkannya.',
+      ),
+    ).toBeVisible();
+
+    const trip = await prisma.trip.findUniqueOrThrow({
+      where: { id: outboundTripId },
+      select: { verificationStatus: true },
+    });
+    expect(trip.verificationStatus).toBe('terverifikasi');
+  } finally {
+    await cleanupVoyagesForDate(date);
+  }
 });

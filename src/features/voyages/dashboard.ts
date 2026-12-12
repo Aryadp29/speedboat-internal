@@ -2,7 +2,8 @@ import type { ExpenseType, VerificationStatus } from '@prisma/client';
 
 export type WorkerRole = 'sopir' | 'abk';
 
-export type WorkerTripState = 'needs-input' | 'waiting-partner' | 'ready' | 'verified' | 'returned';
+export type WorkerTripState =
+  'needs-input' | 'waiting-partner' | 'ready' | 'verified' | 'returned' | 'cancelled';
 
 export interface WorkerTripRecord {
   driverFilledAt: Date | null;
@@ -17,6 +18,7 @@ export interface WorkerDaySummary {
   readyForReview: number;
   returned: number;
   verified: number;
+  cancelled: number;
 }
 
 export interface WorkerExpenseRecord {
@@ -50,6 +52,10 @@ function partnerReportFilled(trip: WorkerTripRecord, role: WorkerRole): boolean 
  * Sopir maupun ABK.
  */
 export function getWorkerTripState(trip: WorkerTripRecord, role: WorkerRole): WorkerTripState {
+  if (trip.verificationStatus === 'dibatalkan') {
+    return 'cancelled';
+  }
+
   if (trip.verificationStatus === 'terverifikasi') {
     return 'verified';
   }
@@ -77,6 +83,7 @@ export function summarizeWorkerDay(trips: WorkerTripRecord[], role: WorkerRole):
     readyForReview: 0,
     returned: 0,
     verified: 0,
+    cancelled: 0,
   };
 
   for (const trip of trips) {
@@ -95,6 +102,9 @@ export function summarizeWorkerDay(trips: WorkerTripRecord[], role: WorkerRole):
         break;
       case 'verified':
         summary.verified += 1;
+        break;
+      case 'cancelled':
+        summary.cancelled += 1;
         break;
     }
   }

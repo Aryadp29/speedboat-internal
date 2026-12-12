@@ -12,7 +12,7 @@ Status saat ini: **Fase 10 — Pengerasan dan serah terima selesai**.
 - 2 pelayaran per hari; setiap pelayaran adalah paket pulang-pergi.
 - Tiga role: Owner, Sopir, dan ABK.
 - Pencatatan jam keberangkatan/kedatangan, kendala, penumpang, BBM, pengeluaran,
-  foto nota, verifikasi owner, perawatan, laporan, dan prediksi.
+  foto nota, verifikasi owner, pembatalan trip, perawatan, laporan, dan prediksi.
 
 ## Teknologi
 
@@ -31,7 +31,9 @@ Status saat ini: **Fase 10 — Pengerasan dan serah terima selesai**.
 Keputusan teknis lengkap ada di [`docs/DECISIONS.md`](docs/DECISIONS.md).
 Panduan operasional, backup, dan restore ada di
 [`docs/OPERATIONS.md`](docs/OPERATIONS.md). Checklist penerimaan dan batasan
-yang diketahui ada di [`docs/HANDOVER.md`](docs/HANDOVER.md).
+yang diketahui ada di [`docs/HANDOVER.md`](docs/HANDOVER.md). Draf Section 5–10
+untuk Progres Akhir, termasuk daftar bukti mitra yang masih diperlukan, ada di
+[`docs/progres-akhir/`](docs/progres-akhir/README.md).
 
 ## Prasyarat
 
@@ -74,6 +76,14 @@ Buka <http://localhost:3000>.
 Pada Windows PowerShell, gunakan `Copy-Item .env.example .env` sebagai
 pengganti `cp`. Database lokal ditulis ke `.pgdata/` (diabaikan Git). Tekan
 Ctrl+C di terminal database untuk menghentikannya.
+
+Untuk membuka aplikasi dari tablet atau HP di jaringan yang sama, jalankan dev
+server dengan `npm run dev -- -H 0.0.0.0`, lalu buka
+`http://<IP-komputer>:3000` dan izinkan port 3000 di firewall. Dev server sudah
+mengizinkan origin IPv4 privat; hostname lain seperti tunnel dapat ditambahkan
+lewat `ALLOWED_DEV_ORIGINS` (dipisah koma). Perubahan `next.config.ts`
+memerlukan restart dev server, dan halaman di perangkat perlu dimuat ulang
+setelahnya.
 
 Untuk produksi, gunakan server PostgreSQL biasa, jalankan
 `npx prisma migrate deploy`, lalu `npm run build && npm start`. Jangan memakai
@@ -193,10 +203,14 @@ Halaman master data hanya dapat dibuka oleh Owner:
   serta dapat menambah pengeluaran lain beserta foto notanya.
 - Completeness trip: `belum` (belum ada isian), `sebagian` (baru sopir atau ABK),
   dan `lengkap` (sopir dan ABK sudah mengisi). Status warna: hijau untuk lengkap/
-  terverifikasi, kuning untuk sebagian/menunggu, dan merah untuk dikembalikan.
+  terverifikasi, kuning untuk sebagian/menunggu, dan merah untuk dikembalikan
+  atau dibatalkan.
 - Data trip yang sudah terverifikasi tidak dapat diubah. Laporan yang
   dikembalikan dapat diperbaiki Sopir atau ABK pencatat dan otomatis masuk
   kembali ke antrean verifikasi.
+- Trip yang tidak jadi beroperasi dapat dibatalkan Owner selama belum
+  terverifikasi. Pembatalan wajib disertai alasan, tampil di area Sopir dan ABK,
+  dan mengunci laporan tanpa menghapus data yang sudah tercatat.
 - Trip yang laporannya sudah diisi muncul di `/owner/verifications`; tombol
   verifikasi baru tersedia setelah laporan Sopir dan ABK lengkap.
 - Penugasan, laporan sopir, laporan ABK, perubahan pengeluaran, verifikasi, dan
@@ -241,8 +255,13 @@ Halaman master data hanya dapat dibuka oleh Owner:
   kembali ke `menunggu` untuk diperiksa ulang.
 - Owner dapat membuka kembali trip yang sudah terverifikasi melalui tindakan
   pengembalian yang disengaja. Tindakan ini juga wajib disertai catatan.
-- Verifikasi dan pengembalian dicatat sebagai `trip.verify` dan `trip.return`
-  pada `audit_logs`.
+- Trip berstatus `menunggu` atau `dikembalikan` dapat dibatalkan dengan alasan
+  5–1.000 karakter. Trip `terverifikasi` harus dibuka kembali lebih dulu agar
+  pembatalan tidak menjadi jalan pintas mengubah data final. Trip `dibatalkan`
+  tidak muncul di antrean verifikasi, laporan resmi, prediksi, atau hitungan
+  laporan belum lengkap.
+- Verifikasi, pengembalian, dan pembatalan dicatat sebagai `trip.verify`,
+  `trip.return`, dan `trip.cancel` pada `audit_logs`.
 
 ## Perawatan kapal
 
@@ -416,8 +435,8 @@ Setiap fase berhenti untuk konfirmasi sebelum fase berikutnya.
 - Password di-hash dengan bcrypt; tidak pernah disimpan dalam teks biasa.
 - Rahasia hanya di `.env`; `.env.example` tidak berisi nilai asli.
 - Upload dibatasi tipe dan ukuran, disimpan di luar `public/`.
-- Aksi penting dicatat ke `audit_logs`, termasuk verifikasi, pengembalian trip,
-  dan perubahan catatan perawatan.
+- Aksi penting dicatat ke `audit_logs`, termasuk verifikasi, pengembalian,
+  pembatalan trip, dan perubahan catatan perawatan.
 - Foto nota divalidasi dari signature berkas, disimpan dengan nama acak di luar
   `public/`, dan hanya disajikan lewat route yang memeriksa sesi serta
   kepemilikan pelayaran.

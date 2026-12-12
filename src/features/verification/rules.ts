@@ -31,3 +31,12 @@ export function canReturnTrip(state: VerificationReviewState): boolean {
     hasCompleteTripReport(state)
   );
 }
+
+/**
+ * Pembatalan menutup trip yang tidak jadi beroperasi. Trip yang sudah
+ * terverifikasi harus dibuka kembali lebih dulu agar keputusan Owner tetap
+ * melewati satu jalur koreksi yang tercatat.
+ */
+export function canCancelTrip(state: Pick<VerificationReviewState, 'verificationStatus'>): boolean {
+  return state.verificationStatus === 'menunggu' || state.verificationStatus === 'dikembalikan';
+}

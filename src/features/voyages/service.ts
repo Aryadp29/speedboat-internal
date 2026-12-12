@@ -16,7 +16,7 @@ interface DriverReportSaved {
   tripId: string;
   voyageId: string;
   date: Date;
-  verificationStatus: 'menunggu' | 'terverifikasi' | 'dikembalikan';
+  verificationStatus: 'menunggu' | 'terverifikasi' | 'dikembalikan' | 'dibatalkan';
 }
 
 export async function assignVoyage(input: AssignVoyageInput): Promise<ServiceResult<VoyageSaved>> {

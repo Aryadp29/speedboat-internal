@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { canReturnTrip, canVerifyTrip, hasCompleteTripReport } from '@/features/verification/rules';
+import {
+  canCancelTrip,
+  canReturnTrip,
+  canVerifyTrip,
+  hasCompleteTripReport,
+} from '@/features/verification/rules';
 
 const completeWaiting = {
   verificationStatus: 'menunggu' as const,
@@ -20,12 +25,21 @@ describe('trip verification rules', () => {
     expect(canVerifyTrip({ ...completeWaiting, driverFilledAt: null })).toBe(false);
     expect(canVerifyTrip({ ...completeWaiting, verificationStatus: 'terverifikasi' })).toBe(false);
     expect(canVerifyTrip({ ...completeWaiting, verificationStatus: 'dikembalikan' })).toBe(false);
+    expect(canVerifyTrip({ ...completeWaiting, verificationStatus: 'dibatalkan' })).toBe(false);
   });
 
   it('allows returning a complete waiting or verified trip', () => {
     expect(canReturnTrip(completeWaiting)).toBe(true);
     expect(canReturnTrip({ ...completeWaiting, verificationStatus: 'terverifikasi' })).toBe(true);
     expect(canReturnTrip({ ...completeWaiting, verificationStatus: 'dikembalikan' })).toBe(false);
+    expect(canReturnTrip({ ...completeWaiting, verificationStatus: 'dibatalkan' })).toBe(false);
     expect(canReturnTrip({ ...completeWaiting, crewFilledAt: null })).toBe(false);
+  });
+
+  it('allows cancellation only before verification', () => {
+    expect(canCancelTrip(completeWaiting)).toBe(true);
+    expect(canCancelTrip({ ...completeWaiting, verificationStatus: 'dikembalikan' })).toBe(true);
+    expect(canCancelTrip({ ...completeWaiting, verificationStatus: 'terverifikasi' })).toBe(false);
+    expect(canCancelTrip({ ...completeWaiting, verificationStatus: 'dibatalkan' })).toBe(false);
   });
 });

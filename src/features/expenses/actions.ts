@@ -70,6 +70,11 @@ export async function saveCrewTripReportAction(
     action: 'trip.crew_report',
     entity: 'trip',
     entityId: saved.tripId,
+    metadata: {
+      passengerCount: parsed.data.passengerCount,
+      fuelLiters: parsed.data.fuelLiters,
+      fuelAmount: parsed.data.fuelAmount,
+    },
   });
 
   revalidateTrip(saved.voyageId);
@@ -117,6 +122,11 @@ export async function addOtherExpenseAction(
     action: 'expense.create',
     entity: 'expense',
     entityId: saved.expenseId,
+    metadata: {
+      tripId: saved.tripId,
+      description: parsed.data.description,
+      amount: parsed.data.amount,
+    },
   });
 
   revalidateTrip(saved.voyageId);
@@ -157,6 +167,7 @@ export async function voidOtherExpenseAction(
     action: 'expense.void',
     entity: 'expense',
     entityId: saved.expenseId,
+    metadata: { tripId: saved.tripId },
   });
 
   revalidateTrip(saved.voyageId);

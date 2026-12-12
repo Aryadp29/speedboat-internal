@@ -988,3 +988,72 @@ mengetahui bagian yang masih ditunggu, tanpa kehilangan penguncian data.
 Hitungan "Menunggu verifikasi" pada dasbor Owner tetap menghitung laporan yang
 sudah lengkap, sedangkan antrean menampilkan total laporan yang masuk. Dasbor
 pekerja hanya menampilkan tugas hari ini; riwayat dan ekspor belum ditambahkan.
+
+---
+
+## D-048 — Pembatalan trip memakai status verifikasi dan bersifat final
+
+**Tanggal:** 2026-11-20
+**Status:** Diterapkan
+
+**Konteks:** Trip dapat batal beroperasi karena cuaca, kerusakan, atau sebab
+lain. Tanpa status khusus, trip semacam ini tetap muncul sebagai pekerjaan yang
+belum lengkap, terus menagih laporan Sopir/ABK, dan mengotori antrean
+verifikasi, laporan, serta prediksi. Menghapus trip bukan pilihan karena data
+yang sudah tercatat adalah bagian riwayat.
+
+**Keputusan:** Status `dibatalkan` ditambahkan ke enum `VerificationStatus`,
+bukan membuat enum baru, agar semua aturan verifikasi yang ada tetap satu
+sumber. Trip menyimpan `cancelled_at`, `cancelled_by`, dan
+`cancellation_reason`. Owner hanya dapat membatalkan trip berstatus `menunggu`
+atau `dikembalikan` dengan alasan 5–1.000 karakter. Trip `terverifikasi` harus
+dibuka kembali lebih dulu. Pembatalan berjalan dalam transaksi serializable,
+dicatat sebagai `trip.cancel`, dan tidak menghapus laporan, pengeluaran,
+pendapatan, atau jejak verifikasi sebelumnya.
+
+Status `dibatalkan` mengunci laporan Sopir dan ABK melalui
+`canEditDriverReport`/`canEditCrewReport`. Trip dibatalkan tidak masuk antrean
+verifikasi, laporan resmi, dasar prediksi, atau hitungan laporan belum lengkap.
+Dasbor pekerja menampilkan status dan alasan pembatalan tanpa form input.
+
+**Konsekuensi:** Pembatalan bersifat final pada versi ini; belum ada pemulihan
+dari UI. Kesalahan pembatalan harus ditangani secara administratif di database
+dengan pertimbangan audit. Karena status berbagi enum dengan verifikasi, setiap
+query yang memakai `verificationStatus` perlu memikirkan apakah trip
+`dibatalkan` ikut atau harus dikecualikan. Migrasi
+`20261120150543_trip_cancellation` menambahkan nilai enum, tiga kolom trip, dan
+relasi ke pengguna pembatal.
+
+---
+
+## D-049 — Metadata audit dan `CHECK` constraint database
+
+**Tanggal:** 2026-12-12
+**Status:** Diterapkan
+
+**Konteks:** Audit aplikasi menemukan dua kelemahan integritas. Pertama, jejak
+audit hanya menyimpan pelaku, aksi, entitas, dan ID sehingga alasan pembatalan
+atau nilai yang dicatat tidak dapat ditelusuri dari audit. Kedua, beberapa
+nominal, volume, kapasitas, dan nilai prediksi hanya divalidasi di aplikasi;
+penulisan langsung ke database atau seed dapat memasukkan nilai negatif.
+
+**Keputusan:** `audit_logs` mendapat kolom `metadata` JSONB yang bersifat
+opsional. Helper `recordAuditLog` menerima `metadata` bertipe
+`Prisma.InputJsonValue`, dan titik aksi kritis mengisi konteks secukupnya:
+alasan pembatalan, catatan pengembalian, jumlah penumpang/BBM, nominal
+pengeluaran, biaya perawatan, penugasan pelayaran, serta perubahan pengguna dan
+master data. Metadata tidak boleh memuat password, token, atau data pribadi yang
+tidak diperlukan. Penulisan audit tetap best-effort.
+
+Migrasi `20261212000000_audit_metadata_and_checks` juga menambahkan 11 `CHECK`
+constraint: nominal pengeluaran/pendapatan/biaya perawatan tidak negatif, liter
+BBM positif bila diisi, kapasitas kapal positif, tarif rute tidak negatif,
+jumlah penumpang tidak negatif, nomor voyage positif, serta prediksi penumpang
+dan BBM tidak negatif.
+
+**Konsekuensi:** Database menolak nilai mustahil meskipun validasi aplikasi
+dilewati. `metadata` mencatat konteks nilai kunci, tetapi bukan diff sebelum dan
+sesudah per kolom; keterbatasan ini tetap tercatat sebagai L-10. Constraint baru
+diverifikasi dengan `scripts/check-db-constraints.ts`, yang membuat data uji di
+dalam satu transaksi lalu me-rollback seluruhnya. Bukti lengkap berada di
+`docs/progres-akhir/bukti/07-pengujian/2026-12-12-perbaikan-a04-a06.md`.

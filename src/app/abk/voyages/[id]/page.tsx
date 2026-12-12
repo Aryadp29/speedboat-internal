@@ -138,6 +138,17 @@ export default async function CrewVoyagePage({ params, searchParams }: CrewVoyag
                   </div>
                 ) : null}
 
+                {trip.verificationStatus === 'dibatalkan' ? (
+                  <div className="flex gap-2 rounded-lg border border-destructive/20 bg-destructive/10 px-3 py-2.5 text-sm text-muted-foreground">
+                    <Info className="mt-0.5 size-4 shrink-0 text-destructive" aria-hidden="true" />
+                    <span>
+                      Trip dibatalkan Owner
+                      {trip.cancellationReason ? `: ${trip.cancellationReason}` : '.'} Trip ini
+                      tidak beroperasi dan datanya tidak dapat diubah.
+                    </span>
+                  </div>
+                ) : null}
+
                 <dl className="grid gap-3 text-sm sm:grid-cols-2">
                   <div>
                     <dt className="text-xs text-muted-foreground">Berangkat aktual</dt>
@@ -211,10 +222,21 @@ export default async function CrewVoyagePage({ params, searchParams }: CrewVoyag
                   </div>
                 ) : (
                   <div className="space-y-4 border-t pt-5">
-                    {trip.verificationStatus === 'terverifikasi' ? (
-                      <div className="flex gap-2 rounded-lg border border-success/20 bg-success/10 px-3 py-2.5 text-sm text-success">
+                    {trip.verificationStatus === 'terverifikasi' ||
+                    trip.verificationStatus === 'dibatalkan' ? (
+                      <div
+                        className={`flex gap-2 rounded-lg border px-3 py-2.5 text-sm ${
+                          trip.verificationStatus === 'dibatalkan'
+                            ? 'border-destructive/20 bg-destructive/10 text-destructive'
+                            : 'border-success/20 bg-success/10 text-success'
+                        }`}
+                      >
                         <LockKeyhole className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-                        <span>Data trip sudah terverifikasi dan tidak dapat diubah.</span>
+                        <span>
+                          {trip.verificationStatus === 'dibatalkan'
+                            ? 'Trip sudah dibatalkan dan datanya tidak dapat diubah.'
+                            : 'Data trip sudah terverifikasi dan tidak dapat diubah.'}
+                        </span>
                       </div>
                     ) : !isRecorder ? (
                       <div className="flex gap-2 rounded-lg border border-primary/20 bg-primary/5 px-3 py-2.5 text-xs leading-relaxed text-muted-foreground">

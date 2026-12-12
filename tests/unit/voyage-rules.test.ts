@@ -41,6 +41,7 @@ describe('voyage assignment rules', () => {
     ['verification timestamp', { verifiedAt: new Date('2026-10-26T09:00:00Z') }],
     ['verified status', { verificationStatus: 'terverifikasi' as const }],
     ['returned status', { verificationStatus: 'dikembalikan' as const }],
+    ['cancelled status', { verificationStatus: 'dibatalkan' as const }],
     ['expenses', { _count: { expenses: 1, revenues: 0 } }],
     ['revenue', { _count: { expenses: 0, revenues: 1 } }],
   ])('locks the voyage when it has %s', (_label, change) => {
@@ -84,6 +85,7 @@ describe('driver report rules', () => {
     expect(canEditDriverReport('menunggu')).toBe(true);
     expect(canEditDriverReport('dikembalikan')).toBe(true);
     expect(canEditDriverReport('terverifikasi')).toBe(false);
+    expect(canEditDriverReport('dibatalkan')).toBe(false);
   });
 });
 

@@ -55,6 +55,8 @@ export const voyageDetailSelect = {
       verificationStatus: true,
       verificationNotes: true,
       verifiedAt: true,
+      cancellationReason: true,
+      cancelledAt: true,
       schedule: {
         select: {
           id: true,
@@ -80,6 +82,11 @@ export const voyageDetailSelect = {
         },
       },
       verifiedBy: {
+        select: {
+          name: true,
+        },
+      },
+      cancelledBy: {
         select: {
           name: true,
         },

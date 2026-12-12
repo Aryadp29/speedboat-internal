@@ -57,6 +57,11 @@ export async function createVesselAction(
       action: 'vessel.create',
       entity: 'vessel',
       entityId: result.value.id,
+      metadata: {
+        name: parsed.data.name,
+        capacity: parsed.data.capacity,
+        status: parsed.data.status,
+      },
     });
   } catch (error) {
     console.error('Failed to create vessel', error);
@@ -96,6 +101,11 @@ export async function updateVesselAction(
       action: 'vessel.update',
       entity: 'vessel',
       entityId: result.value.id,
+      metadata: {
+        name: parsed.data.name,
+        capacity: parsed.data.capacity,
+        status: parsed.data.status,
+      },
     });
   } catch (error) {
     console.error('Failed to update vessel', error);
@@ -134,6 +144,11 @@ export async function createRouteAction(
       action: 'route.create',
       entity: 'route',
       entityId: result.value.id,
+      metadata: {
+        origin: parsed.data.origin,
+        destination: parsed.data.destination,
+        fare: parsed.data.fare,
+      },
     });
   } catch (error) {
     console.error('Failed to create route', error);
@@ -173,6 +188,11 @@ export async function updateRouteAction(
       action: 'route.update',
       entity: 'route',
       entityId: result.value.id,
+      metadata: {
+        origin: parsed.data.origin,
+        destination: parsed.data.destination,
+        fare: parsed.data.fare,
+      },
     });
   } catch (error) {
     console.error('Failed to update route', error);
@@ -213,6 +233,12 @@ export async function createScheduleAction(
       action: 'schedule.create',
       entity: 'schedule',
       entityId: result.value.id,
+      metadata: {
+        routeId: parsed.data.routeId,
+        departureTime: parsed.data.departureTime,
+        voyageNumber: parsed.data.voyageNumber,
+        direction: parsed.data.direction,
+      },
     });
   } catch (error) {
     console.error('Failed to create schedule', error);
@@ -252,6 +278,12 @@ export async function updateScheduleAction(
       action: 'schedule.update',
       entity: 'schedule',
       entityId: result.value.id,
+      metadata: {
+        routeId: parsed.data.routeId,
+        departureTime: parsed.data.departureTime,
+        voyageNumber: parsed.data.voyageNumber,
+        direction: parsed.data.direction,
+      },
     });
   } catch (error) {
     console.error('Failed to update schedule', error);

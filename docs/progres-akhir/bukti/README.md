@@ -1,0 +1,39 @@
+# Bukti Progres Akhir
+
+Folder ini menampung bukti yang tidak boleh dikarang. Buat subfolder berikut
+saat bukti tersedia, lalu perbarui tautannya pada dokumen Section 5–10.
+
+| Folder                | Isi                                                                    | Dipakai pada  |
+| --------------------- | ---------------------------------------------------------------------- | ------------- |
+| `01-instrumen/`       | Instrumen 1–4 yang sudah diisi                                         | Section 5, 7  |
+| `02-observasi/`       | Foto buku, nota, rekap Excel, tangkapan layar WhatsApp yang disamarkan | 5.1, 6.1, 7.2 |
+| `03-validasi/`        | Notulen validasi BPMN/KF dan daftar hadir                              | 6.4           |
+| `04-persetujuan/`     | Notulen atau tangkapan layar persetujuan ruang lingkup                 | 5.4           |
+| `05-data-nyata/`      | Data satu periode yang sudah disamarkan                                | 7.2           |
+| `06-tangkapan-layar/` | Tangkapan layar setiap halaman aplikasi                                | 8.5           |
+| `07-pengujian/`       | Log `npm run check`, log E2E, hasil KNF                                | 8.7           |
+| `08-sus/`             | Kuesioner SUS dan rekap skor per pengguna                              | 8.7.4         |
+| `09-uat/`             | Lembar UAT bertanda tangan, daftar hadir, foto/video                   | 9.1           |
+| `10-indikator/`       | Bukti baseline dan pengukuran ulang                                    | 5.3.4, 9.2    |
+| `11-serah-terima/`    | Berita acara, daftar hadir pelatihan, checklist                        | 9.4           |
+| `12-logbook/`         | Logbook bimbingan bertanda tangan                                      | Section 11    |
+
+## Bukti yang sudah tersedia
+
+| Berkas                                         | Isi                                                                      |
+| ---------------------------------------------- | ------------------------------------------------------------------------ |
+| `07-pengujian/2026-12-12-npm-check.md`         | Hasil lint, typecheck, dan 150 unit test                                 |
+| `07-pengujian/2026-12-12-e2e-produksi.md`      | Hasil E2E produksi 38/38                                                 |
+| `07-pengujian/2026-12-12-perbaikan-a04-a06.md` | Migrasi, pengujian constraint, metadata audit, dan E2E setelah perbaikan |
+
+Bukti mitra pada folder `01`–`06` dan `08`–`12` masih harus diisi dari lapangan.
+
+## Aturan
+
+1. Jangan menaruh kredensial, `AUTH_SECRET`, atau data pribadi tanpa izin
+   tertulis. Samarkan nama, nomor telepon, dan alamat.
+2. Setiap berkas diberi nama yang menyebut tanggal dan isi, misalnya
+   `2026-12-01-notulen-validasi-bpmn.pdf`.
+3. Tautkan berkas dari dokumen Section yang memakai, jangan hanya menaruh di
+   folder.
+4. Bukti asli tetap disimpan; folder ini boleh berisi salinan yang disamarkan.

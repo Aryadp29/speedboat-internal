@@ -1,0 +1,128 @@
+# Progres Akhir Capstone — Berkas Kerja
+
+Direktori ini berisi draf Section 5–11, kerangka laporan BAB I–V, dan template
+bukti sesuai panduan **Progres Akhir Capstone Project_20261**. Isinya disusun
+dari fakta teknis repositori dan **belum menggantikan bukti mitra**. Bagian yang
+memerlukan Instrumen 1–4, notulen, UAT, atau pengukuran lapangan ditandai secara
+eksplisit.
+
+## 1. Status dokumen
+
+| Section | Berkas                                                                   | Status awal  | Bukti yang masih kurang                                                 |
+| ------- | ------------------------------------------------------------------------ | ------------ | ----------------------------------------------------------------------- |
+| 5       | [`05-masalah-dan-ruang-lingkup.md`](05-masalah-dan-ruang-lingkup.md)     | Draf lengkap | Instrumen 1–4, prioritas mitra, notulen 5.4, baseline indikator         |
+| 6       | [`06-proses-bisnis-dan-kebutuhan.md`](06-proses-bisnis-dan-kebutuhan.md) | Draf lengkap | Observasi as-is, validasi mitra 6.4, ekspor BPMN 2.0                    |
+| 7       | [`07-data.md`](07-data.md)                                               | Draf lengkap | Data nyata satu periode untuk 7.2, definisi indikator yang disepakati   |
+| 8       | [`08-aplikasi-dan-pengujian.md`](08-aplikasi-dan-pengujian.md)           | Draf lengkap | Tautan repo, tautan aplikasi, tangkapan layar, hasil KNF, SUS           |
+| 9       | [`09-validasi-dan-serah-terima.md`](09-validasi-dan-serah-terima.md)     | Kerangka     | Lembar UAT bertanda tangan, pengukuran setelah penggunaan, berita acara |
+| 10      | [`10-matriks-keterlacakan.md`](10-matriks-keterlacakan.md)               | Draf lengkap | Hasil UAT dan status indikator                                          |
+| 11      | [`11-manajemen-proyek.md`](11-manajemen-proyek.md)                       | Kerangka     | Nama anggota, tanggal realisasi, logbook bimbingan                      |
+
+Berkas pendukung:
+
+| Berkas                                                                           | Isi                                                              |
+| -------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| [`laporan/README.md`](laporan/README.md)                                         | Kerangka penulisan BAB I–V, format, peta isi, dan lampiran wajib |
+| [`template/lembar-uat.md`](template/lembar-uat.md)                               | Lembar UAT 17 skenario dan tanda tangan                          |
+| [`template/kuesioner-sus.md`](template/kuesioner-sus.md)                         | Kuesioner SUS, perhitungan, dan pengamatan tugas                 |
+| [`template/notulen-validasi.md`](template/notulen-validasi.md)                   | Notulen 5.4/6.4 dan pernyataan persetujuan                       |
+| [`template/berita-acara-serah-terima.md`](template/berita-acara-serah-terima.md) | Berita acara dan checklist serah terima                          |
+| [`template/lembar-baseline-indikator.md`](template/lembar-baseline-indikator.md) | Baseline dan pengukuran ulang I-01–I-13                          |
+| [`bukti/README.md`](bukti/README.md)                                             | Struktur folder bukti dan aturan privasi                         |
+
+## 2. Aturan kode
+
+Kode mengikuti panduan agar dapat diperiksa dosen:
+
+- `M-01` … `M-05`: kandidat masalah, urut sesuai Instrumen 3.
+- `KF-01` … `KF-17`: kebutuhan fungsional.
+- `KNF-01` … `KNF-09`: kebutuhan nonfungsional.
+- `UC-01` … `UC-17`: use case, selaras satu-satu dengan KF.
+- `TC-01` … `TC-35`: kasus uji black-box.
+- `UAT-01` … `UAT-17`: skenario UAT, satu per KF Wajib.
+- `UB-01` …: umpan balik mitra, diisi setelah UAT.
+- `I-01` … `I-13`: indikator keberhasilan pada 5.3 dan 9.2.
+
+Penomoran `UC` sengaja dibuat sama dengan `KF` agar keterlacakan tidak ambigu.
+Jika mitra menambah kebutuhan baru, tambahkan kode baru; jangan menomori ulang.
+
+## 3. Penanda placeholder
+
+| Penanda              | Arti                                                                                       |
+| -------------------- | ------------------------------------------------------------------------------------------ |
+| `[PERLU DATA MITRA]` | Harus diisi dari Instrumen 1–4, notulen, UAT, atau pengukuran nyata. Tidak boleh dikarang. |
+| `[PERLU DATA TIM]`   | Identitas tim, tautan repo, tautan aplikasi, jadwal, atau logbook.                         |
+| `[BELUM DIUKUR]`     | Pengukuran belum dilakukan; isi metode dan target, hasil menyusul.                         |
+| `[PERLU KONFIRMASI]` | Keputusan kerja yang harus disetujui PIC mitra atau dosen.                                 |
+
+## 4. Hasil audit aplikasi terhadap panduan
+
+Audit dilakukan pada 25 halaman, 10 modul fitur, 27 berkas unit test
+(150 test), dan 10 spec E2E (38 skenario). Temuan yang memengaruhi kelulusan
+Section 8–10:
+
+| Kode | Temuan                                                                              | Dampak                                            | Tindakan                                                                                                                                               |
+| ---- | ----------------------------------------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| A-01 | Repositori belum memiliki remote dan belum ada URL aplikasi                         | 8.6 tidak dapat dinilai                           | `[PERLU DATA TIM]` unggah ke GitHub/GitLab, beri akses dosen, catat URL deploy                                                                         |
+| A-02 | Instrumen 1–4, notulen 5.4, lembar UAT, dan berita acara belum ada                  | 5.4, 9.1, 9.4 tidak sah                           | Lengkapi dan pindai ke `docs/progres-akhir/bukti/`                                                                                                     |
+| A-03 | Baseline indikator belum diukur                                                     | 5.3 dan 9.2 tidak dapat dibandingkan              | Ukur sebelum go-live; baseline tidak dapat diukur ulang setelah proses berubah                                                                         |
+| A-04 | `audit_logs` hanya menyimpan aksi, entitas, dan ID; tidak ada nilai sebelum/sesudah | KNF-04 dan M-02 hanya terpenuhi sebagian          | **Selesai 12 Des 2026**: kolom `metadata` JSONB ditambahkan dan diisi pada aksi kritis; lihat `bukti/07-pengujian/2026-12-12-perbaikan-a04-a06.md`     |
+| A-05 | Rate limit login disimpan di memori proses                                          | KNF-01 terbatas pada satu instance                | Dokumentasikan; pindahkan ke Redis bila multi-instance                                                                                                 |
+| A-06 | Nominal pengeluaran, liter BBM, dan tarif tidak memiliki `CHECK` di database        | Integritas data bergantung pada validasi aplikasi | **Selesai 12 Des 2026**: 11 `CHECK` constraint ditambahkan dan diuji menolak nilai negatif; lihat `bukti/07-pengujian/2026-12-12-perbaikan-a04-a06.md` |
+| A-07 | `routes.fare` nullable; pendapatan dapat bernilai 0 tanpa peringatan keras          | M-03 berisiko menghasilkan laporan menyesatkan    | Wajibkan tarif saat rute dipakai, atau tampilkan peringatan di laporan                                                                                 |
+| A-08 | `users.phone` tidak unik                                                            | Data pengguna dapat duplikat                      | Tetapkan aturan unik atau validasi saat input                                                                                                          |
+| A-09 | Pengujian usability/SUS belum dilakukan                                             | 8.7 belum lengkap                                 | Jalankan SUS dengan 3–5 pengguna mitra, laporkan per pengguna                                                                                          |
+| A-10 | BPMN pada dokumen ini berupa diagram alur Mermaid, bukan BPMN 2.0                   | 6.1–6.2 berisiko dinilai tidak sesuai notasi      | Ekspor ke bpmn.io/draw.io dan lampirkan berkas `.bpmn`                                                                                                 |
+| A-11 | Pembatalan trip bersifat final, belum ada pemulihan                                 | Keterbatasan 9.5                                  | Sudah didokumentasikan; jelaskan prosedur administratif                                                                                                |
+| A-12 | Belum ada ekspor CSV/Excel                                                          | Keterbatasan 9.5                                  | Nyatakan di luar ruang lingkup atau tambahkan sebelum UAT                                                                                              |
+| A-13 | Prediksi belum memperhitungkan hari libur, cuaca, lonjakan                          | Keterbatasan 9.5                                  | Sudah didokumentasikan                                                                                                                                 |
+| A-14 | Dasbor pekerja hanya menampilkan tugas hari ini                                     | Keterbatasan 9.5                                  | Sudah didokumentasikan                                                                                                                                 |
+| A-15 | Nama anggota, peran peminatan, dan logbook bimbingan belum tersedia                 | Section 11 dan rubrik profesionalisme             | `[PERLU DATA TIM]`                                                                                                                                     |
+
+Temuan A-04 dan A-06 sudah diperbaiki dan diverifikasi pada 12 Desember 2026.
+Temuan A-07 dan A-08 masih berupa temuan rancangan yang dapat diverifikasi
+langsung dari `prisma/schema.prisma`. Temuan A-01, A-02, A-03, A-09,
+dan A-15 bersifat administratif dan wajib diselesaikan sebelum pengumpulan.
+
+## 5. Checklist bukti sebelum dikumpulkan
+
+- [ ] Instrumen 1–4 asli dan sudah ditandatangani.
+- [ ] Tabel prioritas 5.2 diisi jawaban mitra, bukan usulan tim.
+- [ ] Notulen persetujuan ruang lingkup 5.4.
+- [ ] BPMN as-is dan to-be format BPMN 2.0 (`.bpmn` atau `.png`).
+- [ ] Data nyata satu periode untuk pemeriksaan kualitas 7.2 (disamarkan).
+- [ ] ERD final konsisten dengan `prisma/schema.prisma`.
+- [ ] Tautan repositori dan tautan aplikasi pada 8.6.
+- [ ] Tangkapan layar setiap halaman pada 8.5.
+- [x] Hasil `npm run check` dan `npm run test:e2e` terlampir.
+- [ ] Hasil pengukuran KNF dan SUS per pengguna.
+- [ ] Lembar UAT bertanda tangan pengguna mitra.
+- [ ] Bukti baseline dan pengukuran ulang indikator.
+- [ ] Berita acara serah terima dan daftar hadir pelatihan.
+- [ ] Logbook bimbingan minimal 8 pertemuan.
+- [ ] Data pribadi pada laporan dan tangkapan layar disamarkan.
+
+## 6. Pemetaan ke laporan akhir
+
+| Bab laporan                             | Diisi dari                                                                       |
+| --------------------------------------- | -------------------------------------------------------------------------------- |
+| BAB I 1.1 Latar Belakang                | Section 2 dan ringkasan 5.2                                                      |
+| BAB I 1.2 Rumusan Masalah               | 5.3                                                                              |
+| BAB I 1.3 Tujuan                        | 5.3                                                                              |
+| BAB I 1.4 Batasan                       | 5.3                                                                              |
+| BAB III 3.1 Metode Identifikasi Masalah | Section 1, 3, 4 dan 5.1                                                          |
+| BAB III 3.2 Metode Pemecahan Masalah    | 8.1                                                                              |
+| BAB III 3.3 Langkah Perancangan         | 5–9 dan 11.1                                                                     |
+| BAB IV 4.1 Hasil Perancangan            | 6, 7, 8.2–8.6                                                                    |
+| BAB IV 4.2 Hasil Pengujian              | 8.7, 9.1, 9.2                                                                    |
+| BAB IV 4.3 Pembahasan                   | 9.3, 9.5, 10                                                                     |
+| BAB V 5.1 Kesimpulan                    | Jawaban setiap rumusan masalah                                                   |
+| BAB V 5.2 Saran                         | 9.5                                                                              |
+| Lampiran                                | Logbook, kontribusi, bukti 5.4, UAT, serah terima, tangkapan layar, kode, manual |
+
+## 7. Cara merender diagram
+
+Diagram ditulis dengan Mermaid agar dapat diperiksa dan diubah di Git. Render
+melalui pratinjau Markdown yang mendukung Mermaid, atau tempel blok diagram ke
+<https://mermaid.live>. Untuk laporan cetak, ekspor ke PNG/SVG dan untuk BPMN
+ekspor ulang ke notasi BPMN 2.0.

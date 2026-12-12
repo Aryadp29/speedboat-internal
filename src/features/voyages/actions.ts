@@ -52,6 +52,12 @@ export async function assignVoyageAction(
     action: 'voyage.assign',
     entity: 'voyage',
     entityId: saved.voyageId,
+    metadata: {
+      vesselId: parsed.data.vesselId,
+      driverId: parsed.data.driverId,
+      crewIds: parsed.data.crewIds,
+      recorderId: parsed.data.recorderId,
+    },
   });
 
   revalidatePath('/owner/voyages');
@@ -97,6 +103,11 @@ export async function saveDriverTripReportAction(
     action: 'trip.driver_report',
     entity: 'trip',
     entityId: saved.tripId,
+    metadata: {
+      actualDeparture: parsed.data.actualDeparture,
+      actualArrival: parsed.data.actualArrival,
+      issueNotes: parsed.data.issueNotes,
+    },
   });
 
   revalidatePath('/sopir');

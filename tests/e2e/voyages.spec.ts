@@ -146,7 +146,8 @@ test('owner dapat membuat dan menetapkan pelayaran harian', async ({ page }) => 
     await page.getByLabel('Sopir').selectOption({ index: 1 });
     await page.getByRole('checkbox').nth(0).check();
     await page.getByRole('checkbox').nth(1).check();
-    await page.getByRole('radio').nth(0).check();
+    await expect(page.getByLabel('Pencatat').locator('option')).toHaveCount(3);
+    await page.getByLabel('Pencatat').selectOption({ index: 1 });
     await page.getByRole('button', { name: 'Simpan penugasan' }).click();
 
     await expect(page).toHaveURL(/\/owner\/voyages\/[^?]+\?saved=assigned$/);

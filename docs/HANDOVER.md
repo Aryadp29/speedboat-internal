@@ -17,7 +17,7 @@ Cakupan yang diserahkan:
 - Penugasan kapal, sopir, 2–3 ABK, dan satu pencatat.
 - Laporan sopir (jam dan kendala) serta laporan ABK (penumpang, BBM,
   pengeluaran, foto nota).
-- Verifikasi Owner, pengembalian laporan, dan penguncian data terverifikasi.
+- Verifikasi Owner, pengembalian laporan, pembatalan trip, dan penguncian data.
 - Riwayat perawatan kapal dan biayanya.
 - Dasbor ABK dan Sopir dengan ringkasan per leg Berangkat/Pulang, status isian,
   total biaya, dan catatan pengembalian.
@@ -41,6 +41,8 @@ secara terbatas sebelum go-live.
       Tombol verifikasi belum tersedia sampai kedua laporan lengkap.
 - [ ] Mengembalikan trip dengan catatan, lalu melihatnya masuk kembali ke
       antrean setelah diperbaiki.
+- [ ] Membatalkan trip yang tidak beroperasi dengan alasan wajib, lalu
+      memastikan trip hilang dari antrean verifikasi.
 - [ ] Membuka foto nota dari detail pelayaran.
 - [ ] Menambah catatan perawatan dan melihatnya di laporan.
 - [ ] Membuka laporan dengan filter tanggal dan kapal.
@@ -50,8 +52,10 @@ secara terbatas sebelum go-live.
 
 - [ ] Hanya melihat pelayaran yang ditugaskan.
 - [ ] Mengisi jam berangkat, jam tiba, dan kendala.
-- [ ] Tidak dapat mengubah laporan yang sudah terverifikasi.
+- [ ] Tidak dapat mengubah laporan yang sudah terverifikasi atau dibatalkan.
 - [ ] Melihat catatan pengembalian dan memperbaiki laporan.
+- [ ] Melihat alasan pembatalan dan tidak menemukan form input pada trip yang
+      dibatalkan.
 
 ### ABK
 
@@ -60,6 +64,7 @@ secara terbatas sebelum go-live.
 - [ ] ABK pencatat dapat mengisi penumpang, BBM, pengeluaran, dan foto nota.
 - [ ] ABK bukan pencatat hanya dapat melihat data.
 - [ ] Status kelengkapan berubah `belum` → `sebagian` → `lengkap`.
+- [ ] Melihat alasan pembatalan dan tidak dapat mengubah trip yang dibatalkan.
 
 ### Lintas role dan keamanan
 
@@ -108,6 +113,9 @@ Sebelum go-live:
 - Dasbor pekerja hanya menampilkan tugas hari ini; riwayat belum tersedia.
 - Data terverifikasi dikunci. Koreksi dilakukan lewat pengembalian oleh Owner
   agar jejak audit tetap ada.
+- Pembatalan trip bersifat final pada versi ini; belum ada tindakan pemulihan.
+  Trip yang salah dibatalkan harus ditangani secara administratif di database
+  oleh pengelola, dengan pertimbangan jejak audit.
 - Perawatan masuk total biaya dan laba per kapal, tetapi tidak dialokasikan ke
   baris pelayaran agar tidak terhitung ganda.
 - Belum ada ekspor CSV/Excel, notifikasi otomatis, atau integrasi WhatsApp.

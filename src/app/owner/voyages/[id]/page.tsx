@@ -11,9 +11,14 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { DIRECTION_LABELS, formatRouteLabel } from '@/features/master-data/labels';
 import { ExpenseList } from '@/features/expenses/components/expense-list';
 import { listMaintenanceRecordsForVoyage } from '@/features/maintenance/queries';
-import { returnTripAction, verifyTripAction } from '@/features/verification/actions';
+import {
+  cancelTripAction,
+  returnTripAction,
+  verifyTripAction,
+} from '@/features/verification/actions';
+import { TripCancellationPanel } from '@/features/verification/components/trip-cancellation-panel';
 import { TripVerificationPanel } from '@/features/verification/components/trip-verification-panel';
-import { canReturnTrip, canVerifyTrip } from '@/features/verification/rules';
+import { canCancelTrip, canReturnTrip, canVerifyTrip } from '@/features/verification/rules';
 import { assignVoyageAction } from '@/features/voyages/actions';
 import {
   AssignmentBadge,
@@ -238,7 +243,11 @@ export default async function VoyageDetailPage({ params, searchParams }: VoyageD
           {voyage.trips.map((trip) => {
             const canVerify = canVerifyTrip(trip);
             const canReturn = canReturnTrip(trip);
+            const canCancel = canCancelTrip(trip);
             const reviewedAt = trip.verifiedAt ? `${formatWibDateTime(trip.verifiedAt)} WIB` : null;
+            const cancelledAt = trip.cancelledAt
+              ? `${formatWibDateTime(trip.cancelledAt)} WIB`
+              : null;
             const tripMaintenance = maintenanceByTripId.get(trip.id) ?? [];
 
             return (
@@ -377,6 +386,23 @@ export default async function VoyageDetailPage({ params, searchParams }: VoyageD
                       verifiedAtLabel={reviewedAt}
                       verifyAction={verifyTripAction}
                       returnAction={returnTripAction}
+                    />
+                  </div>
+                </div>
+
+                <div className="mt-4 border-t pt-4">
+                  <h4 className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+                    Pembatalan trip
+                  </h4>
+                  <div className="mt-2">
+                    <TripCancellationPanel
+                      tripId={trip.id}
+                      verificationStatus={trip.verificationStatus}
+                      canCancel={canCancel}
+                      cancellationReason={trip.cancellationReason}
+                      cancelledByName={trip.cancelledBy?.name ?? null}
+                      cancelledAtLabel={cancelledAt}
+                      cancelAction={cancelTripAction}
                     />
                   </div>
                 </div>

@@ -67,6 +67,13 @@ export async function createMaintenanceAction(
     action: 'maintenance.create',
     entity: 'maintenance',
     entityId: saved.id,
+    metadata: {
+      vesselId: parsed.data.vesselId,
+      date: parsed.data.date,
+      serviceType: parsed.data.serviceType,
+      cost: parsed.data.cost,
+      sourceTripId: parsed.data.sourceTripId,
+    },
   });
 
   revalidateMaintenance(saved.id, saved.voyageIds);
@@ -107,6 +114,13 @@ export async function updateMaintenanceAction(
     action: 'maintenance.update',
     entity: 'maintenance',
     entityId: saved.id,
+    metadata: {
+      vesselId: parsed.data.vesselId,
+      date: parsed.data.date,
+      serviceType: parsed.data.serviceType,
+      cost: parsed.data.cost,
+      sourceTripId: parsed.data.sourceTripId,
+    },
   });
 
   revalidateMaintenance(saved.id, saved.voyageIds);

@@ -146,6 +146,9 @@ export async function getReportSourceData(filters: ReportFilters): Promise<Repor
     prisma.trip.count({
       where: {
         ...tripScope,
+        verificationStatus: {
+          not: 'dibatalkan',
+        },
         completenessStatus: {
           not: 'lengkap',
         },

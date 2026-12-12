@@ -7,6 +7,7 @@ describe('crew expense rules', () => {
     expect(canEditCrewReport('menunggu')).toBe(true);
     expect(canEditCrewReport('dikembalikan')).toBe(true);
     expect(canEditCrewReport('terverifikasi')).toBe(false);
+    expect(canEditCrewReport('dibatalkan')).toBe(false);
   });
 
   it('sums active expense amounts', () => {

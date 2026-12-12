@@ -55,15 +55,16 @@ export function VoyageAssignmentForm({
   const [selectedCrewIds, setSelectedCrewIds] = useState(initialCrewIds);
   const [recorderId, setRecorderId] = useState(initialRecorderId);
   const errors = state.fieldErrors ?? {};
+  const selectedCrewMembers = crewMembers.filter((member) => selectedCrewIds.includes(member.id));
 
   function toggleCrew(userId: string, checked: boolean) {
+    if (!checked && recorderId === userId) {
+      setRecorderId('');
+    }
+
     setSelectedCrewIds((current) => {
       if (checked) {
         return current.includes(userId) ? current : [...current, userId];
-      }
-
-      if (recorderId === userId) {
-        setRecorderId('');
       }
 
       return current.filter((id) => id !== userId);
@@ -124,7 +125,7 @@ export function VoyageAssignmentForm({
         <div>
           <legend className="text-sm font-medium">ABK bertugas</legend>
           <p id="crew-help" className="mt-1 text-xs leading-relaxed text-muted-foreground">
-            Pilih 2–3 ABK aktif, lalu tandai tepat satu orang sebagai pencatat.
+            Centang 2–3 ABK aktif, lalu pilih satu pencatat di bawah.
           </p>
         </div>
 
@@ -161,26 +162,39 @@ export function VoyageAssignmentForm({
                       @{member.username}
                     </span>
                   </label>
-                  <label className="flex shrink-0 cursor-pointer items-center gap-2 text-xs font-medium">
-                    <input
-                      type="radio"
-                      name="recorderId"
-                      value={member.id}
-                      checked={recorderId === member.id}
-                      disabled={isPending || !selected}
-                      onChange={() => setRecorderId(member.id)}
-                      className="size-4 accent-primary"
-                      aria-label={`Jadikan ${member.name} sebagai pencatat`}
-                    />
-                    Pencatat
-                  </label>
                 </div>
               );
             })
           )}
         </div>
         <FieldError id="crew-error" message={errors.crewIds?.[0]} />
-        <FieldError id="recorder-error" message={errors.recorderId?.[0]} />
+
+        <div className="space-y-2">
+          <Label htmlFor="recorderId">Pencatat</Label>
+          <NativeSelect
+            id="recorderId"
+            name="recorderId"
+            value={recorderId}
+            disabled={isPending || selectedCrewIds.length === 0}
+            onChange={(event) => setRecorderId(event.target.value)}
+            aria-invalid={errors.recorderId ? true : undefined}
+            aria-describedby={errors.recorderId ? 'recorder-error' : 'recorder-help'}
+            className="h-11"
+          >
+            <option value="">
+              {selectedCrewIds.length === 0 ? 'Pilih ABK terlebih dahulu' : 'Pilih pencatat'}
+            </option>
+            {selectedCrewMembers.map((member) => (
+              <option key={member.id} value={member.id}>
+                {member.name} (@{member.username})
+              </option>
+            ))}
+          </NativeSelect>
+          <p id="recorder-help" className="text-xs leading-relaxed text-muted-foreground">
+            Pencatat adalah ABK yang mengisi jumlah penumpang, BBM, dan pengeluaran.
+          </p>
+          <FieldError id="recorder-error" message={errors.recorderId?.[0]} />
+        </div>
       </fieldset>
 
       <div className="flex justify-end border-t pt-5">
