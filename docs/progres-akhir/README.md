@@ -20,15 +20,16 @@ eksplisit.
 
 Berkas pendukung:
 
-| Berkas                                                                           | Isi                                                              |
-| -------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| [`laporan/README.md`](laporan/README.md)                                         | Kerangka penulisan BAB I–V, format, peta isi, dan lampiran wajib |
-| [`template/lembar-uat.md`](template/lembar-uat.md)                               | Lembar UAT 17 skenario dan tanda tangan                          |
-| [`template/kuesioner-sus.md`](template/kuesioner-sus.md)                         | Kuesioner SUS, perhitungan, dan pengamatan tugas                 |
-| [`template/notulen-validasi.md`](template/notulen-validasi.md)                   | Notulen 5.4/6.4 dan pernyataan persetujuan                       |
-| [`template/berita-acara-serah-terima.md`](template/berita-acara-serah-terima.md) | Berita acara dan checklist serah terima                          |
-| [`template/lembar-baseline-indikator.md`](template/lembar-baseline-indikator.md) | Baseline dan pengukuran ulang I-01–I-13                          |
-| [`bukti/README.md`](bukti/README.md)                                             | Struktur folder bukti dan aturan privasi                         |
+| Berkas                                                                           | Isi                                                                  |
+| -------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| [`laporan/README.md`](laporan/README.md)                                         | Kerangka penulisan BAB I–V, format, peta isi, dan lampiran wajib     |
+| [`12-checklist-kesesuaian.md`](12-checklist-kesesuaian.md)                       | Checklist 143 persyaratan panduan: status, bukti, blocker, prioritas |
+| [`template/lembar-uat.md`](template/lembar-uat.md)                               | Lembar UAT 17 skenario dan tanda tangan                              |
+| [`template/kuesioner-sus.md`](template/kuesioner-sus.md)                         | Kuesioner SUS, perhitungan, dan pengamatan tugas                     |
+| [`template/notulen-validasi.md`](template/notulen-validasi.md)                   | Notulen 5.4/6.4 dan pernyataan persetujuan                           |
+| [`template/berita-acara-serah-terima.md`](template/berita-acara-serah-terima.md) | Berita acara dan checklist serah terima                              |
+| [`template/lembar-baseline-indikator.md`](template/lembar-baseline-indikator.md) | Baseline dan pengukuran ulang I-01–I-13                              |
+| [`bukti/README.md`](bukti/README.md)                                             | Struktur folder bukti dan aturan privasi                             |
 
 ## 2. Aturan kode
 
@@ -101,6 +102,9 @@ dan A-15 bersifat administratif dan wajib diselesaikan sebelum pengumpulan.
 - [ ] Berita acara serah terima dan daftar hadir pelatihan.
 - [ ] Logbook bimbingan minimal 8 pertemuan.
 - [ ] Data pribadi pada laporan dan tangkapan layar disamarkan.
+
+Rincian status setiap persyaratan, termasuk bukti, blocker, dan prioritas, ada
+pada [`12-checklist-kesesuaian.md`](12-checklist-kesesuaian.md).
 
 ## 6. Pemetaan ke laporan akhir
 
