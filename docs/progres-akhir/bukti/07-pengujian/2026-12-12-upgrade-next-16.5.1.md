@@ -82,7 +82,10 @@ Generating route types...
 ```
 
 Di checkout utama, `.next/types` sudah ada dari build sebelumnya. Type
-generation tetap dijalankan eksplisit agar hasilnya pasti.
+generation tetap dijalankan eksplisit agar hasilnya pasti. Karena `npm run check`
+juga dipakai pada clone baru, script `typecheck` diubah menjadi
+`next typegen && tsc --noEmit` agar `LayoutProps` dan tipe route lain selalu
+tersedia sebelum TypeScript diperiksa.
 
 ### 4.3 Lint, typecheck, unit test
 

@@ -1086,7 +1086,9 @@ melewati `postinstall` dan aplikasi tidak dapat dijalankan.
 
 **Konsekuensi:** Advisory `next` tidak lagi muncul. Advisory Prisma 6 dan
 tooling dev tidak diperbaiki karena `npm audit fix --force` akan memaksa Prisma 7
-(major) dan berisiko merusak konfigurasi. Upgrade tidak mengubah kode aplikasi;
-hanya `package.json` dan `package-lock.json`. Rollback dapat dilakukan dengan
-`git revert c850962` lalu `npm install`. Bukti ada di
+(major) dan berisiko merusak konfigurasi. Script `typecheck` kini menjalankan
+`next typegen` lebih dulu agar `LayoutProps` dan tipe route tersedia pada clone
+baru. Upgrade tidak mengubah kode aplikasi; hanya `package.json` dan
+`package-lock.json`. Rollback dapat dilakukan dengan `git revert c850962` lalu
+`npm install`. Bukti ada di
 `docs/progres-akhir/bukti/07-pengujian/2026-12-12-upgrade-next-16.5.1.md`.
