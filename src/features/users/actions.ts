@@ -53,6 +53,10 @@ export async function createUserAction(
     action: 'user.create',
     entity: 'user',
     entityId: created.id,
+    metadata: {
+      username: parsed.data.username,
+      role: parsed.data.role,
+    },
   });
 
   revalidatePath('/owner/users');
@@ -91,6 +95,11 @@ export async function updateUserAction(
       action: 'user.update',
       entity: 'user',
       entityId: result.value.id,
+      metadata: {
+        username: parsed.data.username,
+        role: parsed.data.role,
+        active: parsed.data.active,
+      },
     });
   } catch (error) {
     console.error('Failed to update user', error);

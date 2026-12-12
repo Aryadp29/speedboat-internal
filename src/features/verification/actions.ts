@@ -8,8 +8,8 @@ import type { FormState } from '@/lib/form-state';
 import { recordAuditLog } from '@/server/audit';
 import { requireRole } from '@/server/auth/guard';
 
-import { returnTripSchema, verifyTripSchema } from './schemas';
-import { returnTrip, verifyTrip } from './service';
+import { cancelTripSchema, returnTripSchema, verifyTripSchema } from './schemas';
+import { cancelTrip, returnTrip, verifyTrip } from './service';
 
 function serviceFailureState(message: string, field?: string): FormState {
   return field ? { fieldErrors: { [field]: [message] } } : { message };
@@ -98,8 +98,50 @@ export async function returnTripAction(
     action: 'trip.return',
     entity: 'trip',
     entityId: saved.tripId,
+    metadata: { notes: parsed.data.notes },
   });
 
   revalidateReview(saved.voyageId);
   redirect(`/owner/voyages/${saved.voyageId}?saved=returned`);
+}
+
+export async function cancelTripAction(
+  _previousState: FormState,
+  formData: FormData,
+): Promise<FormState> {
+  const actor = await requireRole('owner');
+  const parsed = cancelTripSchema.safeParse({
+    tripId: getFormString(formData, 'tripId'),
+    reason: getFormString(formData, 'reason'),
+  });
+
+  if (!parsed.success) {
+    return { fieldErrors: parsed.error.flatten().fieldErrors };
+  }
+
+  let saved: { tripId: string; voyageId: string };
+
+  try {
+    const result = await cancelTrip(actor.id, parsed.data);
+
+    if (!result.success) {
+      return serviceFailureState(result.message, result.field);
+    }
+
+    saved = result.value;
+  } catch (error) {
+    console.error('Failed to cancel trip', error);
+    return { message: 'Pembatalan trip gagal disimpan. Silakan coba lagi.' };
+  }
+
+  await recordAuditLog({
+    userId: actor.id,
+    action: 'trip.cancel',
+    entity: 'trip',
+    entityId: saved.tripId,
+    metadata: { reason: parsed.data.reason },
+  });
+
+  revalidateReview(saved.voyageId);
+  redirect(`/owner/voyages/${saved.voyageId}?saved=cancelled`);
 }

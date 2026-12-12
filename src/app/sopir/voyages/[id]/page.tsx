@@ -118,6 +118,17 @@ export default async function DriverVoyagePage({ params, searchParams }: DriverV
                   </div>
                 ) : null}
 
+                {trip.verificationStatus === 'dibatalkan' ? (
+                  <div className="flex gap-2 rounded-lg border border-destructive/20 bg-destructive/10 px-3 py-2.5 text-sm text-muted-foreground">
+                    <Info className="mt-0.5 size-4 shrink-0 text-destructive" aria-hidden="true" />
+                    <span>
+                      Trip dibatalkan Owner
+                      {trip.cancellationReason ? `: ${trip.cancellationReason}` : '.'} Trip ini
+                      tidak beroperasi dan laporannya tidak dapat diubah.
+                    </span>
+                  </div>
+                ) : null}
+
                 {canEdit ? (
                   <DriverTripForm
                     action={saveDriverTripReportAction}
@@ -132,9 +143,19 @@ export default async function DriverVoyagePage({ params, searchParams }: DriverV
                   />
                 ) : (
                   <div className="space-y-3">
-                    <div className="flex gap-2 rounded-lg border border-success/20 bg-success/10 px-3 py-2.5 text-sm text-success">
+                    <div
+                      className={`flex gap-2 rounded-lg border px-3 py-2.5 text-sm ${
+                        trip.verificationStatus === 'dibatalkan'
+                          ? 'border-destructive/20 bg-destructive/10 text-destructive'
+                          : 'border-success/20 bg-success/10 text-success'
+                      }`}
+                    >
                       <LockKeyhole className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-                      <span>Laporan sudah terverifikasi dan tidak dapat diubah.</span>
+                      <span>
+                        {trip.verificationStatus === 'dibatalkan'
+                          ? 'Trip sudah dibatalkan dan laporan tidak dapat diubah.'
+                          : 'Laporan sudah terverifikasi dan tidak dapat diubah.'}
+                      </span>
                     </div>
                     <dl className="grid gap-3 text-sm sm:grid-cols-2">
                       <div>

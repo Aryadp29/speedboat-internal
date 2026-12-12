@@ -61,6 +61,7 @@ export async function loginAction(
     action: 'auth.login',
     entity: 'user',
     entityId: user.id,
+    metadata: { username },
   });
   await setSessionCookie(user.id);
 

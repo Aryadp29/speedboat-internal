@@ -1,5 +1,7 @@
 import 'server-only';
 
+import type { Prisma } from '@prisma/client';
+
 import { prisma } from '@/server/db';
 
 interface AuditLogInput {
@@ -7,6 +9,12 @@ interface AuditLogInput {
   action: string;
   entity: string;
   entityId: string;
+  /**
+   * Konteks tambahan untuk penelusuran, misalnya alasan pembatalan atau nilai
+   * yang berubah. Jangan pernah menyimpan password, token, atau data pribadi
+   * yang tidak diperlukan.
+   */
+  metadata?: Prisma.InputJsonValue;
 }
 
 /**
@@ -22,6 +30,7 @@ export async function recordAuditLog(input: AuditLogInput): Promise<void> {
         action: input.action,
         entity: input.entity,
         entityId: input.entityId,
+        metadata: input.metadata,
       },
     });
   } catch (error) {

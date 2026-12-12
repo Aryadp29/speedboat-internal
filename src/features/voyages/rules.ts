@@ -69,7 +69,7 @@ export function summarizeVoyageCompleteness(trips: TripCompletenessRecord[]): Co
 }
 
 export function canEditDriverReport(status: VerificationStatus): boolean {
-  return status !== 'terverifikasi';
+  return status === 'menunggu' || status === 'dikembalikan';
 }
 
 /** Reads a `YYYY-MM-DD` query value, falling back when it is missing or invalid. */

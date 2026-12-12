@@ -33,6 +33,7 @@ enum VerificationStatus {
   menunggu
   terverifikasi
   dikembalikan
+  dibatalkan
 }
 
 enum ExpenseType {
@@ -56,6 +57,7 @@ model User {
   driverFilledTrips Trip[]       @relation("TripDriverFiller")
   crewFilledTrips   Trip[]       @relation("TripCrewFiller")
   verifiedTrips     Trip[]       @relation("TripVerifier")
+  cancelledTrips    Trip[]       @relation("TripCanceller")
   expensesCreated   Expense[]    @relation("ExpenseCreator")
   expensesVoided    Expense[]    @relation("ExpenseVoider")
   auditLogs         AuditLog[]
@@ -166,6 +168,9 @@ model Trip {
   verifiedById       String?            @map("verified_by")
   verifiedAt         DateTime?          @map("verified_at") @db.Timestamptz(3)
   verificationNotes  String?            @map("verification_notes") @db.Text
+  cancelledAt        DateTime?          @map("cancelled_at") @db.Timestamptz(3)
+  cancelledById      String?            @map("cancelled_by")
+  cancellationReason String?            @map("cancellation_reason") @db.Text
   isDummy            Boolean            @default(false) @map("is_dummy")
   createdAt          DateTime           @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt          DateTime           @updatedAt @map("updated_at") @db.Timestamptz(3)
@@ -175,6 +180,7 @@ model Trip {
   driverFilledBy     User?               @relation("TripDriverFiller", fields: [driverFilledById], references: [id])
   crewFilledBy       User?               @relation("TripCrewFiller", fields: [crewFilledById], references: [id])
   verifiedBy         User?               @relation("TripVerifier", fields: [verifiedById], references: [id])
+  cancelledBy        User?               @relation("TripCanceller", fields: [cancelledById], references: [id])
   expenses           Expense[]
   revenues           Revenue[]
   maintenanceRecords MaintenanceRecord[]
@@ -267,6 +273,7 @@ model AuditLog {
   action    String   @db.VarChar(100)
   entity    String   @db.VarChar(100)
   entityId  String   @map("entity_id")
+  metadata  Json?
   timestamp DateTime @default(now()) @db.Timestamptz(3)
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)

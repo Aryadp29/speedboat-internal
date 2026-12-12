@@ -12,7 +12,7 @@ const filled = new Date('2026-10-27T00:00:00.000Z');
 function trip(overrides: {
   driverFilledAt?: Date | null;
   crewFilledAt?: Date | null;
-  verificationStatus?: 'menunggu' | 'terverifikasi' | 'dikembalikan';
+  verificationStatus?: 'menunggu' | 'terverifikasi' | 'dikembalikan' | 'dibatalkan';
 }) {
   return {
     driverFilledAt: overrides.driverFilledAt ?? null,
@@ -36,6 +36,11 @@ describe('worker dashboard rules', () => {
       crewFilledAt: filled,
       verificationStatus: 'terverifikasi',
     });
+    const cancelled = trip({
+      driverFilledAt: filled,
+      crewFilledAt: filled,
+      verificationStatus: 'dibatalkan',
+    });
 
     expect(getWorkerTripState(empty, 'sopir')).toBe('needs-input');
     expect(getWorkerTripState(empty, 'abk')).toBe('needs-input');
@@ -45,6 +50,8 @@ describe('worker dashboard rules', () => {
     expect(getWorkerTripState(complete, 'abk')).toBe('ready');
     expect(getWorkerTripState(returned, 'abk')).toBe('returned');
     expect(getWorkerTripState(verified, 'sopir')).toBe('verified');
+    expect(getWorkerTripState(cancelled, 'sopir')).toBe('cancelled');
+    expect(getWorkerTripState(cancelled, 'abk')).toBe('cancelled');
   });
 
   it('menghitung ringkasan harian tanpa tumpang tindih', () => {
@@ -63,17 +70,23 @@ describe('worker dashboard rules', () => {
           crewFilledAt: filled,
           verificationStatus: 'terverifikasi',
         }),
+        trip({
+          driverFilledAt: filled,
+          crewFilledAt: filled,
+          verificationStatus: 'dibatalkan',
+        }),
       ],
       'abk',
     );
 
     expect(summary).toEqual({
-      tripCount: 5,
+      tripCount: 6,
       needsInput: 1,
       waitingPartner: 1,
       readyForReview: 1,
       returned: 1,
       verified: 1,
+      cancelled: 1,
     });
   });
 

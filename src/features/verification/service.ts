@@ -4,8 +4,8 @@ import { serviceFailure, serviceSuccess, type ServiceResult } from '@/lib/servic
 import { isTransactionConflictError } from '@/server/prisma-errors';
 import { runSerializableTransaction } from '@/server/serializable-transaction';
 
-import { canReturnTrip, canVerifyTrip } from './rules';
-import type { ReturnTripInput, VerifyTripInput } from './schemas';
+import { canCancelTrip, canReturnTrip, canVerifyTrip } from './rules';
+import type { CancelTripInput, ReturnTripInput, VerifyTripInput } from './schemas';
 
 interface TripReviewSaved {
   tripId: string;
@@ -37,6 +37,10 @@ export async function verifyTrip(
 
       if (trip.verificationStatus === 'terverifikasi') {
         return serviceFailure('Trip sudah terverifikasi.');
+      }
+
+      if (trip.verificationStatus === 'dibatalkan') {
+        return serviceFailure('Trip sudah dibatalkan dan tidak dapat diverifikasi.');
       }
 
       if (!canVerifyTrip(trip)) {
@@ -94,6 +98,10 @@ export async function returnTrip(
         return serviceFailure('Trip sudah dikembalikan dan menunggu perbaikan Sopir atau ABK.');
       }
 
+      if (trip.verificationStatus === 'dibatalkan') {
+        return serviceFailure('Trip sudah dibatalkan dan tidak dapat dikembalikan.');
+      }
+
       if (!canReturnTrip(trip)) {
         return serviceFailure(
           'Laporan trip belum lengkap. Lengkapi laporan Sopir dan ABK sebelum dikembalikan.',
@@ -107,6 +115,64 @@ export async function returnTrip(
           verifiedById: ownerId,
           verifiedAt: new Date(),
           verificationNotes: input.notes,
+        },
+      });
+
+      return serviceSuccess({
+        tripId: trip.id,
+        voyageId: trip.voyageId,
+      });
+    });
+  } catch (error) {
+    if (isTransactionConflictError(error)) {
+      return serviceFailure('Data trip sedang diubah. Silakan coba lagi.');
+    }
+
+    throw error;
+  }
+}
+
+/**
+ * Pembatalan menutup trip tanpa menghapus data yang sudah tercatat. Trip yang
+ * sudah terverifikasi harus dibuka kembali lebih dulu, sehingga pembatalan
+ * tidak menjadi jalan pintas untuk mengubah data final.
+ */
+export async function cancelTrip(
+  ownerId: string,
+  input: CancelTripInput,
+): Promise<ServiceResult<TripReviewSaved>> {
+  try {
+    return await runSerializableTransaction(async (tx) => {
+      const trip = await tx.trip.findUnique({
+        where: { id: input.tripId },
+        select: reviewSelect,
+      });
+
+      if (!trip) {
+        return serviceFailure('Trip tidak ditemukan.');
+      }
+
+      if (trip.verificationStatus === 'dibatalkan') {
+        return serviceFailure('Trip sudah dibatalkan.');
+      }
+
+      if (trip.verificationStatus === 'terverifikasi') {
+        return serviceFailure(
+          'Trip sudah terverifikasi. Buka kembali trip terlebih dahulu sebelum membatalkan.',
+        );
+      }
+
+      if (!canCancelTrip(trip)) {
+        return serviceFailure('Trip ini tidak dapat dibatalkan pada status saat ini.');
+      }
+
+      await tx.trip.update({
+        where: { id: trip.id },
+        data: {
+          verificationStatus: 'dibatalkan',
+          cancelledById: ownerId,
+          cancelledAt: new Date(),
+          cancellationReason: input.reason,
         },
       });
 

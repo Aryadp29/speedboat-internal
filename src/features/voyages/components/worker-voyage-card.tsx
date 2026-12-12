@@ -43,6 +43,11 @@ interface WorkerTrip {
   crewFilledAt: Date | null;
   verificationStatus: VerificationStatus;
   verificationNotes: string | null;
+  cancellationReason: string | null;
+  cancelledAt: Date | null;
+  cancelledBy: {
+    name: string;
+  } | null;
   completenessStatus: CompletenessStatus;
   expenses: Array<{
     type: ExpenseType;
@@ -78,6 +83,7 @@ function actionLabel(state: WorkerTripState, canEdit: boolean): string {
     case 'returned':
       return canEdit ? 'Perbaiki laporan' : 'Lihat catatan';
     case 'verified':
+    case 'cancelled':
       return 'Lihat detail';
     default:
       return 'Lihat laporan';
@@ -96,6 +102,8 @@ function StateBadge({ state, partner }: { state: WorkerTripState; partner: strin
       return <Badge variant="success">Terverifikasi</Badge>;
     case 'returned':
       return <Badge variant="destructive">Dikembalikan</Badge>;
+    case 'cancelled':
+      return <Badge variant="destructive">Dibatalkan</Badge>;
   }
 }
 
@@ -130,7 +138,7 @@ export function WorkerVoyageCard({ voyage, role, userId, href }: WorkerVoyageCar
         {voyage.trips.map((trip) => {
           const state = getWorkerTripState(trip, role);
           const expenses = summarizeWorkerExpenses(trip.expenses);
-          const editable = canEdit && state !== 'verified';
+          const editable = canEdit && state !== 'verified' && state !== 'cancelled';
           const showCrewData = role === 'abk';
 
           return (
@@ -207,6 +215,14 @@ export function WorkerVoyageCard({ voyage, role, userId, href }: WorkerVoyageCar
                 <p className="mt-2 rounded-md bg-destructive/10 px-2.5 py-2 text-xs leading-relaxed text-destructive">
                   <span className="font-medium">Catatan Owner: </span>
                   {trip.verificationNotes}
+                </p>
+              ) : null}
+
+              {state === 'cancelled' ? (
+                <p className="mt-2 rounded-md bg-destructive/10 px-2.5 py-2 text-xs leading-relaxed text-destructive">
+                  <span className="font-medium">Trip dibatalkan: </span>
+                  {trip.cancellationReason ?? 'Tidak beroperasi.'}
+                  {trip.cancelledBy ? ` · ${trip.cancelledBy.name}` : ''}
                 </p>
               ) : null}
 

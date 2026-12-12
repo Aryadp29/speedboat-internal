@@ -10,6 +10,7 @@ export const VERIFICATION_LABELS: Record<VerificationStatus, string> = {
   menunggu: 'Menunggu verifikasi',
   terverifikasi: 'Terverifikasi',
   dikembalikan: 'Dikembalikan',
+  dibatalkan: 'Dibatalkan',
 };
 
 export type StatusBadgeVariant = 'success' | 'warning' | 'destructive' | 'outline';
@@ -31,7 +32,7 @@ export function getVerificationBadgeVariant(status: VerificationStatus): StatusB
     return 'success';
   }
 
-  if (status === 'dikembalikan') {
+  if (status === 'dikembalikan' || status === 'dibatalkan') {
     return 'destructive';
   }
 

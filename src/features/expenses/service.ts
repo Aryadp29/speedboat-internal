@@ -15,7 +15,7 @@ import type { CrewTripReportInput, OtherExpenseInput, VoidExpenseInput } from '.
 interface CrewReportSaved {
   tripId: string;
   voyageId: string;
-  verificationStatus: 'menunggu' | 'terverifikasi' | 'dikembalikan';
+  verificationStatus: 'menunggu' | 'terverifikasi' | 'dikembalikan' | 'dibatalkan';
 }
 
 interface ExpenseSaved {
@@ -27,7 +27,7 @@ interface ExpenseSaved {
 interface RecorderTripContext {
   id: string;
   voyageId: string;
-  verificationStatus: 'menunggu' | 'terverifikasi' | 'dikembalikan';
+  verificationStatus: 'menunggu' | 'terverifikasi' | 'dikembalikan' | 'dibatalkan';
   expenses: Array<{
     id: string;
     receiptPhotoPath: string | null;
@@ -78,7 +78,7 @@ interface ReturnedVerificationFields {
 }
 
 function resetReturnedVerification(
-  status: 'menunggu' | 'terverifikasi' | 'dikembalikan',
+  status: 'menunggu' | 'terverifikasi' | 'dikembalikan' | 'dibatalkan',
 ): ReturnedVerificationFields {
   if (status !== 'dikembalikan') {
     return {};

@@ -1,4 +1,4 @@
-import { AlertTriangle, ClipboardCheck, PenLine, Ship } from 'lucide-react';
+import { AlertTriangle, Ban, ClipboardCheck, PenLine, Ship } from 'lucide-react';
 
 import { Card, CardContent } from '@/components/ui/card';
 
@@ -52,6 +52,18 @@ export function WorkerDaySummaryCards({ summary, voyageCount, role }: WorkerDayS
       icon: AlertTriangle,
       tone: 'destructive' as const,
     },
+    ...(summary.cancelled > 0
+      ? [
+          {
+            key: 'cancelled',
+            label: 'Dibatalkan',
+            value: summary.cancelled,
+            hint: 'Tidak beroperasi',
+            icon: Ban,
+            tone: 'destructive' as const,
+          },
+        ]
+      : []),
   ];
 
   return (
