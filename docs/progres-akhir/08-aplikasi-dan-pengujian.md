@@ -233,17 +233,17 @@ flowchart LR
   H --> DB
 ```
 
-| Komponen     | Teknologi                                   | Alasan pemilihan                                                                                                              |
-| ------------ | ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| Basis data   | PostgreSQL 16                               | Transaksi andal, tipe tanggal/waktu lengkap, mendukung agregate laporan; dapat dipasang di VPS murah                          |
-| Aplikasi web | Next.js 16 App Router, React 19, TypeScript | Satu codebase untuk server dan klien; render server mengurangi kebutuhan perangkat kuat; TypeScript mengurangi kesalahan tipe |
-| UI           | Tailwind CSS v4, shadcn/ui                  | Komponen ringan, responsif, mudah disesuaikan dengan istilah mitra                                                            |
-| Validasi     | Zod                                         | Aturan yang sama di klien dan server                                                                                          |
-| ORM          | Prisma 6 + Prisma Migrate                   | Skema terbaca, migrasi terlacak, tipe aman                                                                                    |
-| Auth         | Cookie httpOnly bertanda tangan + bcrypt    | Tidak memerlukan layanan eksternal; sesuai kebutuhan mitra kecil                                                              |
-| Grafik       | Recharts                                    | Cukup untuk tren dan komposisi; tidak menambah biaya                                                                          |
-| Pengujian    | Vitest, Playwright                          | Unit cepat dan E2E lintas role                                                                                                |
-| Berkas       | Disk lokal di luar `public/`                | Mitra belum memiliki object storage; biaya nol                                                                                |
+| Komponen     | Teknologi                                       | Alasan pemilihan                                                                                                              |
+| ------------ | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Basis data   | PostgreSQL 16                                   | Transaksi andal, tipe tanggal/waktu lengkap, mendukung agregate laporan; dapat dipasang di VPS murah                          |
+| Aplikasi web | Next.js 16.5.1 App Router, React 19, TypeScript | Satu codebase untuk server dan klien; render server mengurangi kebutuhan perangkat kuat; TypeScript mengurangi kesalahan tipe |
+| UI           | Tailwind CSS v4, shadcn/ui                      | Komponen ringan, responsif, mudah disesuaikan dengan istilah mitra                                                            |
+| Validasi     | Zod                                             | Aturan yang sama di klien dan server                                                                                          |
+| ORM          | Prisma 6 + Prisma Migrate                       | Skema terbaca, migrasi terlacak, tipe aman                                                                                    |
+| Auth         | Cookie httpOnly bertanda tangan + bcrypt        | Tidak memerlukan layanan eksternal; sesuai kebutuhan mitra kecil                                                              |
+| Grafik       | Recharts                                        | Cukup untuk tren dan komposisi; tidak menambah biaya                                                                          |
+| Pengujian    | Vitest, Playwright                              | Unit cepat dan E2E lintas role                                                                                                |
+| Berkas       | Disk lokal di luar `public/`                    | Mitra belum memiliki object storage; biaya nol                                                                                |
 
 ### 8.3.1 Modul dan KF
 
@@ -412,6 +412,8 @@ produksi. Tanggal eksekusi: **12 Desember 2026**, hasil **38/38 lulus**. Bukti:
 Setelah perbaikan A-04/A-06, E2E dijalankan ulang dan kembali **38/38 lulus**;
 bukti gabungan migrasi, constraint, dan E2E ada di
 [`bukti/07-pengujian/2026-12-12-perbaikan-a04-a06.md`](bukti/07-pengujian/2026-12-12-perbaikan-a04-a06.md).
+Setelah upgrade Next.js ke 16.5.1, E2E juga kembali **38/38 lulus**; bukti ada di
+[`bukti/07-pengujian/2026-12-12-upgrade-next-16.5.1.md`](bukti/07-pengujian/2026-12-12-upgrade-next-16.5.1.md).
 Proyek `mobile-chromium` belum dijalankan pada sesi ini.
 
 ### 8.7.2 Pengujian black-box

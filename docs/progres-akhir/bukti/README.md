@@ -20,11 +20,12 @@ saat bukti tersedia, lalu perbarui tautannya pada dokumen Section 5–10.
 
 ## Bukti yang sudah tersedia
 
-| Berkas                                         | Isi                                                                      |
-| ---------------------------------------------- | ------------------------------------------------------------------------ |
-| `07-pengujian/2026-12-12-npm-check.md`         | Hasil lint, typecheck, dan 150 unit test                                 |
-| `07-pengujian/2026-12-12-e2e-produksi.md`      | Hasil E2E produksi 38/38                                                 |
-| `07-pengujian/2026-12-12-perbaikan-a04-a06.md` | Migrasi, pengujian constraint, metadata audit, dan E2E setelah perbaikan |
+| Berkas                                           | Isi                                                                      |
+| ------------------------------------------------ | ------------------------------------------------------------------------ |
+| `07-pengujian/2026-12-12-npm-check.md`           | Hasil lint, typecheck, dan 150 unit test                                 |
+| `07-pengujian/2026-12-12-e2e-produksi.md`        | Hasil E2E produksi 38/38                                                 |
+| `07-pengujian/2026-12-12-perbaikan-a04-a06.md`   | Migrasi, pengujian constraint, metadata audit, dan E2E setelah perbaikan |
+| `07-pengujian/2026-12-12-upgrade-next-16.5.1.md` | Alasan, cara, hasil, dan rollback upgrade keamanan Next.js               |
 
 Bukti mitra pada folder `01`–`06` dan `08`–`12` masih harus diisi dari lapangan.
 

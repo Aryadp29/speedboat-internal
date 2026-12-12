@@ -28,7 +28,9 @@ dokumentasi lama tetap dapat dibaca, tetapi tidak menjadi dependensi.
 **Status:** Diterapkan
 
 **Keputusan:** Memakai Next.js 16.4.3 dengan App Router, React 19, dan TypeScript
-`strict`. Proyek memakai `src/` dan alias impor `@/*`.
+`strict`. Proyek memakai `src/` dan alias impor `@/*`. Versi Next.js kemudian
+diperbarui ke 16.5.1 pada 12 Desember 2026 untuk menutup advisory keamanan
+(D-050).
 
 **Konsekuensi:** Mengikuti konvensi Next.js 16, termasuk Server Components dan
 `proxy.ts` bila proteksi route dibutuhkan. Dokumentasi Next.js di
@@ -1057,3 +1059,34 @@ sesudah per kolom; keterbatasan ini tetap tercatat sebagai L-10. Constraint baru
 diverifikasi dengan `scripts/check-db-constraints.ts`, yang membuat data uji di
 dalam satu transaksi lalu me-rollback seluruhnya. Bukti lengkap berada di
 `docs/progres-akhir/bukti/07-pengujian/2026-12-12-perbaikan-a04-a06.md`.
+
+---
+
+## D-050 — Upgrade keamanan Next.js 16.5.1
+
+**Tanggal:** 2026-12-12
+**Status:** Diterapkan
+
+**Konteks:** `npm audit` melaporkan `next@16.4.3` terkena beberapa advisory
+moderate dengan rentang `16.0.0 - 16.4.4`. Perbaikan tersedia pada 16.5.1 dan
+masih dalam major 16.x. Pekerjaan Progres Akhir dan perbaikan A-04/A-06 belum
+di-commit, sehingga upgrade tidak dilakukan langsung di working tree utama.
+
+**Keputusan:** Working tree di-commit sebagai checkpoint lokal (`957c38b`).
+Upgrade dikerjakan di worktree dan branch terpisah
+(`chore/next-16.5.1-security`), lalu diuji dengan `npx next typegen`,
+`npm run check`, `npm run build`, dan E2E 38/38. Setelah lulus, branch
+di-fast-forward ke `master` (`c850962`) dan `npm install` dijalankan di checkout
+utama. `next` dan `eslint-config-next` menjadi 16.5.1.
+
+Kebijakan npm 11.16.0 tidak menjalankan install script tanpa persetujuan, maka
+`package.json` mendapat blok `allowScripts` untuk Prisma, esbuild,
+`unrs-resolver`, dan embedded PostgreSQL. Tanpa blok ini, instalasi baru
+melewati `postinstall` dan aplikasi tidak dapat dijalankan.
+
+**Konsekuensi:** Advisory `next` tidak lagi muncul. Advisory Prisma 6 dan
+tooling dev tidak diperbaiki karena `npm audit fix --force` akan memaksa Prisma 7
+(major) dan berisiko merusak konfigurasi. Upgrade tidak mengubah kode aplikasi;
+hanya `package.json` dan `package-lock.json`. Rollback dapat dilakukan dengan
+`git revert c850962` lalu `npm install`. Bukti ada di
+`docs/progres-akhir/bukti/07-pengujian/2026-12-12-upgrade-next-16.5.1.md`.

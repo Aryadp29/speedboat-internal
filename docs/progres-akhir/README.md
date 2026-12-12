@@ -78,9 +78,9 @@ Section 8–10:
 | A-13 | Prediksi belum memperhitungkan hari libur, cuaca, lonjakan                          | Keterbatasan 9.5                                  | Sudah didokumentasikan                                                                                                                                 |
 | A-14 | Dasbor pekerja hanya menampilkan tugas hari ini                                     | Keterbatasan 9.5                                  | Sudah didokumentasikan                                                                                                                                 |
 | A-15 | Nama anggota, peran peminatan, dan logbook bimbingan belum tersedia                 | Section 11 dan rubrik profesionalisme             | `[PERLU DATA TIM]`                                                                                                                                     |
+| A-16 | Next.js 16.4.3 terkena advisory keamanan moderate                                   | Risiko keamanan runtime                           | **Selesai 12 Des 2026**: upgrade ke Next.js 16.5.1; lihat `bukti/07-pengujian/2026-12-12-upgrade-next-16.5.1.md`                                       |
 
-Temuan A-04 dan A-06 sudah diperbaiki dan diverifikasi pada 12 Desember 2026.
-Temuan A-07 dan A-08 masih berupa temuan rancangan yang dapat diverifikasi
+Temuan A-04, A-06, dan A-16 sudah diperbaiki dan diverifikasi pada 12 Desember 2026. Temuan A-07 dan A-08 masih berupa temuan rancangan yang dapat diverifikasi
 langsung dari `prisma/schema.prisma`. Temuan A-01, A-02, A-03, A-09,
 dan A-15 bersifat administratif dan wajib diselesaikan sebelum pengumpulan.
 
