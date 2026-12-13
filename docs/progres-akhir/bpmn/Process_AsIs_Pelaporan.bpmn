@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+  id="Definitions_Process_AsIs_Pelaporan" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:process id="Process_AsIs_Pelaporan" name="Pelaporan dan Rekap As-Is" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_Process_AsIs_Pelaporan">
+      <bpmn:lane id="Lane_Owner_Pelaporan" name="Owner">
+        <bpmn:flowNodeRef>StartEvent_Pelaporan</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_B01</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_B02</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_B03</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_B04</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_B05</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_B06</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndEvent_Pelaporan</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="StartEvent_Pelaporan" name="Mulai">
+      <bpmn:outgoing>Flow_B_01</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="Task_B01" name="Membuka catatan dan pesan WhatsApp">
+      <bpmn:incoming>Flow_B_01</bpmn:incoming>
+      <bpmn:outgoing>Flow_B_02</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_B02" name="Mengumpulkan nota dan catatan kru">
+      <bpmn:incoming>Flow_B_02</bpmn:incoming>
+      <bpmn:outgoing>Flow_B_03</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_B03" name="Menghitung penumpang, BBM, dan biaya secara manual">
+      <bpmn:incoming>Flow_B_03</bpmn:incoming>
+      <bpmn:incoming>Flow_B_08</bpmn:incoming>
+      <bpmn:outgoing>Flow_B_04</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_B04" name="Menyalin hasil ke Excel">
+      <bpmn:incoming>Flow_B_04</bpmn:incoming>
+      <bpmn:outgoing>Flow_B_05</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_B05" name="Memeriksa selisih dan mengoreksi">
+      <bpmn:incoming>Flow_B_05</bpmn:incoming>
+      <bpmn:outgoing>Flow_B_06</bpmn:outgoing>
+      <bpmn:outgoing>Flow_B_08</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_B06" name="Menyusun laporan untuk pemilik">
+      <bpmn:incoming>Flow_B_06</bpmn:incoming>
+      <bpmn:outgoing>Flow_B_07</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="EndEvent_Pelaporan" name="Selesai">
+      <bpmn:incoming>Flow_B_07</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_B_01" sourceRef="StartEvent_Pelaporan" targetRef="Task_B01" />
+    <bpmn:sequenceFlow id="Flow_B_02" sourceRef="Task_B01" targetRef="Task_B02" />
+    <bpmn:sequenceFlow id="Flow_B_03" sourceRef="Task_B02" targetRef="Task_B03" />
+    <bpmn:sequenceFlow id="Flow_B_04" sourceRef="Task_B03" targetRef="Task_B04" />
+    <bpmn:sequenceFlow id="Flow_B_05" sourceRef="Task_B04" targetRef="Task_B05" />
+    <bpmn:sequenceFlow id="Flow_B_06" sourceRef="Task_B05" targetRef="Task_B06" />
+    <bpmn:sequenceFlow id="Flow_B_07" sourceRef="Task_B06" targetRef="EndEvent_Pelaporan" />
+    <bpmn:sequenceFlow id="Flow_B_08" sourceRef="Task_B05" targetRef="Task_B03" name="Perlu koreksi" />
+    <bpmn:textAnnotation id="N04">
+      <bpmn:text>M-03 rekap manual dan rumus berbeda</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="N04_assoc" sourceRef="N04" targetRef="Task_B03" />
+    <bpmn:textAnnotation id="N05">
+      <bpmn:text>M-03 data trip batal atau belum lengkap ikut dihitung</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="N05_assoc" sourceRef="N05" targetRef="Task_B04" />
+    <bpmn:textAnnotation id="N06">
+      <bpmn:text>M-03 laporan terlambat</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="N06_assoc" sourceRef="N06" targetRef="Task_B06" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_Process_AsIs_Pelaporan">
+    <bpmndi:BPMNPlane id="BPMNPlane_Process_AsIs_Pelaporan" bpmnElement="Process_AsIs_Pelaporan">
+      <bpmndi:BPMNShape id="Process_AsIs_Pelaporan_di" bpmnElement="Process_AsIs_Pelaporan">
+        <dc:Bounds x="60" y="60" width="1830" height="270" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Owner_Pelaporan_di" bpmnElement="Lane_Owner_Pelaporan" isHorizontal="true">
+        <dc:Bounds x="100" y="100" width="1750" height="190" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="StartEvent_Pelaporan_di" bpmnElement="StartEvent_Pelaporan">
+        <dc:Bounds x="307" y="207" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_B01_di" bpmnElement="Task_B01">
+        <dc:Bounds x="440" y="170" width="170" height="110" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_B02_di" bpmnElement="Task_B02">
+        <dc:Bounds x="640" y="170" width="170" height="110" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_B03_di" bpmnElement="Task_B03">
+        <dc:Bounds x="840" y="170" width="170" height="110" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_B04_di" bpmnElement="Task_B04">
+        <dc:Bounds x="1040" y="170" width="170" height="110" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_B05_di" bpmnElement="Task_B05">
+        <dc:Bounds x="1240" y="170" width="170" height="110" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_B06_di" bpmnElement="Task_B06">
+        <dc:Bounds x="1440" y="170" width="170" height="110" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_Pelaporan_di" bpmnElement="EndEvent_Pelaporan">
+        <dc:Bounds x="1707" y="207" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="N04_di" bpmnElement="N04">
+        <dc:Bounds x="863" y="108" width="185" height="56" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="N05_di" bpmnElement="N05">
+        <dc:Bounds x="1063" y="108" width="185" height="56" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="N06_di" bpmnElement="N06">
+        <dc:Bounds x="1463" y="108" width="185" height="56" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_B_01_di" bpmnElement="Flow_B_01">
+        <di:waypoint x="343" y="225" />
+        <di:waypoint x="391" y="225" />
+        <di:waypoint x="391" y="225" />
+        <di:waypoint x="440" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_B_02_di" bpmnElement="Flow_B_02">
+        <di:waypoint x="610" y="225" />
+        <di:waypoint x="625" y="225" />
+        <di:waypoint x="625" y="225" />
+        <di:waypoint x="640" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_B_03_di" bpmnElement="Flow_B_03">
+        <di:waypoint x="810" y="225" />
+        <di:waypoint x="825" y="225" />
+        <di:waypoint x="825" y="225" />
+        <di:waypoint x="840" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_B_04_di" bpmnElement="Flow_B_04">
+        <di:waypoint x="1010" y="225" />
+        <di:waypoint x="1025" y="225" />
+        <di:waypoint x="1025" y="225" />
+        <di:waypoint x="1040" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_B_05_di" bpmnElement="Flow_B_05">
+        <di:waypoint x="1210" y="225" />
+        <di:waypoint x="1225" y="225" />
+        <di:waypoint x="1225" y="225" />
+        <di:waypoint x="1240" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_B_06_di" bpmnElement="Flow_B_06">
+        <di:waypoint x="1410" y="225" />
+        <di:waypoint x="1429" y="225" />
+        <di:waypoint x="1429" y="225" />
+        <di:waypoint x="1440" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_B_07_di" bpmnElement="Flow_B_07">
+        <di:waypoint x="1610" y="225" />
+        <di:waypoint x="1658" y="225" />
+        <di:waypoint x="1658" y="225" />
+        <di:waypoint x="1707" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_B_08_di" bpmnElement="Flow_B_08">
+        <di:waypoint x="1240" y="225" />
+        <di:waypoint x="1225" y="225" />
+        <di:waypoint x="1225" y="72" />
+        <di:waypoint x="825" y="72" />
+        <di:waypoint x="825" y="225" />
+        <di:waypoint x="840" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="N04_assoc_di" bpmnElement="N04_assoc">
+        <di:waypoint x="955" y="164" />
+        <di:waypoint x="925" y="170" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="N05_assoc_di" bpmnElement="N05_assoc">
+        <di:waypoint x="1155" y="164" />
+        <di:waypoint x="1125" y="170" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="N06_assoc_di" bpmnElement="N06_assoc">
+        <di:waypoint x="1555" y="164" />
+        <di:waypoint x="1525" y="170" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

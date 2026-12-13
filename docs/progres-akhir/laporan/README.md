@@ -230,7 +230,7 @@ Saran harus berasal dari temuan, bukan daftar umum. Kelompokkan menjadi:
 
 - [ ] Instrumen 1–4.
 - [ ] Bukti kesepakatan 5.4.
-- [ ] BPMN as-is dan to-be format BPMN 2.0.
+- [x] BPMN as-is dan to-be format BPMN 2.0; lihat `../bpmn/`.
 - [ ] ERD dan kamus data final.
 - [ ] Lembar UAT bertanda tangan.
 - [ ] Kuesioner SUS dan rekap skor.

@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+  id="Definitions_Process_AsIs_Perencanaan" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:process id="Process_AsIs_Perencanaan" name="Perencanaan Penumpang dan BBM As-Is" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_Process_AsIs_Perencanaan">
+      <bpmn:lane id="Lane_Owner_Perencanaan" name="Owner">
+        <bpmn:flowNodeRef>StartEvent_Perencanaan</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_D01</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_D02</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Join_D03</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_D03</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_D04</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_D05</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndEvent_Perencanaan</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="StartEvent_Perencanaan" name="Mulai">
+      <bpmn:outgoing>Flow_D_01</bpmn:outgoing>
+      <bpmn:outgoing>Flow_D_02</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="Task_D01" name="Memperkirakan penumpang dari pengalaman">
+      <bpmn:incoming>Flow_D_01</bpmn:incoming>
+      <bpmn:incoming>Flow_D_07</bpmn:incoming>
+      <bpmn:outgoing>Flow_D_03</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_D02" name="Memperkirakan kebutuhan BBM">
+      <bpmn:incoming>Flow_D_02</bpmn:incoming>
+      <bpmn:outgoing>Flow_D_04</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:parallelGateway id="Gateway_Join_D03" name="Gabung perkiraan">
+      <bpmn:incoming>Flow_D_03</bpmn:incoming>
+      <bpmn:incoming>Flow_D_04</bpmn:incoming>
+      <bpmn:outgoing>Flow_D_Join</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:userTask id="Task_D03" name="Menentukan kapal dan kru">
+      <bpmn:incoming>Flow_D_Join</bpmn:incoming>
+      <bpmn:outgoing>Flow_D_05</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_D04" name="Mengubah rencana mendadak saat ramai">
+      <bpmn:incoming>Flow_D_05</bpmn:incoming>
+      <bpmn:outgoing>Flow_D_06</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Gateway_D05" name="Rencana perlu diubah?">
+      <bpmn:incoming>Flow_D_06</bpmn:incoming>
+      <bpmn:outgoing>Flow_D_07</bpmn:outgoing>
+      <bpmn:outgoing>Flow_D_08</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="EndEvent_Perencanaan" name="Selesai">
+      <bpmn:incoming>Flow_D_08</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_D_01" sourceRef="StartEvent_Perencanaan" targetRef="Task_D01" />
+    <bpmn:sequenceFlow id="Flow_D_02" sourceRef="StartEvent_Perencanaan" targetRef="Task_D02" />
+    <bpmn:sequenceFlow id="Flow_D_03" sourceRef="Task_D01" targetRef="Gateway_Join_D03" />
+    <bpmn:sequenceFlow id="Flow_D_04" sourceRef="Task_D02" targetRef="Gateway_Join_D03" />
+    <bpmn:sequenceFlow id="Flow_D_Join" sourceRef="Gateway_Join_D03" targetRef="Task_D03" />
+    <bpmn:sequenceFlow id="Flow_D_05" sourceRef="Task_D03" targetRef="Task_D04" />
+    <bpmn:sequenceFlow id="Flow_D_06" sourceRef="Task_D04" targetRef="Gateway_D05" />
+    <bpmn:sequenceFlow id="Flow_D_07" sourceRef="Gateway_D05" targetRef="Task_D01" name="Ya" />
+    <bpmn:sequenceFlow id="Flow_D_08" sourceRef="Gateway_D05" targetRef="EndEvent_Perencanaan" name="Tidak" />
+    <bpmn:textAnnotation id="N10">
+      <bpmn:text>M-05 perkiraan tanpa data historis</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="N10_assoc" sourceRef="N10" targetRef="Task_D01" />
+    <bpmn:textAnnotation id="N11">
+      <bpmn:text>M-05 BBM diperkirakan tanpa pola</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="N11_assoc" sourceRef="N11" targetRef="Task_D02" />
+    <bpmn:textAnnotation id="N12">
+      <bpmn:text>M-05 perubahan mendadak tidak dievaluasi</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="N12_assoc" sourceRef="N12" targetRef="Task_D04" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_Process_AsIs_Perencanaan">
+    <bpmndi:BPMNPlane id="BPMNPlane_Process_AsIs_Perencanaan" bpmnElement="Process_AsIs_Perencanaan">
+      <bpmndi:BPMNShape id="Process_AsIs_Perencanaan_di" bpmnElement="Process_AsIs_Perencanaan">
+        <dc:Bounds x="60" y="60" width="1630" height="460" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Owner_Perencanaan_di" bpmnElement="Lane_Owner_Perencanaan" isHorizontal="true">
+        <dc:Bounds x="100" y="100" width="1550" height="380" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="StartEvent_Perencanaan_di" bpmnElement="StartEvent_Perencanaan">
+        <dc:Bounds x="307" y="207" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_D01_di" bpmnElement="Task_D01">
+        <dc:Bounds x="440" y="170" width="170" height="110" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_D02_di" bpmnElement="Task_D02">
+        <dc:Bounds x="440" y="290" width="170" height="110" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Join_D03_di" bpmnElement="Gateway_Join_D03">
+        <dc:Bounds x="700" y="200" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_D03_di" bpmnElement="Task_D03">
+        <dc:Bounds x="840" y="170" width="170" height="110" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_D04_di" bpmnElement="Task_D04">
+        <dc:Bounds x="1040" y="170" width="170" height="110" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_D05_di" bpmnElement="Gateway_D05">
+        <dc:Bounds x="1300" y="200" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_Perencanaan_di" bpmnElement="EndEvent_Perencanaan">
+        <dc:Bounds x="1507" y="207" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="N10_di" bpmnElement="N10">
+        <dc:Bounds x="463" y="108" width="185" height="56" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="N11_di" bpmnElement="N11">
+        <dc:Bounds x="463" y="416" width="185" height="56" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="N12_di" bpmnElement="N12">
+        <dc:Bounds x="1063" y="108" width="185" height="56" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_D_01_di" bpmnElement="Flow_D_01">
+        <di:waypoint x="343" y="225" />
+        <di:waypoint x="385" y="225" />
+        <di:waypoint x="385" y="225" />
+        <di:waypoint x="440" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_D_02_di" bpmnElement="Flow_D_02">
+        <di:waypoint x="343" y="225" />
+        <di:waypoint x="397" y="225" />
+        <di:waypoint x="397" y="345" />
+        <di:waypoint x="440" y="345" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_D_03_di" bpmnElement="Flow_D_03">
+        <di:waypoint x="610" y="225" />
+        <di:waypoint x="655" y="225" />
+        <di:waypoint x="655" y="225" />
+        <di:waypoint x="700" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_D_04_di" bpmnElement="Flow_D_04">
+        <di:waypoint x="610" y="345" />
+        <di:waypoint x="655" y="345" />
+        <di:waypoint x="655" y="225" />
+        <di:waypoint x="700" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_D_Join_di" bpmnElement="Flow_D_Join">
+        <di:waypoint x="750" y="225" />
+        <di:waypoint x="795" y="225" />
+        <di:waypoint x="795" y="225" />
+        <di:waypoint x="840" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_D_05_di" bpmnElement="Flow_D_05">
+        <di:waypoint x="1010" y="225" />
+        <di:waypoint x="1025" y="225" />
+        <di:waypoint x="1025" y="225" />
+        <di:waypoint x="1040" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_D_06_di" bpmnElement="Flow_D_06">
+        <di:waypoint x="1210" y="225" />
+        <di:waypoint x="1255" y="225" />
+        <di:waypoint x="1255" y="225" />
+        <di:waypoint x="1300" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_D_07_di" bpmnElement="Flow_D_07">
+        <di:waypoint x="1300" y="225" />
+        <di:waypoint x="1285" y="225" />
+        <di:waypoint x="1285" y="72" />
+        <di:waypoint x="425" y="72" />
+        <di:waypoint x="425" y="225" />
+        <di:waypoint x="440" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_D_08_di" bpmnElement="Flow_D_08">
+        <di:waypoint x="1350" y="225" />
+        <di:waypoint x="1434" y="225" />
+        <di:waypoint x="1434" y="225" />
+        <di:waypoint x="1507" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="N10_assoc_di" bpmnElement="N10_assoc">
+        <di:waypoint x="555" y="164" />
+        <di:waypoint x="525" y="170" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="N11_assoc_di" bpmnElement="N11_assoc">
+        <di:waypoint x="555" y="416" />
+        <di:waypoint x="525" y="400" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="N12_assoc_di" bpmnElement="N12_assoc">
+        <di:waypoint x="1155" y="164" />
+        <di:waypoint x="1125" y="170" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

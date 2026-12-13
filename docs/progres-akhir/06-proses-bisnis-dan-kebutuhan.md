@@ -5,10 +5,10 @@
 Instrumen 2. BPMN to-be wajib divalidasi mitra pada 6.4.
 
 > **Catatan notasi.** Diagram pada dokumen kerja ini digambar dengan Mermaid
-> agar mudah ditinjau di Git. Untuk laporan akhir, gambar ulang sebagai **BPMN
-> 2.0** di bpmn.io atau draw.io, lalu lampirkan berkas `.bpmn` dan `.png`.
-> Simbol yang dipakai di sini mengikuti maksud BPMN: persegi = task, belah
-> ketupat = gateway, dan kolam terpisah = lane aktor.
+> agar mudah ditinjau di Git. Berkas **BPMN 2.0** yang menjadi rujukan ada di
+> [`bpmn/`](bpmn/README.md) beserta gambar PNG/SVG. Mermaid dipertahankan untuk
+> tinjauan cepat dan harus diperbarui bila BPMN berubah. Simbol Mermaid mengikuti
+> maksud BPMN: persegi = task, belah ketupat = gateway, dan subgraph = lane aktor.
 
 ## 6.1 Proses bisnis as-is
 
@@ -35,9 +35,10 @@ flowchart LR
   end
   A01 --> A02
   A01 --> A03
-  A02 --> A05
+  A02 --> J1{"Gabung laporan"}
   A03 --> A04
-  A04 --> A05
+  A04 --> J1
+  J1 --> A05
   A05 --> A06
   A06 --> A07
   A07 --> A02
@@ -45,6 +46,10 @@ flowchart LR
   N02["M-01 angka penumpang dan BBM tidak satu baris"] -.-> A03
   N03["M-02 laporan dipakai tanpa verifikasi"] -.-> A06
 ```
+
+`J1` adalah _parallel gateway_ yang ditambahkan pada BPMN 2.0 untuk menyatakan
+bahwa laporan sopir dan nota ABK harus sama-sama terkumpul sebelum dilaporkan.
+Gateway ini tidak menambah aktivitas baru.
 
 | No   | Aktivitas                     | Aktor      | Media/dokumen   | Kode masalah | Bukti                                            |
 | ---- | ----------------------------- | ---------- | --------------- | ------------ | ------------------------------------------------ |
@@ -125,14 +130,18 @@ flowchart LR
     D03["Menentukan kapal dan kru"]
     D04["Mengubah rencana mendadak saat ramai"]
   end
-  D01 --> D03
-  D02 --> D03
+  D01 --> J2{"Gabung perkiraan"}
+  D02 --> J2
+  J2 --> D03
   D03 --> D04
   D04 --> D01
   N10["M-05 perkiraan tanpa data historis"] -.-> D01
   N11["M-05 BBM diperkirakan tanpa pola"] -.-> D02
   N12["M-05 perubahan mendadak tidak dievaluasi"] -.-> D04
 ```
+
+`J2` adalah _parallel gateway_ yang menyatakan bahwa perkiraan penumpang dan
+BBM sama-sama diperlukan sebelum kapal dan kru ditentukan.
 
 | No   | Aktivitas                 | Aktor | Media/dokumen | Kode masalah | Bukti                             |
 | ---- | ------------------------- | ----- | ------------- | ------------ | --------------------------------- |
@@ -152,7 +161,7 @@ flowchart TD
   Start((Mulai)) --> T01["Owner membuka pelayaran hari ini"]
   T01 --> S01["Sistem membuat pelayaran dan trip otomatis"]
   S01 --> T02["Owner menugaskan kapal, sopir, ABK, dan pencatat"]
-  T02 --> G1{"Trip beroperasi?"}
+  T02 --> G1{"Trip beroperasi? (OR)"}
 
   G1 -- Tidak --> T06C["Owner membatalkan trip dengan alasan"]
   T06C --> S05["Sistem mengeluarkan trip dari laporan dan antrean"]
@@ -161,8 +170,9 @@ flowchart TD
 
   G1 -- Ya --> T03["Sopir mengisi jam aktual dan kendala"]
   G1 -- Ya --> T04["ABK pencatat mengisi penumpang, BBM, pengeluaran, dan nota"]
-  T03 --> S02["Sistem menghitung status kelengkapan"]
-  T04 --> S02
+  T03 --> J3{"Gabung laporan"}
+  T04 --> J3
+  J3 --> S02["Sistem menghitung status kelengkapan"]
   S02 --> G2{"Laporan sopir dan ABK lengkap?"}
   G2 -- Belum --> T03
   G2 -- Ya --> T05["Owner memeriksa laporan dan foto nota"]
@@ -186,6 +196,23 @@ flowchart TD
   N13["Aktivitas baru atau berubah"] -.-> S02
   N14["Aktivitas dihapus: salin ulang catatan manual"] -.-> T05
 ```
+
+Gateway pada BPMN 2.0:
+
+| Gateway                | Jenis     | Maksud                                                                 |
+| ---------------------- | --------- | ---------------------------------------------------------------------- |
+| `Gateway_G1`           | Inclusive | Trip beroperasi; sopir dan ABK sama-sama mengisi, atau trip dibatalkan |
+| `Gateway_Join_Laporan` | Parallel  | Menunggu laporan sopir dan ABK sebelum sistem menghitung kelengkapan   |
+| `Gateway_G2`           | Exclusive | Memilih jalur laporan lengkap atau kembali ke pengisian                |
+| `Gateway_G3`           | Exclusive | Memilih verifikasi, pengembalian, atau pembatalan                      |
+| `Gateway_Join_A05`     | Parallel  | Menunggu catatan sopir dan nota ABK sebelum laporan dikirim            |
+| `Gateway_Join_D03`     | Parallel  | Menunggu perkiraan penumpang dan BBM sebelum menentukan kapal dan kru  |
+| `Gateway_A08`, `D05`   | Exclusive | Menyatakan titik keputusan yang sudah ada pada proses as-is            |
+
+Jalur `Belum` pada `Gateway_G2` digambarkan kembali ke T-03 sebagai wakil
+pengisian ulang; pada aplikasi, pengguna diarahkan ke laporan yang belum lengkap
+(tidak hanya laporan sopir). Hal yang sama berlaku untuk `Gateway_A08` yang
+kembali ke A-02.
 
 Pemetaan aktivitas to-be:
 

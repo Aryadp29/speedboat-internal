@@ -1092,3 +1092,80 @@ baru. Upgrade tidak mengubah kode aplikasi; hanya `package.json` dan
 `package-lock.json`. Rollback dapat dilakukan dengan `git revert c850962` lalu
 `npm install`. Bukti ada di
 `docs/progres-akhir/bukti/07-pengujian/2026-12-12-upgrade-next-16.5.1.md`.
+
+---
+
+## D-051 - BPMN 2.0 untuk proses as-is dan to-be
+
+**Tanggal:** 2026-12-13
+**Status:** Diterapkan
+
+**Konteks:** Section 6 masih memakai diagram Mermaid. Panduan Progres Akhir
+meminta BPMN as-is dan to-be, dan checklist S6-01/S6-07/S6-16 menandainya
+sebagai kekurangan. Diagram Mermaid tidak dapat dibuka sebagai berkas BPMN 2.0
+dan tidak memiliki lane serta anotasi yang dapat diperiksa di bpmn.io.
+
+**Keputusan:** Lima proses dimodelkan sebagai BPMN 2.0: empat as-is
+(operasional, pelaporan, perawatan, perencanaan) dan satu to-be operasional.
+Berkas disimpan di `docs/progres-akhir/bpmn/` bersama gambar PNG/SVG. Setiap
+proses memakai satu pool dengan lane aktor. Aktivitas aplikasi memakai
+`serviceTask`; aktivitas manusia memakai `userTask`. Text annotation memakai
+kode `N01`-`N14` dan kode masalah `M-01`-`M-05`.
+
+Tiga _parallel join_ ditambahkan (`Gateway_Join_A05`, `Gateway_Join_D03`,
+`Gateway_Join_Laporan`) karena dua masukan memang harus sama-sama selesai.
+`Gateway_G1` menjadi _inclusive gateway_ karena cabang "Ya" menuju Sopir dan ABK
+sekaligus. `Gateway_G2`, `Gateway_G3`, `Gateway_A08`, dan `Gateway_D05` tetap
+_exclusive_. Gateway ini tidak menambah aktivitas atau kebutuhan baru.
+
+**Konsekuensi:** Mermaid pada Section 6 diperbarui agar sesuai dengan BPMN.
+Berkas `.bpmn` divalidasi dengan `bpmn-moddle` 10.4.0 dan dirender dengan
+`bpmn-js` 18; hasilnya lima berkas valid tanpa warning. BPMN as-is tetap harus
+dicocokkan dengan Instrumen 2, dan BPMN to-be tetap harus divalidasi mitra pada
+6.4. Jalur balik `Belum`/`Tidak` disederhanakan ke satu task sebagai wakil;
+aplikasi dapat mengarahkan pengguna ke beberapa laporan yang belum lengkap.
+Bukti ada di `docs/progres-akhir/bukti/06-bpmn/2026-12-13-validasi-bpmn.md`.
+
+---
+
+## D-052 - Tetap memakai Next.js, tidak migrasi ke Laravel
+
+**Tanggal:** 2026-12-13
+**Status:** Diterapkan
+
+**Konteks:** Sebagian tim lebih nyaman memakai PHP, sehingga muncul
+pertimbangan memindahkan aplikasi ke Laravel. Aplikasi yang ada dibangun dengan
+Next.js 16 (App Router, Server Actions, React 19) dan Prisma 6 di atas
+PostgreSQL: 12 model, 27 halaman, 7 modul Server Action, ±12.500 baris kode di
+`src/`, 27 berkas unit test (±150 test), dan 11 berkas E2E (38 skenario) yang
+semuanya lulus.
+
+**Keputusan:** Aplikasi tetap memakai Next.js. Migrasi ke Laravel tidak
+dilakukan. Kenyamanan tim diselesaikan dengan dokumentasi peta kode dan
+pembagian tugas, bukan dengan menulis ulang aplikasi.
+
+**Alasan:**
+
+- Perpindahan framework berarti menulis ulang lapisan halaman, aksi, validasi,
+  otorisasi, unggah berkas, laporan, dan seluruh test. Perkiraan 6–9 minggu
+  untuk satu orang yang sudah paham domain, dan lebih lama bila belum familiar
+  Laravel.
+- Bukti teknis yang menopang checklist kesesuaian akan hangus: 150 unit test,
+  38 skenario E2E, `npm run check`, `npm run build`, serta perbaikan A-04 dan
+  A-06 (metadata audit dan 11 `CHECK` constraint).
+- Sisa pekerjaan yang benar-benar kurang bersifat non-kode: Instrumen 1–4,
+  persetujuan 5.4, validasi 6.4, data satu periode, UAT, SUS, baseline, dan
+  pengukuran indikator. Waktu tim lebih bernilai dialokasikan ke sana.
+- Tidak ada kewajiban stack dari dosen atau kampus yang mengharuskan PHP.
+
+**Konsekuensi:**
+
+- Tim yang lebih nyaman PHP bekerja pada dokumen, pengumpulan bukti, pengujian
+  manual, dan penyusunan laporan; perubahan kode dibatasi pada berkas yang
+  sudah dipetakan.
+- Bila kelak Laravel tetap diperlukan (misalnya kebijakan kampus atau hosting
+  hanya PHP), migrasi diperlakukan sebagai penulisan ulang terencana dengan
+  skema PostgreSQL sebagai kontrak dan 38 skenario E2E sebagai kriteria
+  paritas. Keputusan baru wajib dicatat sebelum implementasi dimulai.
+- Risiko perawatan jangka panjang dicatat sebagai keterbatasan, bukan alasan
+  mengubah arah di tengah pengerjaan Progres Akhir.
