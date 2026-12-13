@@ -70,12 +70,12 @@ review ditemukan fitur seperti itu, hapus atau jelaskan alasannya di sini.
 
 ## 10.4 Penjelasan sel yang belum terisi
 
-| Sel                                            | Alasan                                                   | Tindakan                                                                          |
-| ---------------------------------------------- | -------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| Kolom Hasil UAT                                | UAT belum dilaksanakan                                   | Jalankan 9.1, isi Diterima/Diterima dengan catatan/Ditolak                        |
-| Kolom Indikator tercapai                       | Baseline dan pengukuran ulang belum ada                  | Ukur baseline sebelum go-live, lalu ukur ulang setelah 1–2 minggu                 |
-| KF-17 halaman                                  | Audit diperiksa lewat database, belum ada halaman khusus | `metadata` sudah terisi; jika mitra membutuhkan tampilan, tambahkan halaman audit |
-| KNF-02, KNF-03, KNF-05, KNF-06, KNF-08, KNF-09 | Pengujian belum dijalankan                               | Jalankan metode pada 8.7.3 dan lampirkan bukti                                    |
+| Sel                            | Alasan                                                   | Tindakan                                                                          |
+| ------------------------------ | -------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| Kolom Hasil UAT                | UAT belum dilaksanakan                                   | Jalankan 9.1, isi Diterima/Diterima dengan catatan/Ditolak                        |
+| Kolom Indikator tercapai       | Baseline dan pengukuran ulang belum ada                  | Ukur baseline sebelum go-live, lalu ukur ulang setelah 1–2 minggu                 |
+| KF-17 halaman                  | Audit diperiksa lewat database, belum ada halaman khusus | `metadata` sudah terisi; jika mitra membutuhkan tampilan, tambahkan halaman audit |
+| KNF-03, KNF-05, KNF-08, KNF-09 | Pengujian belum dijalankan                               | Jalankan metode pada 8.7.3 dan lampirkan bukti                                    |
 
 ## 10.5 Konsistensi yang sudah diperiksa
 

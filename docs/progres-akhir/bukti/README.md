@@ -10,6 +10,7 @@ saat bukti tersedia, lalu perbarui tautannya pada dokumen Section 5–10.
 | `03-validasi/`        | Notulen validasi BPMN/KF dan daftar hadir                              | 6.4           |
 | `04-persetujuan/`     | Notulen atau tangkapan layar persetujuan ruang lingkup                 | 5.4           |
 | `05-data-nyata/`      | Data satu periode yang sudah disamarkan                                | 7.2           |
+| `06-bpmn/`            | Log validasi dan pemeriksaan visual BPMN 2.0                           | 6.1, 6.2      |
 | `06-tangkapan-layar/` | Tangkapan layar setiap halaman aplikasi                                | 8.5           |
 | `07-pengujian/`       | Log `npm run check`, log E2E, hasil KNF                                | 8.7           |
 | `08-sus/`             | Kuesioner SUS dan rekap skor per pengguna                              | 8.7.4         |
@@ -26,6 +27,8 @@ saat bukti tersedia, lalu perbarui tautannya pada dokumen Section 5–10.
 | `07-pengujian/2026-12-12-e2e-produksi.md`        | Hasil E2E produksi 38/38                                                 |
 | `07-pengujian/2026-12-12-perbaikan-a04-a06.md`   | Migrasi, pengujian constraint, metadata audit, dan E2E setelah perbaikan |
 | `07-pengujian/2026-12-12-upgrade-next-16.5.1.md` | Alasan, cara, hasil, dan rollback upgrade keamanan Next.js               |
+| `07-pengujian/2026-12-13-pemeriksaan-ulang.md`   | `npm run check` 150 test, E2E mobile 38/38, cek 360 px 14/14, TC-30      |
+| `06-bpmn/2026-12-13-validasi-bpmn.md`            | Validasi `bpmn-moddle`, render `bpmn-js`, dan perbaikan tata letak BPMN  |
 
 Bukti mitra pada folder `01`–`06` dan `08`–`12` masih harus diisi dari lapangan.
 

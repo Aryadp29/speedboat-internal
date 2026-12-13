@@ -422,43 +422,43 @@ Status **Lulus** berarti skenario tercakup oleh test otomatis yang lulus pada
 eksekusi terakhir. Skenario tanpa otomasi ditandai **Belum diuji** dan wajib
 dijalankan manual sebelum UAT. Jangan menyalin status tanpa log.
 
-| Kode  | KF/UC        | Skenario                        | Data uji                      | Hasil diharapkan                                   | Hasil aktual | Status                                           |
-| ----- | ------------ | ------------------------------- | ----------------------------- | -------------------------------------------------- | ------------ | ------------------------------------------------ |
-| TC-01 | KF-01/UC-01  | Login valid                     | Akun owner1                   | Masuk ke `/owner`                                  | Sesuai       | Lulus (E2E `auth`)                               |
-| TC-02 | KF-01/UC-01  | Password salah                  | Password acak                 | Pesan gagal, sesi tidak dibuat                     | Sesuai       | Lulus (E2E `auth`)                               |
-| TC-03 | KF-01/UC-01  | Akses tanpa sesi                | URL owner                     | Diarahkan ke login                                 | Sesuai       | Lulus (E2E `auth`, `foundation`)                 |
-| TC-04 | KF-01/UC-01  | Sopir membuka area owner        | Akun sopir1                   | Ditolak/diarahkan                                  | Sesuai       | Lulus (E2E `auth`)                               |
-| TC-05 | KF-02/UC-02  | Tambah akun                     | Username unik                 | Akun tampil dan dapat login                        | Sesuai       | Lulus (E2E `master-data`)                        |
-| TC-06 | KF-02/UC-02  | Nonaktifkan akun                | Akun uji                      | Akun kehilangan akses                              | Sesuai       | Lulus (E2E `master-data`)                        |
-| TC-07 | KF-03/UC-03  | Tambah/ubah kapal               | Nama unik, kapasitas          | Data tersimpan                                     | Sesuai       | Lulus (E2E `master-data`)                        |
-| TC-08 | KF-04, KF-05 | Tambah rute dan jadwal          | Tarif, jam                    | Data tersimpan                                     | Sesuai       | Lulus (E2E `master-data`)                        |
-| TC-09 | KF-06/UC-06  | Buka pelayaran hari ini         | Tanggal hari ini              | Dua pelayaran dan trip dibuat, tidak duplikat      | Sesuai       | Lulus (E2E `voyages`)                            |
-| TC-10 | KF-07/UC-07  | Tugaskan kru                    | Kapal, sopir, 2 ABK, pencatat | Penugasan tersimpan                                | Sesuai       | Lulus (E2E `voyages`)                            |
-| TC-11 | KF-07/UC-07  | Ubah penugasan setelah ada data | Trip berisi laporan           | Penugasan ditolak                                  | Sesuai       | Lulus (unit `voyage-rules`)                      |
-| TC-12 | KF-08/UC-08  | Sopir isi jam dan kendala       | Jam valid                     | Laporan tersimpan                                  | Sesuai       | Lulus (E2E `voyages`)                            |
-| TC-13 | KF-08/UC-08  | Jam tiba sebelum berangkat      | Jam terbalik                  | Ditolak                                            | Sesuai       | Lulus (unit `voyage-schema`)                     |
-| TC-14 | KF-09/UC-09  | Laporan ABK lengkap             | Penumpang, BBM, nota          | Tersimpan dan status berubah                       | Sesuai       | Lulus (E2E `expenses`)                           |
-| TC-15 | KF-09/UC-09  | Nota tipe tidak didukung        | Berkas teks                   | Ditolak                                            | Sesuai       | Lulus (E2E `expenses`)                           |
-| TC-16 | KF-09/UC-09  | ABK non-pencatat                | Akun ABK lain                 | Form tidak tampil                                  | Sesuai       | Lulus (E2E `expenses`)                           |
-| TC-17 | KF-10/UC-10  | Verifikasi trip lengkap         | Trip lengkap                  | Terkunci, audit tercatat                           | Sesuai       | Lulus (E2E `verification`)                       |
-| TC-18 | KF-10/UC-10  | Verifikasi sebelum lengkap      | Hanya laporan ABK             | Tombol tidak tersedia                              | Sesuai       | Lulus (E2E `verification`)                       |
-| TC-19 | KF-11/UC-11  | Kembalikan tanpa catatan        | Catatan kosong                | Ditolak                                            | Sesuai       | Lulus (E2E `verification`)                       |
-| TC-20 | KF-11/UC-11  | Perbaiki laporan dikembalikan   | Catatan perbaikan             | Kembali ke antrean                                 | Sesuai       | Lulus (E2E `expenses`)                           |
-| TC-21 | KF-12/UC-12  | Batalkan trip tanpa alasan      | Alasan kosong                 | Ditolak                                            | Sesuai       | Lulus (E2E `verification`)                       |
-| TC-22 | KF-12/UC-12  | Batalkan trip terverifikasi     | Trip final                    | Ditolak sampai dibuka kembali                      | Sesuai       | Lulus (E2E `verification`)                       |
-| TC-23 | KF-13/UC-13  | Catat dan ubah perawatan        | Kapal, biaya, tanggal         | Tersimpan dan berubah                              | Sesuai       | Lulus (E2E `maintenance`)                        |
-| TC-24 | KF-13/UC-13  | Tanggal perawatan masa depan    | Tanggal besok                 | Ditolak                                            | Sesuai       | Lulus (E2E `maintenance`)                        |
-| TC-25 | KF-14/UC-14  | Dasbor Owner                    | Data dummy                    | KPI dan tautan tampil                              | Sesuai       | Lulus (E2E `reports`)                            |
-| TC-26 | KF-15/UC-15  | Filter laporan                  | Tanggal dan kapal             | Angka berubah sesuai filter                        | Sesuai       | Lulus (E2E `reports`)                            |
-| TC-27 | KF-15/UC-15  | Rentang tanggal terbalik        | Akhir < awal                  | Ditolak                                            | Sesuai       | Lulus (E2E `reports`)                            |
-| TC-28 | KF-16/UC-16  | Prediksi tujuh hari             | Riwayat dummy                 | Prediksi dan MAE tampil                            | Sesuai       | Lulus (E2E `predictions`)                        |
-| TC-29 | KF-17/UC-17  | Audit aksi kritis               | Verifikasi, batal, perawatan  | Baris audit bertambah dan `metadata` berisi alasan | Sesuai       | Lulus (E2E `verification` dan script constraint) |
-| TC-30 | KNF-02       | Nota lintas pengguna            | Akun di luar pelayaran        | 404                                                | Belum diukur | Belum diuji                                      |
-| TC-31 | KNF-01       | Header keamanan dan CSP         | Halaman publik                | Header lengkap, nonce berbeda                      | Sesuai       | Lulus (E2E `hardening`)                          |
-| TC-32 | KNF-07       | Health check                    | DB hidup/mati                 | 200/503                                            | Sesuai       | Lulus (E2E `hardening`)                          |
-| TC-33 | KNF-06       | Tampilan 360 px                 | Ponsel                        | Tanpa scroll horizontal, tugas selesai             | Belum diukur | Belum diuji                                      |
-| TC-34 | KNF-05       | Waktu muat halaman              | Data satu semester            | p95 ≤ 3 detik                                      | Belum diukur | Belum diuji                                      |
-| TC-35 | KNF-08       | SUS                             | 3–5 pengguna mitra            | Skor ≥ 68                                          | Belum diukur | Belum diuji                                      |
+| Kode  | KF/UC        | Skenario                        | Data uji                      | Hasil diharapkan                                   | Hasil aktual | Status                                             |
+| ----- | ------------ | ------------------------------- | ----------------------------- | -------------------------------------------------- | ------------ | -------------------------------------------------- |
+| TC-01 | KF-01/UC-01  | Login valid                     | Akun owner1                   | Masuk ke `/owner`                                  | Sesuai       | Lulus (E2E `auth`)                                 |
+| TC-02 | KF-01/UC-01  | Password salah                  | Password acak                 | Pesan gagal, sesi tidak dibuat                     | Sesuai       | Lulus (E2E `auth`)                                 |
+| TC-03 | KF-01/UC-01  | Akses tanpa sesi                | URL owner                     | Diarahkan ke login                                 | Sesuai       | Lulus (E2E `auth`, `foundation`)                   |
+| TC-04 | KF-01/UC-01  | Sopir membuka area owner        | Akun sopir1                   | Ditolak/diarahkan                                  | Sesuai       | Lulus (E2E `auth`)                                 |
+| TC-05 | KF-02/UC-02  | Tambah akun                     | Username unik                 | Akun tampil dan dapat login                        | Sesuai       | Lulus (E2E `master-data`)                          |
+| TC-06 | KF-02/UC-02  | Nonaktifkan akun                | Akun uji                      | Akun kehilangan akses                              | Sesuai       | Lulus (E2E `master-data`)                          |
+| TC-07 | KF-03/UC-03  | Tambah/ubah kapal               | Nama unik, kapasitas          | Data tersimpan                                     | Sesuai       | Lulus (E2E `master-data`)                          |
+| TC-08 | KF-04, KF-05 | Tambah rute dan jadwal          | Tarif, jam                    | Data tersimpan                                     | Sesuai       | Lulus (E2E `master-data`)                          |
+| TC-09 | KF-06/UC-06  | Buka pelayaran hari ini         | Tanggal hari ini              | Dua pelayaran dan trip dibuat, tidak duplikat      | Sesuai       | Lulus (E2E `voyages`)                              |
+| TC-10 | KF-07/UC-07  | Tugaskan kru                    | Kapal, sopir, 2 ABK, pencatat | Penugasan tersimpan                                | Sesuai       | Lulus (E2E `voyages`)                              |
+| TC-11 | KF-07/UC-07  | Ubah penugasan setelah ada data | Trip berisi laporan           | Penugasan ditolak                                  | Sesuai       | Lulus (unit `voyage-rules`)                        |
+| TC-12 | KF-08/UC-08  | Sopir isi jam dan kendala       | Jam valid                     | Laporan tersimpan                                  | Sesuai       | Lulus (E2E `voyages`)                              |
+| TC-13 | KF-08/UC-08  | Jam tiba sebelum berangkat      | Jam terbalik                  | Ditolak                                            | Sesuai       | Lulus (unit `voyage-schema`)                       |
+| TC-14 | KF-09/UC-09  | Laporan ABK lengkap             | Penumpang, BBM, nota          | Tersimpan dan status berubah                       | Sesuai       | Lulus (E2E `expenses`)                             |
+| TC-15 | KF-09/UC-09  | Nota tipe tidak didukung        | Berkas teks                   | Ditolak                                            | Sesuai       | Lulus (E2E `expenses`)                             |
+| TC-16 | KF-09/UC-09  | ABK non-pencatat                | Akun ABK lain                 | Form tidak tampil                                  | Sesuai       | Lulus (E2E `expenses`)                             |
+| TC-17 | KF-10/UC-10  | Verifikasi trip lengkap         | Trip lengkap                  | Terkunci, audit tercatat                           | Sesuai       | Lulus (E2E `verification`)                         |
+| TC-18 | KF-10/UC-10  | Verifikasi sebelum lengkap      | Hanya laporan ABK             | Tombol tidak tersedia                              | Sesuai       | Lulus (E2E `verification`)                         |
+| TC-19 | KF-11/UC-11  | Kembalikan tanpa catatan        | Catatan kosong                | Ditolak                                            | Sesuai       | Lulus (E2E `verification`)                         |
+| TC-20 | KF-11/UC-11  | Perbaiki laporan dikembalikan   | Catatan perbaikan             | Kembali ke antrean                                 | Sesuai       | Lulus (E2E `expenses`)                             |
+| TC-21 | KF-12/UC-12  | Batalkan trip tanpa alasan      | Alasan kosong                 | Ditolak                                            | Sesuai       | Lulus (E2E `verification`)                         |
+| TC-22 | KF-12/UC-12  | Batalkan trip terverifikasi     | Trip final                    | Ditolak sampai dibuka kembali                      | Sesuai       | Lulus (E2E `verification`)                         |
+| TC-23 | KF-13/UC-13  | Catat dan ubah perawatan        | Kapal, biaya, tanggal         | Tersimpan dan berubah                              | Sesuai       | Lulus (E2E `maintenance`)                          |
+| TC-24 | KF-13/UC-13  | Tanggal perawatan masa depan    | Tanggal besok                 | Ditolak                                            | Sesuai       | Lulus (E2E `maintenance`)                          |
+| TC-25 | KF-14/UC-14  | Dasbor Owner                    | Data dummy                    | KPI dan tautan tampil                              | Sesuai       | Lulus (E2E `reports`)                              |
+| TC-26 | KF-15/UC-15  | Filter laporan                  | Tanggal dan kapal             | Angka berubah sesuai filter                        | Sesuai       | Lulus (E2E `reports`)                              |
+| TC-27 | KF-15/UC-15  | Rentang tanggal terbalik        | Akhir < awal                  | Ditolak                                            | Sesuai       | Lulus (E2E `reports`)                              |
+| TC-28 | KF-16/UC-16  | Prediksi tujuh hari             | Riwayat dummy                 | Prediksi dan MAE tampil                            | Sesuai       | Lulus (E2E `predictions`)                          |
+| TC-29 | KF-17/UC-17  | Audit aksi kritis               | Verifikasi, batal, perawatan  | Baris audit bertambah dan `metadata` berisi alasan | Sesuai       | Lulus (E2E `verification` dan script constraint)   |
+| TC-30 | KNF-02       | Nota lintas pengguna            | Akun di luar pelayaran        | 404                                                | Sesuai       | Lulus (E2E `expenses`, baris 293)                  |
+| TC-31 | KNF-01       | Header keamanan dan CSP         | Halaman publik                | Header lengkap, nonce berbeda                      | Sesuai       | Lulus (E2E `hardening`)                            |
+| TC-32 | KNF-07       | Health check                    | DB hidup/mati                 | 200/503                                            | Sesuai       | Lulus (E2E `hardening`)                            |
+| TC-33 | KNF-06       | Tampilan 360 px                 | Ponsel                        | Tanpa scroll horizontal, tugas selesai             | Sesuai       | Lulus (14/14 halaman 0 px; tugas lewat E2E 412 px) |
+| TC-34 | KNF-05       | Waktu muat halaman              | Data satu semester            | p95 ≤ 3 detik                                      | Belum diukur | Belum diuji                                        |
+| TC-35 | KNF-08       | SUS                             | 3–5 pengguna mitra            | Skor ≥ 68                                          | Belum diukur | Belum diuji                                        |
 
 Kasus gagal yang ditemukan selama pengembangan tetap dicatat pada
 `docs/DECISIONS.md`, misalnya perbaikan penanganan nota dan penguncian
@@ -470,11 +470,11 @@ laporan yang seluruhnya “Lulus” tanpa riwayat perbaikan justru mencurigakan.
 | KNF    | Metode                                     | Alat              | Target                     | Hasil                                  | Status             |
 | ------ | ------------------------------------------ | ----------------- | -------------------------- | -------------------------------------- | ------------------ |
 | KNF-01 | Uji akses tanpa sesi dan lintas role       | Playwright        | 0 akses tidak sah          | 6 skenario lulus                       | Terpenuhi sebagian |
-| KNF-02 | Uji akses nota oleh pengguna lain          | Manual/Playwright | 100% 404                   | `[BELUM DIUKUR]`                       | Belum              |
+| KNF-02 | Uji akses nota oleh pengguna lain          | Manual/Playwright | 100% 404                   | 100% 404 (TC-30)                       | Terpenuhi          |
 | KNF-03 | Coba ubah data terverifikasi lewat service | Unit/integration  | 100% ditolak               | `[BELUM DIUKUR]`                       | Belum              |
 | KNF-04 | Periksa baris audit setiap aksi kritis     | SQL/manual        | 100% tercatat              | `[BELUM DIUKUR]`                       | Belum              |
 | KNF-05 | Lighthouse/Performance API pada data dummy | Chrome DevTools   | p95 ≤ 3 detik              | `[BELUM DIUKUR]`                       | Belum              |
-| KNF-06 | Uji viewport 360×800                       | DevTools          | Tanpa scroll horizontal    | `[BELUM DIUKUR]`                       | Belum              |
+| KNF-06 | Uji viewport 360×800                       | DevTools          | Tanpa scroll horizontal    | 14/14 halaman, 0 px luapan (TC-33)     | Terpenuhi          |
 | KNF-07 | Matikan DB, buka health check; uji restore | Manual            | 200/503; restore berhasil  | Health lulus; restore `[BELUM DIUKUR]` | Sebagian           |
 | KNF-08 | SUS setelah UAT                            | Kuesioner         | ≥ 68                       | `[BELUM DIUKUR]`                       | Belum              |
 | KNF-09 | Uji browser dua versi terakhir             | Manual            | Semua tugas utama berjalan | `[BELUM DIUKUR]`                       | Belum              |

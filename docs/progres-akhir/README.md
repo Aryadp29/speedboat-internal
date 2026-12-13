@@ -11,7 +11,7 @@ eksplisit.
 | Section | Berkas                                                                   | Status awal  | Bukti yang masih kurang                                                 |
 | ------- | ------------------------------------------------------------------------ | ------------ | ----------------------------------------------------------------------- |
 | 5       | [`05-masalah-dan-ruang-lingkup.md`](05-masalah-dan-ruang-lingkup.md)     | Draf lengkap | Instrumen 1–4, prioritas mitra, notulen 5.4, baseline indikator         |
-| 6       | [`06-proses-bisnis-dan-kebutuhan.md`](06-proses-bisnis-dan-kebutuhan.md) | Draf lengkap | Observasi as-is, validasi mitra 6.4, ekspor BPMN 2.0                    |
+| 6       | [`06-proses-bisnis-dan-kebutuhan.md`](06-proses-bisnis-dan-kebutuhan.md) | Draf lengkap | Observasi as-is, validasi mitra 6.4                                     |
 | 7       | [`07-data.md`](07-data.md)                                               | Draf lengkap | Data nyata satu periode untuk 7.2, definisi indikator yang disepakati   |
 | 8       | [`08-aplikasi-dan-pengujian.md`](08-aplikasi-dan-pengujian.md)           | Draf lengkap | Tautan repo, tautan aplikasi, tangkapan layar, hasil KNF, SUS           |
 | 9       | [`09-validasi-dan-serah-terima.md`](09-validasi-dan-serah-terima.md)     | Kerangka     | Lembar UAT bertanda tangan, pengukuran setelah penggunaan, berita acara |
@@ -23,7 +23,8 @@ Berkas pendukung:
 | Berkas                                                                           | Isi                                                                  |
 | -------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
 | [`laporan/README.md`](laporan/README.md)                                         | Kerangka penulisan BAB I–V, format, peta isi, dan lampiran wajib     |
-| [`12-checklist-kesesuaian.md`](12-checklist-kesesuaian.md)                       | Checklist 143 persyaratan panduan: status, bukti, blocker, prioritas |
+| [`bpmn/README.md`](bpmn/README.md)                                               | Berkas BPMN 2.0, gambar PNG/SVG, dan keputusan pemodelan             |
+| [`12-checklist-kesesuaian.md`](12-checklist-kesesuaian.md)                       | Checklist 149 persyaratan panduan: status, bukti, blocker, prioritas |
 | [`template/lembar-uat.md`](template/lembar-uat.md)                               | Lembar UAT 17 skenario dan tanda tangan                              |
 | [`template/kuesioner-sus.md`](template/kuesioner-sus.md)                         | Kuesioner SUS, perhitungan, dan pengamatan tugas                     |
 | [`template/notulen-validasi.md`](template/notulen-validasi.md)                   | Notulen 5.4/6.4 dan pernyataan persetujuan                           |
@@ -73,7 +74,7 @@ Section 8–10:
 | A-07 | `routes.fare` nullable; pendapatan dapat bernilai 0 tanpa peringatan keras          | M-03 berisiko menghasilkan laporan menyesatkan    | Wajibkan tarif saat rute dipakai, atau tampilkan peringatan di laporan                                                                                 |
 | A-08 | `users.phone` tidak unik                                                            | Data pengguna dapat duplikat                      | Tetapkan aturan unik atau validasi saat input                                                                                                          |
 | A-09 | Pengujian usability/SUS belum dilakukan                                             | 8.7 belum lengkap                                 | Jalankan SUS dengan 3–5 pengguna mitra, laporkan per pengguna                                                                                          |
-| A-10 | BPMN pada dokumen ini berupa diagram alur Mermaid, bukan BPMN 2.0                   | 6.1–6.2 berisiko dinilai tidak sesuai notasi      | Ekspor ke bpmn.io/draw.io dan lampirkan berkas `.bpmn`                                                                                                 |
+| A-10 | BPMN pada dokumen ini berupa diagram alur Mermaid, bukan BPMN 2.0                   | 6.1–6.2 berisiko dinilai tidak sesuai notasi      | **Selesai 13 Des 2026**: lima berkas `.bpmn` dan gambar PNG/SVG ditambahkan; lihat `bpmn/README.md`                                                    |
 | A-11 | Pembatalan trip bersifat final, belum ada pemulihan                                 | Keterbatasan 9.5                                  | Sudah didokumentasikan; jelaskan prosedur administratif                                                                                                |
 | A-12 | Belum ada ekspor CSV/Excel                                                          | Keterbatasan 9.5                                  | Nyatakan di luar ruang lingkup atau tambahkan sebelum UAT                                                                                              |
 | A-13 | Prediksi belum memperhitungkan hari libur, cuaca, lonjakan                          | Keterbatasan 9.5                                  | Sudah didokumentasikan                                                                                                                                 |
@@ -81,8 +82,9 @@ Section 8–10:
 | A-15 | Nama anggota, peran peminatan, dan logbook bimbingan belum tersedia                 | Section 11 dan rubrik profesionalisme             | `[PERLU DATA TIM]`                                                                                                                                     |
 | A-16 | Next.js 16.4.3 terkena advisory keamanan moderate                                   | Risiko keamanan runtime                           | **Selesai 12 Des 2026**: upgrade ke Next.js 16.5.1; lihat `bukti/07-pengujian/2026-12-12-upgrade-next-16.5.1.md`                                       |
 
-Temuan A-04, A-06, dan A-16 sudah diperbaiki dan diverifikasi pada 12 Desember 2026. Temuan A-07 dan A-08 masih berupa temuan rancangan yang dapat diverifikasi
-langsung dari `prisma/schema.prisma`. Temuan A-01, A-02, A-03, A-09,
+Temuan A-04, A-06, A-10, dan A-16 sudah diperbaiki dan diverifikasi pada 12–13
+Desember 2026. Temuan A-07 dan A-08 masih berupa temuan rancangan yang dapat
+diverifikasi langsung dari `prisma/schema.prisma`. Temuan A-01, A-02, A-03, A-09,
 dan A-15 bersifat administratif dan wajib diselesaikan sebelum pengumpulan.
 
 ## 5. Checklist bukti sebelum dikumpulkan
@@ -90,7 +92,7 @@ dan A-15 bersifat administratif dan wajib diselesaikan sebelum pengumpulan.
 - [ ] Instrumen 1–4 asli dan sudah ditandatangani.
 - [ ] Tabel prioritas 5.2 diisi jawaban mitra, bukan usulan tim.
 - [ ] Notulen persetujuan ruang lingkup 5.4.
-- [ ] BPMN as-is dan to-be format BPMN 2.0 (`.bpmn` atau `.png`).
+- [x] BPMN as-is dan to-be format BPMN 2.0 (`.bpmn`) beserta gambar PNG/SVG.
 - [ ] Data nyata satu periode untuk pemeriksaan kualitas 7.2 (disamarkan).
 - [ ] ERD final konsisten dengan `prisma/schema.prisma`.
 - [ ] Tautan repositori dan tautan aplikasi pada 8.6.
@@ -126,7 +128,8 @@ pada [`12-checklist-kesesuaian.md`](12-checklist-kesesuaian.md).
 
 ## 7. Cara merender diagram
 
-Diagram ditulis dengan Mermaid agar dapat diperiksa dan diubah di Git. Render
-melalui pratinjau Markdown yang mendukung Mermaid, atau tempel blok diagram ke
-<https://mermaid.live>. Untuk laporan cetak, ekspor ke PNG/SVG dan untuk BPMN
-ekspor ulang ke notasi BPMN 2.0.
+Diagram Mermaid dipakai untuk tinjauan cepat di Git. Render melalui pratinjau
+Markdown yang mendukung Mermaid, atau tempel blok diagram ke
+<https://mermaid.live>. Untuk laporan cetak, gunakan gambar PNG/SVG di
+[`bpmn/gambar/`](bpmn/gambar/) dan berkas BPMN 2.0 di [`bpmn/`](bpmn/README.md).
+Bila proses berubah, perbarui BPMN 2.0 terlebih dahulu, lalu samakan Mermaid.
