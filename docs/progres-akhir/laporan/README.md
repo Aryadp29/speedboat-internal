@@ -41,16 +41,20 @@ laporan, bukan ditempel sebagai tabel mentah.
 
 Alur penulisan:
 
-1. Jelaskan profil mitra: nama usaha, lokasi, jumlah kapal, rute, jumlah kru,
-   dan jam operasional. `[PERLU DATA MITRA]`
-2. Jelaskan proses yang berjalan sekarang: pencatatan jam, penumpang, BBM,
-   biaya, laporan, perawatan, dan perencanaan.
-3. Tunjukkan masalah yang terbukti dari Instrumen 1–4, bukan asumsi. Ringkas
-   M-01–M-05 dan dampaknya.
-4. Jelaskan mengapa masalah itu penting: akuntabilitas biaya, keterlambatan
-   laporan, dan keputusan kapasitas.
+1. Jelaskan profil mitra: nama usaha (Sriwijaya Makarti), lokasi (Desa Makarti
+   Jaya), jumlah kapal (4 unit, 2 beroperasi), layanan, jumlah kru (1 pemilik, 1
+   sopir, 3 ABK), dan lama beroperasi (sejak 2005). Data lengkap ada di
+   [`../04-mitra-dan-instrumen.md`](../04-mitra-dan-instrumen.md) §4.1.
+2. Jelaskan proses yang berjalan sekarang: pembayaran tunai tanpa nota, BBM
+   dipotong dari penerimaan, setoran lisan, tanpa rekap.
+3. Tunjukkan masalah yang terbukti dari Instrumen 1–4, bukan asumsi. Sebut K1–K3
+   sebagai masalah yang terbukti dan K4 sebagai pendukung; jelaskan status
+   M-04/M-05 sesuai [`../05-masalah-dan-ruang-lingkup.md`](../05-masalah-dan-ruang-lingkup.md)
+   §5.2.1.
+4. Jelaskan mengapa masalah itu penting: akuntabilitas setoran, kepercayaan
+   pemilik–pengemudi, dan laporan yang dapat diperiksa.
 5. Jelaskan solusi yang ditawarkan: aplikasi internal tiga role, verifikasi,
-   penguncian, laporan, dan prediksi.
+   penguncian, laporan; sebut fitur pendukung M-04/M-05 secara terbuka.
 6. Akhiri dengan alasan pemilihan masalah pada 5.2.
 
 Jangan menulis “semua proses masih manual” tanpa bukti. Sebutkan proses mana,
@@ -58,7 +62,8 @@ media apa, dan siapa pelakunya.
 
 ### 1.2 Rumusan Masalah
 
-Gunakan lima rumusan pada 5.3.1. Setiap rumusan harus:
+Gunakan lima rumusan pada 5.3.1 (M-04 dan M-05 ditulis dengan catatan 5.2.1).
+Setiap rumusan harus:
 
 - menyebut kode masalah;
 - berupa pertanyaan yang dapat dijawab;

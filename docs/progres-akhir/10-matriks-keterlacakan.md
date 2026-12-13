@@ -17,6 +17,13 @@ yang hilang dan tidak ada fitur yang muncul tiba-tiba.
 | M-04 | T-03 Sopir mencatat kendala; T-07 Owner mencatat perawatan; S-07 audit                                                                                   | KF-08, KF-13, KF-15                                              | `trips`, `vessels`, `maintenance_records`                                                  | UC-08, UC-13, UC-15; `/sopir/voyages/[id]`, `/owner/maintenance`, `/owner/maintenance/new`, `/owner/maintenance/[id]`, `/owner/reports`                                                                | TC-12, TC-23, TC-24, TC-26                                                                       | `[BELUM]`       | `[BELUM]`                 |
 | M-05 | T-08 Owner memakai prediksi; S-06 menghasilkan prediksi dan evaluasi                                                                                     | KF-09, KF-15, KF-16                                              | `predictions`, `schedules`, `trips`, `expenses`                                            | UC-09, UC-15, UC-16; `/abk/voyages/[id]`, `/owner/reports`, `/owner/predictions`                                                                                                                       | TC-14, TC-26, TC-28                                                                              | `[BELUM]`       | `[BELUM]`                 |
 
+Pemetaan ke Instrumen 3: `M-01` = K1 dan K2, `M-02` = K3, `M-03` = K3,
+sedangkan `M-04` dan `M-05` tidak memiliki kandidat pada Instrumen 3. Keduanya
+diperlakukan sebagai fitur pendukung dan wajib disebut pada keterbatasan 9.5
+(lihat `04-mitra-dan-instrumen.md` §4.6 dan `05-masalah-dan-ruang-lingkup.md`
+§5.2.1). Baris M-04/M-05 karena itu belum dapat dipakai untuk membuktikan
+keterlacakan masalah mitra; yang terbukti melalui Instrumen 3 adalah K1–K3.
+
 ## 10.2 Matriks kelengkapan KF Wajib
 
 Setiap KF Wajib harus memiliki use case, halaman, kasus uji, dan skenario UAT.
@@ -53,7 +60,7 @@ belum**. Tidak boleh ada KF Wajib yang tidak memiliki UC, halaman, atau TC.
 | Master data akun, kapal, rute, jadwal | M-01, M-03     | Prasyarat operasional dan sumber tarif laporan                                     |
 | Pelayaran otomatis                    | M-01           | Menghapus pembuatan catatan manual                                                 |
 | Penugasan kru                         | M-01, M-02     | Menentukan siapa yang berhak mengisi dan diverifikasi                              |
-| Laporan sopir dan ABK                 | M-01           | Menggantikan buku dan WhatsApp                                                     |
+| Laporan sopir dan ABK                 | M-01           | Menggantikan catatan lisan                                                         |
 | Foto nota                             | M-01, M-02     | Bukti biaya dan dasar verifikasi                                                   |
 | Pembatalan pengeluaran                | M-02, M-03     | Menjaga total biaya tanpa menghapus bukti                                          |
 | Verifikasi dan penguncian             | M-02           | Data final tidak dapat diubah diam-diam                                            |

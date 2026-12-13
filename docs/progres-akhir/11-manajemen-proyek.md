@@ -67,15 +67,23 @@ waktu”. Contoh yang dapat diterima: “menunggu data mitra selama 10 hari” a
 Isi satu baris per anggota. Peminatan mengikuti tiga peran panduan: SIA, DTA,
 PSI. Jika anggota merangkap, tulis dua baris atau jelaskan pembagiannya.
 
-| Nama               | NIM                | Peminatan | Tanggung jawab                                             | Luaran yang dihasilkan               | Bukti                                                |
-| ------------------ | ------------------ | --------- | ---------------------------------------------------------- | ------------------------------------ | ---------------------------------------------------- |
-| `[PERLU DATA TIM]` | `[PERLU DATA TIM]` | SIA       | Analisis as-is dan to-be, KF/KNF, validasi mitra           | BPMN, tabel KF/KNF, notulen 6.4      | Section 6.1–6.3; `bukti/03-validasi/`                |
-| `[PERLU DATA TIM]` | `[PERLU DATA TIM]` | DTA       | Inventaris dan kualitas data, ERD, kamus data, visualisasi | ERD, kamus data, temuan 7.2          | Section 7.1–7.4; `bukti/05-data-nyata/`              |
-| `[PERLU DATA TIM]` | `[PERLU DATA TIM]` | PSI       | Arsitektur, implementasi, pengujian, KNF                   | Kode, test, hasil KNF                | Riwayat commit; Section 8; `bukti/07-pengujian/`     |
-| `[PERLU DATA TIM]` | `[PERLU DATA TIM]` | Bersama   | UAT, indikator, serah terima, laporan                      | Lembar UAT, pengukuran, berita acara | Section 9; `bukti/09-uat/`, `bukti/11-serah-terima/` |
+| Nama                      | NIM         | Peminatan | Tanggung jawab                                                             | Luaran yang dihasilkan                            | Bukti                                                |
+| ------------------------- | ----------- | --------- | -------------------------------------------------------------------------- | ------------------------------------------------- | ---------------------------------------------------- |
+| Bunga Robi’ah Al-adawiyah | 23041450107 | PSI1      | Analisis proses as-is dan to-be, fishbone, BPMN, KF/KNF, validasi mitra    | BPMN, tabel KF/KNF, ringkasan instrumen           | Section 4, 6.1–6.3; `bpmn/`                          |
+| Arya Dwi Pangga           | 23041450106 | DTA       | Inventaris dan kualitas data, ERD, kamus data, visualisasi, pengujian data | ERD, kamus data, temuan 7.2, skrip uji constraint | Section 7.1–7.4; `prisma/`; `scripts/`               |
+| Alda Dwi Agustina         | 23041450117 | PSI2      | Arsitektur, rancangan antarmuka, implementasi, pengujian, KNF              | Kode, unit test, E2E, hasil KNF                   | Section 8; `src/`; `tests/`; `bukti/07-pengujian/`   |
+| Bunga, Arya, Alda         | —           | Bersama   | UAT, pengukuran indikator, serah terima, laporan                           | Lembar UAT, pengukuran, berita acara              | Section 9; `bukti/09-uat/`, `bukti/11-serah-terima/` |
+
+Sumber nama, NIM, dan peminatan: dokumen Progres 1 Tabel 1 dan Tabel 4. Catatan:
+dokumen mitra memakai pembagian **PSI1, PSI2, DTA** dan menempatkan analisis
+proses bisnis pada Bunga (PSI1). Panduan menyebut peran SIA, DTA, dan PSI.
+Pembagian ini perlu dikonfirmasi ke dosen pembimbing agar tidak dianggap tidak
+memiliki penanggung jawab SIA.
 
 Bukti kontribusi harus dapat diperiksa dosen: potongan laporan, berkas, riwayat
-commit, atau notulen. Jangan hanya menulis “mengerjakan aplikasi”.
+commit, atau notulen. Jangan hanya menulis “mengerjakan aplikasi”. Riwayat commit
+belum dipetakan ke anggota karena repositori belum memiliki remote dan commit
+belum memakai identitas terpisah.
 
 Contoh pemetaan commit ke anggota:
 

@@ -1169,3 +1169,46 @@ pembagian tugas, bukan dengan menulis ulang aplikasi.
   paritas. Keputusan baru wajib dicatat sebelum implementasi dimulai.
 - Risiko perawatan jangka panjang dicatat sebagai keterbatasan, bukan alasan
   mengubah arah di tengah pengerjaan Progres Akhir.
+
+## D-053 - Menyelaraskan dokumen Progres Akhir dengan dokumen Progres 1 mitra
+
+**Tanggal:** 2026-12-13
+**Status:** Diterapkan
+
+**Konteks:** Tim menerima berkas `731DgiTPkiDe2T3FGXIpgZPzvd8Jejleaau5vbzI (2).docx`
+berisi Progres 1 Kelompok 7 (Tugas Pertemuan 7). Dokumen itu memuat profil mitra,
+33 pertanyaan wawancara yang sudah dijawab, lembar observasi tiga tahap, kandidat
+masalah K1-K4, dan dua foto lapangan. Sebelumnya dokumen Progres Akhir memakai
+nama "Speedboat Makarti Jaya", mengisi kolom bukti dengan `[PERLU DATA MITRA]`,
+dan menggambarkan proses as-is yang menyebut buku, nota, dan rekap Excel. Dokumen
+mitra menyatakan hal sebaliknya: tidak ada catatan tertulis apa pun.
+
+**Keputusan:**
+
+1. Nama mitra menjadi **Sriwijaya Makarti**; "Makarti Jaya" hanya nama desa.
+2. Kode `M-01`-`M-05` dipertahankan karena sudah dipakai pada BPMN, KF, TC, dan
+   matriks keterlacakan, lalu ditambahkan pemetaan resmi ke Instrumen 3:
+   `M-01`=K1/K2, `M-02`=K3, `M-03`=K3, `M-04`/`M-05` tanpa kandidat.
+3. `M-04` dan `M-05` ditulis sebagai **fitur pendukung** yang belum punya bukti
+   Instrumen 3, dengan dua opsi penyelesaian pada `05-masalah-dan-ruang-lingkup.md`
+   §5.2.1 (Instrumen 1b atau pernyataan di luar ruang lingkup).
+4. Proses as-is operasional dan pelaporan ditulis ulang sesuai Instrumen 1-2,
+   termasuk label BPMN, Mermaid, tabel aktivitas, dan gambar PNG/SVG.
+5. Profil mitra, nama/NIM/peminatan anggota, dan dua foto observasi dimasukkan ke
+   `04-mitra-dan-instrumen.md`, `11-manajemen-proyek.md`, dan `bukti/02-observasi/`.
+   Nomor telepon PIC disamarkan.
+
+**Alasan:** Panduan menuntut setiap fitur dapat ditelusuri ke kandidat masalah
+mitra. Menuliskan proses yang tidak pernah diamati (buku, nota, Excel) adalah
+temuan yang dapat dibantah dokumen mitra sendiri. Mempertahankan kode `M-xx`
+menghindari penomoran ulang 17 KF, 35 TC, dan 17 UAT, sedangkan pemetaan K
+menjaga keterlacakan ke Instrumen 3.
+
+**Konsekuensi:**
+
+- Dokumen mengakui secara terbuka bahwa hanya K1-K3 yang terbukti; K4 menjadi
+  kebutuhan non-fungsional dan M-04/M-05 berstatus fitur pendukung.
+- BPMN as-is perawatan dan perencanaan tetap ada, tetapi seluruh kolom buktinya
+  bertanda `[BELUM ADA BUKTI INSTRUMEN]` sampai wawancara susulan dilakukan.
+- Bila Instrumen 1b tidak dibuat sebelum pengumpulan, BAB IV 4.3 dan 9.5 wajib
+  menyatakan M-04/M-05 sebagai pengembangan di luar masalah mitra yang terbukti.

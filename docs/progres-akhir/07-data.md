@@ -7,25 +7,33 @@ minimal satu periode**. Data pelanggan/pegawai harus disamarkan.
 
 ## 7.1 Inventaris data
 
-Inventaris disusun dari kebutuhan fungsional 6.3 dan akan dilengkapi jawaban
-Bagian C Instrumen 1 (pertanyaan 16–20).
+Inventaris disusun dari kebutuhan fungsional 6.3 dan jawaban Bagian C Instrumen 1
+(pertanyaan 16–20). Jawaban itu menyatakan mitra belum memiliki catatan
+tertulis, sehingga kolom “Format saat ini” hanya memuat media yang benar-benar
+disebut mitra.
 
 | Data                     | Sumber                           | Format saat ini       | Pencatat | Lokasi penyimpanan                                            | Digunakan oleh      |
 | ------------------------ | -------------------------------- | --------------------- | -------- | ------------------------------------------------------------- | ------------------- |
-| Akun pengguna            | Milik mitra                      | Lisan, daftar kru     | Owner    | Aplikasi `users`                                              | KF-01, KF-02        |
-| Kapal                    | Milik mitra                      | Dokumen, ingatan      | Owner    | Aplikasi `vessels`                                            | KF-03, KF-06        |
-| Rute dan tarif           | Milik mitra                      | Lisan, catatan        | Owner    | Aplikasi `routes`                                             | KF-04, KF-09, KF-15 |
-| Jadwal                   | Milik mitra                      | Lisan, papan jadwal   | Owner    | Aplikasi `schedules`                                          | KF-05, KF-06        |
+| Akun pengguna            | Milik mitra                      | Lisan                 | Owner    | Aplikasi `users`                                              | KF-01, KF-02        |
+| Kapal                    | Milik mitra                      | Dokumen unit, ingatan | Owner    | Aplikasi `vessels`                                            | KF-03, KF-06        |
+| Rute dan tarif           | Milik mitra                      | Lisan                 | Owner    | Aplikasi `routes`                                             | KF-04, KF-09, KF-15 |
+| Jadwal                   | Milik mitra                      | Lisan                 | Owner    | Aplikasi `schedules`                                          | KF-05, KF-06        |
 | Pelayaran harian         | Dihasilkan aplikasi              | Tidak ada             | Sistem   | `voyages`                                                     | KF-06, KF-07        |
 | Kru pelayaran            | Milik mitra                      | WhatsApp, lisan       | Owner    | `voyage_crew`                                                 | KF-07               |
-| Trip dan jam aktual      | Milik mitra, dihasilkan aplikasi | Buku pribadi          | Sopir    | `trips`                                                       | KF-08, KF-10        |
-| Jumlah penumpang         | Milik mitra                      | Buku, lisan           | ABK      | `trips.passenger_count`                                       | KF-09, KF-14        |
-| Pengeluaran BBM dan lain | Milik mitra                      | Buku, nota fisik      | ABK      | `expenses`                                                    | KF-09, KF-14        |
-| Foto nota                | Milik mitra                      | Foto di ponsel        | ABK      | Disk `UPLOAD_DIR`, referensi di `expenses.receipt_photo_path` | KF-09, KF-10        |
+| Trip dan jam aktual      | Milik mitra, dihasilkan aplikasi | Tidak ada catatan     | Sopir    | `trips`                                                       | KF-08, KF-10        |
+| Jumlah penumpang         | Milik mitra                      | Tidak ada catatan     | ABK      | `trips.passenger_count`                                       | KF-09, KF-14        |
+| Pengeluaran BBM dan lain | Milik mitra                      | Tidak ada catatan     | ABK      | `expenses`                                                    | KF-09, KF-14        |
+| Foto nota                | Milik mitra                      | Tidak ada             | ABK      | Disk `UPLOAD_DIR`, referensi di `expenses.receipt_photo_path` | KF-09, KF-10        |
 | Pendapatan penumpang     | Dihasilkan aplikasi              | Tidak ada             | Sistem   | `revenues`                                                    | KF-09, KF-14        |
-| Riwayat perawatan        | Milik mitra                      | Nota bengkel, ingatan | Owner    | `maintenance_records`                                         | KF-13, KF-15        |
+| Riwayat perawatan        | Milik mitra                      | `[BELUM DIDATA]`      | Owner    | `maintenance_records`                                         | KF-13, KF-15        |
 | Prediksi                 | Dihasilkan aplikasi              | Tidak ada             | Sistem   | `predictions`                                                 | KF-16               |
 | Jejak audit              | Dihasilkan aplikasi              | Tidak ada             | Sistem   | `audit_logs`                                                  | KF-17               |
+
+Catatan bukti: Instrumen 1 menjawab bahwa mitra **tidak memiliki buku, Excel,
+atau aplikasi** (jawaban 18) dan seluruh angka hanya ada dalam ingatan pengemudi
+(jawaban 16–19). Karena itu kolom “Format saat ini” tidak boleh menyebut buku,
+nota, atau spreadsheet yang tidak ada. Rincian dan kutipan ada pada
+[`04-mitra-dan-instrumen.md`](04-mitra-dan-instrumen.md) §4.2.
 
 Catatan privasi: aplikasi **tidak menyimpan identitas penumpang**, hanya jumlah
 penumpang per trip. Data pribadi yang tersimpan terbatas pada nama, username,
@@ -35,23 +43,30 @@ dan nomor telepon kru. Nomor telepon tidak ditampilkan di laporan.
 
 Pemeriksaan dilakukan pada data nyata satu periode. Dua jenis penanganan
 dipisahkan: **pembersihan data lama** sebelum migrasi dan **aturan validasi**
-agar masalah tidak terulang. Aturan validasi diteruskan ke 8.4.
+agar masalah tidak terulang. Aturan validasi diteruskan ke 8.4. Sampai data satu
+periode diterima, 7.2.1 berstatus daftar periksa dan angkanya tidak diisi.
 
 ### 7.2.1 Temuan pada data mitra
 
-| Data        | Jenis masalah                    | Contoh temuan                                | Jumlah               | Pembersihan data lama               | Aturan validasi                                                     | Sumber      |
-| ----------- | -------------------------------- | -------------------------------------------- | -------------------- | ----------------------------------- | ------------------------------------------------------------------- | ----------- |
-| Kru         | Nama ganda dengan ejaan berbeda  | `[PERLU DATA MITRA: periksa daftar kru]`     | `[PERLU DATA MITRA]` | Gabungkan akun ganda                | `username` unik; nama dinormalisasi                                 | Instrumen 1 |
-| Kru         | Nomor telepon kosong atau ganda  | `[PERLU DATA MITRA: periksa kontak]`         | `[PERLU DATA MITRA]` | Lengkapi lewat wawancara            | `phone` opsional; belum unik (A-08)                                 | Instrumen 1 |
-| Kapal       | Nama kapal tidak konsisten       | `[PERLU DATA MITRA: periksa dokumen kapal]`  | `[PERLU DATA MITRA]` | Gunakan nama resmi                  | `name` unik                                                         | Instrumen 1 |
-| Rute        | Tarif kosong atau berbeda        | `[PERLU DATA MITRA: periksa catatan tarif]`  | `[PERLU DATA MITRA]` | Tetapkan tarif berlaku              | `fare` masih nullable (A-07)                                        | Instrumen 1 |
-| Jadwal      | Format jam berbeda               | `[PERLU DATA MITRA: periksa jadwal]`         | `[PERLU DATA MITRA]` | Seragamkan `HH:mm`                  | Validasi `HH:mm`; kolom `varchar(5)`                                | Instrumen 1 |
-| Trip        | Tanggal dan jam tidak lengkap    | `[PERLU DATA MITRA: periksa buku trip]`      | `[PERLU DATA MITRA]` | Lengkapi dari buku/WA               | `actual_departure` dan `actual_arrival` wajib saat laporan disimpan | Instrumen 2 |
-| Penumpang   | Angka berbeda antar catatan      | `[PERLU DATA MITRA: bandingkan buku dan WA]` | `[PERLU DATA MITRA]` | Gunakan angka nota/daftar penumpang | `passenger_count` bilangan bulat ≥ 0                                | Instrumen 2 |
-| BBM         | Liter dan rupiah tidak konsisten | `[PERLU DATA MITRA: bandingkan nota SPBU]`   | `[PERLU DATA MITRA]` | Cocokkan dengan nota                | `liters > 0`, `amount ≥ 0`, satu BBM aktif per trip                 | Instrumen 2 |
-| Pengeluaran | Biaya tanpa nota                 | `[PERLU DATA MITRA: periksa nota]`           | `[PERLU DATA MITRA]` | Lengkapi atau tandai                | Foto nota wajib untuk BBM pertama dan pengeluaran lain              | Instrumen 2 |
-| Perawatan   | Jenis pekerjaan tidak baku       | `[PERLU DATA MITRA: periksa nota bengkel]`   | `[PERLU DATA MITRA]` | Petakan ke daftar jenis             | Kolom teks bebas; perlu daftar istilah                              | Instrumen 2 |
-| Laporan     | Trip batal ikut dihitung         | `[PERLU DATA MITRA: periksa rekap]`          | `[PERLU DATA MITRA]` | Keluarkan dari rekap                | Laporan hanya memuat `terverifikasi`; `dibatalkan` dikecualikan     | Instrumen 2 |
+Menurut Instrumen 1, mitra belum memiliki catatan tertulis apa pun (tidak ada
+buku, Excel, atau aplikasi). Karena itu tabel ini **belum berisi temuan
+terukur**; isinya adalah daftar periksa yang akan dijalankan pada data satu
+periode, ditambah aturan validasi yang sudah ditetapkan. Kolom **Jumlah** wajib
+tetap kosong sampai data nyata diperiksa.
+
+| Data        | Jenis masalah                    | Contoh temuan                                  | Jumlah               | Pembersihan data lama              | Aturan validasi                                                     | Sumber      |
+| ----------- | -------------------------------- | ---------------------------------------------- | -------------------- | ---------------------------------- | ------------------------------------------------------------------- | ----------- |
+| Kru         | Nama ganda dengan ejaan berbeda  | `[PERLU DATA MITRA: wawancara pemilik]`        | `[PERLU DATA MITRA]` | Gabungkan akun ganda               | `username` unik; nama dinormalisasi                                 | Instrumen 1 |
+| Kru         | Nomor telepon kosong atau ganda  | `[PERLU DATA MITRA: wawancara pemilik]`        | `[PERLU DATA MITRA]` | Lengkapi lewat wawancara           | `phone` opsional; belum unik (A-08)                                 | Instrumen 1 |
+| Kapal       | Nama kapal tidak konsisten       | `[PERLU DATA MITRA: periksa dokumen unit]`     | `[PERLU DATA MITRA]` | Gunakan nama resmi                 | `name` unik                                                         | Instrumen 1 |
+| Rute        | Tarif kosong atau berbeda        | `[PERLU DATA MITRA: wawancara pemilik]`        | `[PERLU DATA MITRA]` | Tetapkan tarif berlaku             | `fare` masih nullable (A-07)                                        | Instrumen 1 |
+| Jadwal      | Format jam berbeda               | `[PERLU DATA MITRA: wawancara pemilik]`        | `[PERLU DATA MITRA]` | Seragamkan `HH:mm`                 | Validasi `HH:mm`; kolom `varchar(5)`                                | Instrumen 1 |
+| Trip        | Tanggal dan jam tidak lengkap    | `[PERLU DATA MITRA: keterangan kru]`           | `[PERLU DATA MITRA]` | Lengkapi dari wawancara kru        | `actual_departure` dan `actual_arrival` wajib saat laporan disimpan | Instrumen 2 |
+| Penumpang   | Angka berbeda antar catatan      | `[PERLU DATA MITRA: bandingkan sopir dan ABK]` | `[PERLU DATA MITRA]` | Sepakati angka dari sopir dan ABK  | `passenger_count` bilangan bulat ≥ 0                                | Instrumen 2 |
+| BBM         | Liter dan rupiah tidak konsisten | `[PERLU DATA MITRA: struk SPBU bila ada]`      | `[PERLU DATA MITRA]` | Cocokkan dengan struk bila ada     | `liters > 0`, `amount ≥ 0`, satu BBM aktif per trip                 | Instrumen 2 |
+| Pengeluaran | Biaya tanpa nota                 | `[PERLU DATA MITRA: bukti yang ada]`           | `[PERLU DATA MITRA]` | Minta foto atau tandai tanpa bukti | Foto nota wajib untuk BBM pertama dan pengeluaran lain              | Instrumen 2 |
+| Perawatan   | Jenis pekerjaan tidak baku       | `[BELUM DIDATA: perlu Instrumen 1b]`           | `[PERLU DATA MITRA]` | Petakan ke daftar jenis            | Kolom teks bebas; perlu daftar istilah                              | Instrumen 2 |
+| Laporan     | Trip batal ikut dihitung         | `[PERLU DATA MITRA: hitung ulang pemilik]`     | `[PERLU DATA MITRA]` | Keluarkan dari rekap               | Laporan hanya memuat `terverifikasi`; `dibatalkan` dikecualikan     | Instrumen 2 |
 
 ### 7.2.2 Temuan rancangan yang dapat diverifikasi dari skema
 

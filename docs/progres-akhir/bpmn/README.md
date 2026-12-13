@@ -38,9 +38,10 @@ Section 10.
   dan `Gateway_G3` karena hanya satu cabang yang dipilih.
 - **Text annotation** menempel pada aktivitas tempat masalah terjadi, bukan
   pada lane. Garis asosiasi putus-putus bukan sequence flow.
-- **Jalur balik** (`Tidak`, `Belum`, `Kembalikan`, `Batalkan`) digambar sebagai
-  sequence flow yang kembali ke aktivitas pengisian. Ini menyederhanakan
-  representasi; pada aplikasi, pengguna diarahkan ke laporan yang belum lengkap.
+- **Jalur balik** (`Ya` pada `Gateway_A08`, `Belum`, `Kembalikan`, `Batalkan`)
+  digambar sebagai sequence flow yang kembali ke aktivitas pengisian. Ini
+  menyederhanakan representasi; pada aplikasi, pengguna diarahkan ke laporan yang
+  belum lengkap.
 
 ## 3. Cara membuka dan mengekspor
 
@@ -65,16 +66,23 @@ pustaka `bpmn-js`.
 
 Log validasi ada di
 [`../bukti/06-bpmn/2026-12-13-validasi-bpmn.md`](../bukti/06-bpmn/2026-12-13-validasi-bpmn.md).
+Validasi diulang pada 13 Desember 2026 setelah revisi label dan alur as-is:
+5 berkas `OK`, tanpa warning, dan gambar PNG/SVG diekspor ulang.
 
-## 5. Batasan yang masih berlaku
+## 5. Riwayat revisi
 
-- BPMN as-is **belum divalidasi mitra**. Isi aktivitas masih berasal dari
-  rumusan Section 6.1 dan wajib dicocokkan dengan Instrumen 2 sebelum laporan
-  dikumpulkan. Perubahan hasil observasi harus memperbarui `.bpmn`, Mermaid, dan
-  tabel aktivitas.
-- BPMN to-be **belum divalidasi mitra** pada 6.4. Koreksi istilah atau alur
-  harus diterapkan pada `.bpmn` dan gambar.
-- Jalur `Belum` pada `Gateway_G2` dan jalur `Tidak` pada `Gateway_A08`
+| Tanggal     | Perubahan                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 13 Des 2026 | Label aktivitas as-is operasional dan pelaporan disesuaikan dengan dokumen Progres 1 (mitra tidak memiliki buku, Excel, atau aplikasi). `A-02` menjadi mengemudi dan menerima pembayaran, `A-04` membeli BBM, `A-06` menyetor dan melapor lisan; gateway `A-08` menjadi “Ada trip berikutnya?”. Pelaporan mendapat lane Sopir untuk `B-02`. `N14` pada to-be dipindah ke `S-04` dengan teks “setor dan rekap tanpa catatan”. `.bpmn`, gambar, dan Mermaid diperbarui bersamaan. |
+
+## 6. Batasan yang masih berlaku
+
+- BPMN as-is operasional (6.1.1) dan pelaporan (6.1.2) sudah dicocokkan dengan
+  Instrumen 1–2 pada 13 Desember 2026. BPMN perawatan (6.1.3) dan perencanaan
+  (6.1.4) **belum punya bukti instrumen** dan masih berupa rekonstruksi tim.
+- BPMN as-is dan to-be **belum divalidasi mitra** pada 6.4. Koreksi istilah atau
+  alur harus diterapkan pada `.bpmn`, Mermaid, tabel aktivitas, dan gambar.
+- Jalur `Belum` pada `Gateway_G2` dan jalur `Ya` pada `Gateway_A08`
   digambarkan kembali ke satu task sebagai wakil. Aplikasi dapat mengarahkan
   pengguna ke beberapa laporan yang belum lengkap.
 - Warna penanda aktivitas baru/berubah belum dipakai. Penanda saat ini berupa

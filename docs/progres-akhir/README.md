@@ -1,22 +1,23 @@
 # Progres Akhir Capstone — Berkas Kerja
 
-Direktori ini berisi draf Section 5–11, kerangka laporan BAB I–V, dan template
-bukti sesuai panduan **Progres Akhir Capstone Project_20261**. Isinya disusun
-dari fakta teknis repositori dan **belum menggantikan bukti mitra**. Bagian yang
-memerlukan Instrumen 1–4, notulen, UAT, atau pengukuran lapangan ditandai secara
-eksplisit.
+Direktori ini berisi draf Section 4–11, kerangka laporan BAB I–V, dan template
+bukti sesuai panduan **Progres Akhir Capstone Project_20261**. Data mitra sudah
+diringkas pada [`04-mitra-dan-instrumen.md`](04-mitra-dan-instrumen.md), tetapi
+bukti bertanda tangan, persetujuan, dan pengukuran lapangan belum ada. Bagian
+yang masih menunggu mitra ditandai secara eksplisit.
 
 ## 1. Status dokumen
 
-| Section | Berkas                                                                   | Status awal  | Bukti yang masih kurang                                                 |
-| ------- | ------------------------------------------------------------------------ | ------------ | ----------------------------------------------------------------------- |
-| 5       | [`05-masalah-dan-ruang-lingkup.md`](05-masalah-dan-ruang-lingkup.md)     | Draf lengkap | Instrumen 1–4, prioritas mitra, notulen 5.4, baseline indikator         |
-| 6       | [`06-proses-bisnis-dan-kebutuhan.md`](06-proses-bisnis-dan-kebutuhan.md) | Draf lengkap | Observasi as-is, validasi mitra 6.4                                     |
-| 7       | [`07-data.md`](07-data.md)                                               | Draf lengkap | Data nyata satu periode untuk 7.2, definisi indikator yang disepakati   |
-| 8       | [`08-aplikasi-dan-pengujian.md`](08-aplikasi-dan-pengujian.md)           | Draf lengkap | Tautan repo, tautan aplikasi, tangkapan layar, hasil KNF, SUS           |
-| 9       | [`09-validasi-dan-serah-terima.md`](09-validasi-dan-serah-terima.md)     | Kerangka     | Lembar UAT bertanda tangan, pengukuran setelah penggunaan, berita acara |
-| 10      | [`10-matriks-keterlacakan.md`](10-matriks-keterlacakan.md)               | Draf lengkap | Hasil UAT dan status indikator                                          |
-| 11      | [`11-manajemen-proyek.md`](11-manajemen-proyek.md)                       | Kerangka     | Nama anggota, tanggal realisasi, logbook bimbingan                      |
+| Section | Berkas                                                                   | Status awal       | Bukti yang masih kurang                                                 |
+| ------- | ------------------------------------------------------------------------ | ----------------- | ----------------------------------------------------------------------- |
+| 4       | [`04-mitra-dan-instrumen.md`](04-mitra-dan-instrumen.md)                 | Data mitra terisi | Transkrip bertanda tangan, tanggal observasi, bukti untuk M-04/M-05     |
+| 5       | [`05-masalah-dan-ruang-lingkup.md`](05-masalah-dan-ruang-lingkup.md)     | Draf lengkap      | Notulen 5.4, baseline indikator, bukti M-04/M-05                        |
+| 6       | [`06-proses-bisnis-dan-kebutuhan.md`](06-proses-bisnis-dan-kebutuhan.md) | Draf lengkap      | Validasi mitra 6.4                                                      |
+| 7       | [`07-data.md`](07-data.md)                                               | Draf lengkap      | Data nyata satu periode untuk 7.2, definisi indikator yang disepakati   |
+| 8       | [`08-aplikasi-dan-pengujian.md`](08-aplikasi-dan-pengujian.md)           | Draf lengkap      | Tautan repo, tautan aplikasi, tangkapan layar, hasil KNF, SUS           |
+| 9       | [`09-validasi-dan-serah-terima.md`](09-validasi-dan-serah-terima.md)     | Kerangka          | Lembar UAT bertanda tangan, pengukuran setelah penggunaan, berita acara |
+| 10      | [`10-matriks-keterlacakan.md`](10-matriks-keterlacakan.md)               | Draf lengkap      | Hasil UAT dan status indikator                                          |
+| 11      | [`11-manajemen-proyek.md`](11-manajemen-proyek.md)                       | Sebagian terisi   | Tanggal realisasi, logbook bimbingan, pemetaan commit per anggota       |
 
 Berkas pendukung:
 
@@ -36,7 +37,9 @@ Berkas pendukung:
 
 Kode mengikuti panduan agar dapat diperiksa dosen:
 
-- `M-01` … `M-05`: kandidat masalah, urut sesuai Instrumen 3.
+- `M-01` … `M-05`: kandidat masalah. `M-01`–`M-03` selaras dengan K1–K3 pada
+  Instrumen 3; `M-04` dan `M-05` adalah fitur pendukung yang belum punya bukti
+  instrumen (lihat `04-mitra-dan-instrumen.md` §4.6).
 - `KF-01` … `KF-17`: kebutuhan fungsional.
 - `KNF-01` … `KNF-09`: kebutuhan nonfungsional.
 - `UC-01` … `UC-17`: use case, selaras satu-satu dengan KF.
@@ -63,24 +66,24 @@ Audit dilakukan pada 25 halaman, 10 modul fitur, 27 berkas unit test
 (150 test), dan 10 spec E2E (38 skenario). Temuan yang memengaruhi kelulusan
 Section 8–10:
 
-| Kode | Temuan                                                                              | Dampak                                            | Tindakan                                                                                                                                               |
-| ---- | ----------------------------------------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| A-01 | Repositori belum memiliki remote dan belum ada URL aplikasi                         | 8.6 tidak dapat dinilai                           | `[PERLU DATA TIM]` unggah ke GitHub/GitLab, beri akses dosen, catat URL deploy                                                                         |
-| A-02 | Instrumen 1–4, notulen 5.4, lembar UAT, dan berita acara belum ada                  | 5.4, 9.1, 9.4 tidak sah                           | Lengkapi dan pindai ke `docs/progres-akhir/bukti/`                                                                                                     |
-| A-03 | Baseline indikator belum diukur                                                     | 5.3 dan 9.2 tidak dapat dibandingkan              | Ukur sebelum go-live; baseline tidak dapat diukur ulang setelah proses berubah                                                                         |
-| A-04 | `audit_logs` hanya menyimpan aksi, entitas, dan ID; tidak ada nilai sebelum/sesudah | KNF-04 dan M-02 hanya terpenuhi sebagian          | **Selesai 12 Des 2026**: kolom `metadata` JSONB ditambahkan dan diisi pada aksi kritis; lihat `bukti/07-pengujian/2026-12-12-perbaikan-a04-a06.md`     |
-| A-05 | Rate limit login disimpan di memori proses                                          | KNF-01 terbatas pada satu instance                | Dokumentasikan; pindahkan ke Redis bila multi-instance                                                                                                 |
-| A-06 | Nominal pengeluaran, liter BBM, dan tarif tidak memiliki `CHECK` di database        | Integritas data bergantung pada validasi aplikasi | **Selesai 12 Des 2026**: 11 `CHECK` constraint ditambahkan dan diuji menolak nilai negatif; lihat `bukti/07-pengujian/2026-12-12-perbaikan-a04-a06.md` |
-| A-07 | `routes.fare` nullable; pendapatan dapat bernilai 0 tanpa peringatan keras          | M-03 berisiko menghasilkan laporan menyesatkan    | Wajibkan tarif saat rute dipakai, atau tampilkan peringatan di laporan                                                                                 |
-| A-08 | `users.phone` tidak unik                                                            | Data pengguna dapat duplikat                      | Tetapkan aturan unik atau validasi saat input                                                                                                          |
-| A-09 | Pengujian usability/SUS belum dilakukan                                             | 8.7 belum lengkap                                 | Jalankan SUS dengan 3–5 pengguna mitra, laporkan per pengguna                                                                                          |
-| A-10 | BPMN pada dokumen ini berupa diagram alur Mermaid, bukan BPMN 2.0                   | 6.1–6.2 berisiko dinilai tidak sesuai notasi      | **Selesai 13 Des 2026**: lima berkas `.bpmn` dan gambar PNG/SVG ditambahkan; lihat `bpmn/README.md`                                                    |
-| A-11 | Pembatalan trip bersifat final, belum ada pemulihan                                 | Keterbatasan 9.5                                  | Sudah didokumentasikan; jelaskan prosedur administratif                                                                                                |
-| A-12 | Belum ada ekspor CSV/Excel                                                          | Keterbatasan 9.5                                  | Nyatakan di luar ruang lingkup atau tambahkan sebelum UAT                                                                                              |
-| A-13 | Prediksi belum memperhitungkan hari libur, cuaca, lonjakan                          | Keterbatasan 9.5                                  | Sudah didokumentasikan                                                                                                                                 |
-| A-14 | Dasbor pekerja hanya menampilkan tugas hari ini                                     | Keterbatasan 9.5                                  | Sudah didokumentasikan                                                                                                                                 |
-| A-15 | Nama anggota, peran peminatan, dan logbook bimbingan belum tersedia                 | Section 11 dan rubrik profesionalisme             | `[PERLU DATA TIM]`                                                                                                                                     |
-| A-16 | Next.js 16.4.3 terkena advisory keamanan moderate                                   | Risiko keamanan runtime                           | **Selesai 12 Des 2026**: upgrade ke Next.js 16.5.1; lihat `bukti/07-pengujian/2026-12-12-upgrade-next-16.5.1.md`                                       |
+| Kode | Temuan                                                                              | Dampak                                            | Tindakan                                                                                                                                                                                       |
+| ---- | ----------------------------------------------------------------------------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A-01 | Repositori belum memiliki remote dan belum ada URL aplikasi                         | 8.6 tidak dapat dinilai                           | `[PERLU DATA TIM]` unggah ke GitHub/GitLab, beri akses dosen, catat URL deploy                                                                                                                 |
+| A-02 | Instrumen 1–4 dan artefak mitra belum terdokumentasi di repositori                  | 5.4, 9.1, 9.4 tidak sah                           | **Sebagian selesai 13 Des 2026**: Instrumen 1–3 dan artefak A1/A2 dipindahkan ke `04-mitra-dan-instrumen.md` dan `bukti/02-observasi/`; transkrip bertanda tangan dan notulen 5.4 masih kurang |
+| A-03 | Baseline indikator belum diukur                                                     | 5.3 dan 9.2 tidak dapat dibandingkan              | Ukur sebelum go-live; baseline tidak dapat diukur ulang setelah proses berubah                                                                                                                 |
+| A-04 | `audit_logs` hanya menyimpan aksi, entitas, dan ID; tidak ada nilai sebelum/sesudah | KNF-04 dan M-02 hanya terpenuhi sebagian          | **Selesai 12 Des 2026**: kolom `metadata` JSONB ditambahkan dan diisi pada aksi kritis; lihat `bukti/07-pengujian/2026-12-12-perbaikan-a04-a06.md`                                             |
+| A-05 | Rate limit login disimpan di memori proses                                          | KNF-01 terbatas pada satu instance                | Dokumentasikan; pindahkan ke Redis bila multi-instance                                                                                                                                         |
+| A-06 | Nominal pengeluaran, liter BBM, dan tarif tidak memiliki `CHECK` di database        | Integritas data bergantung pada validasi aplikasi | **Selesai 12 Des 2026**: 11 `CHECK` constraint ditambahkan dan diuji menolak nilai negatif; lihat `bukti/07-pengujian/2026-12-12-perbaikan-a04-a06.md`                                         |
+| A-07 | `routes.fare` nullable; pendapatan dapat bernilai 0 tanpa peringatan keras          | M-03 berisiko menghasilkan laporan menyesatkan    | Wajibkan tarif saat rute dipakai, atau tampilkan peringatan di laporan                                                                                                                         |
+| A-08 | `users.phone` tidak unik                                                            | Data pengguna dapat duplikat                      | Tetapkan aturan unik atau validasi saat input                                                                                                                                                  |
+| A-09 | Pengujian usability/SUS belum dilakukan                                             | 8.7 belum lengkap                                 | Jalankan SUS dengan 3–5 pengguna mitra, laporkan per pengguna                                                                                                                                  |
+| A-10 | BPMN pada dokumen ini berupa diagram alur Mermaid, bukan BPMN 2.0                   | 6.1–6.2 berisiko dinilai tidak sesuai notasi      | **Selesai 13 Des 2026**: lima berkas `.bpmn` dan gambar PNG/SVG ditambahkan; lihat `bpmn/README.md`                                                                                            |
+| A-11 | Pembatalan trip bersifat final, belum ada pemulihan                                 | Keterbatasan 9.5                                  | Sudah didokumentasikan; jelaskan prosedur administratif                                                                                                                                        |
+| A-12 | Belum ada ekspor CSV/Excel                                                          | Keterbatasan 9.5                                  | Nyatakan di luar ruang lingkup atau tambahkan sebelum UAT                                                                                                                                      |
+| A-13 | Prediksi belum memperhitungkan hari libur, cuaca, lonjakan                          | Keterbatasan 9.5                                  | Sudah didokumentasikan                                                                                                                                                                         |
+| A-14 | Dasbor pekerja hanya menampilkan tugas hari ini                                     | Keterbatasan 9.5                                  | Sudah didokumentasikan                                                                                                                                                                         |
+| A-15 | Logbook bimbingan dan pemetaan kontribusi per anggota belum tersedia                | Section 11 dan rubrik profesionalisme             | **Sebagian selesai 13 Des 2026**: nama, NIM, dan peminatan terisi di 11.2; logbook dan bukti kontribusi masih kurang                                                                           |
+| A-16 | Next.js 16.4.3 terkena advisory keamanan moderate                                   | Risiko keamanan runtime                           | **Selesai 12 Des 2026**: upgrade ke Next.js 16.5.1; lihat `bukti/07-pengujian/2026-12-12-upgrade-next-16.5.1.md`                                                                               |
 
 Temuan A-04, A-06, A-10, dan A-16 sudah diperbaiki dan diverifikasi pada 12–13
 Desember 2026. Temuan A-07 dan A-08 masih berupa temuan rancangan yang dapat
@@ -89,11 +92,12 @@ dan A-15 bersifat administratif dan wajib diselesaikan sebelum pengumpulan.
 
 ## 5. Checklist bukti sebelum dikumpulkan
 
-- [ ] Instrumen 1–4 asli dan sudah ditandatangani.
-- [ ] Tabel prioritas 5.2 diisi jawaban mitra, bukan usulan tim.
+- [ ] Instrumen 1–4 asli dan sudah ditandatangani (salinan sudah ada di `04-mitra-dan-instrumen.md`).
+- [x] Tabel prioritas 5.2 diisi jawaban mitra (pertanyaan 30–31), bukan usulan tim.
 - [ ] Notulen persetujuan ruang lingkup 5.4.
 - [x] BPMN as-is dan to-be format BPMN 2.0 (`.bpmn`) beserta gambar PNG/SVG.
 - [ ] Data nyata satu periode untuk pemeriksaan kualitas 7.2 (disamarkan).
+- [x] Artefak observasi A1/A2 tersedia di `bukti/02-observasi/`.
 - [ ] ERD final konsisten dengan `prisma/schema.prisma`.
 - [ ] Tautan repositori dan tautan aplikasi pada 8.6.
 - [ ] Tangkapan layar setiap halaman pada 8.5.

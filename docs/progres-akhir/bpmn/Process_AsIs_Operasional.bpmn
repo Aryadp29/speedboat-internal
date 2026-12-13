@@ -9,19 +9,19 @@
       <bpmn:lane id="Lane_Owner_Operasional" name="Owner">
         <bpmn:flowNodeRef>StartEvent_Operasional</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_A01</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Task_A06</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_A07</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Gateway_A08</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>EndEvent_Operasional</bpmn:flowNodeRef>
       </bpmn:lane>
       <bpmn:lane id="Lane_Sopir_Operasional" name="Sopir">
         <bpmn:flowNodeRef>Task_A02</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Join_A05</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_A04</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_A05</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_A06</bpmn:flowNodeRef>
       </bpmn:lane>
       <bpmn:lane id="Lane_ABK_Operasional" name="ABK">
         <bpmn:flowNodeRef>Task_A03</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Task_A04</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Gateway_Join_A05</bpmn:flowNodeRef>
       </bpmn:lane>
     </bpmn:laneSet>
     <bpmn:startEvent id="StartEvent_Operasional" name="Mulai">
@@ -32,37 +32,37 @@
       <bpmn:outgoing>Flow_Op_02</bpmn:outgoing>
       <bpmn:outgoing>Flow_Op_03</bpmn:outgoing>
     </bpmn:userTask>
-    <bpmn:userTask id="Task_A02" name="Mencatat jam berangkat dan tiba di buku pribadi">
+    <bpmn:userTask id="Task_A02" name="Mengemudikan speedboat dan menerima pembayaran tunai">
       <bpmn:incoming>Flow_Op_02</bpmn:incoming>
       <bpmn:incoming>Flow_Op_10</bpmn:incoming>
       <bpmn:outgoing>Flow_Op_04</bpmn:outgoing>
     </bpmn:userTask>
-    <bpmn:userTask id="Task_A03" name="Mencatat penumpang dan BBM di buku">
+    <bpmn:userTask id="Task_A03" name="Membantu penumpang naik dan turun">
       <bpmn:incoming>Flow_Op_03</bpmn:incoming>
       <bpmn:outgoing>Flow_Op_05</bpmn:outgoing>
     </bpmn:userTask>
-    <bpmn:userTask id="Task_A04" name="Mengumpulkan nota fisik">
+    <bpmn:parallelGateway id="Gateway_Join_A05" name="Trip selesai">
+      <bpmn:incoming>Flow_Op_04</bpmn:incoming>
       <bpmn:incoming>Flow_Op_05</bpmn:incoming>
       <bpmn:outgoing>Flow_Op_06</bpmn:outgoing>
-    </bpmn:userTask>
-    <bpmn:parallelGateway id="Gateway_Join_A05" name="Gabung laporan">
-      <bpmn:incoming>Flow_Op_04</bpmn:incoming>
+    </bpmn:parallelGateway>
+    <bpmn:userTask id="Task_A04" name="Membeli BBM dari uang penerimaan">
       <bpmn:incoming>Flow_Op_06</bpmn:incoming>
       <bpmn:outgoing>Flow_Op_Join</bpmn:outgoing>
-    </bpmn:parallelGateway>
-    <bpmn:userTask id="Task_A05" name="Melaporkan hasil trip melalui WhatsApp">
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_A05" name="Menghitung sisa uang secara manual">
       <bpmn:incoming>Flow_Op_Join</bpmn:incoming>
       <bpmn:outgoing>Flow_Op_07</bpmn:outgoing>
     </bpmn:userTask>
-    <bpmn:userTask id="Task_A06" name="Menyalin laporan ke buku atau Excel">
+    <bpmn:userTask id="Task_A06" name="Menyetor sisa uang dan melapor lisan">
       <bpmn:incoming>Flow_Op_07</bpmn:incoming>
       <bpmn:outgoing>Flow_Op_08</bpmn:outgoing>
     </bpmn:userTask>
-    <bpmn:userTask id="Task_A07" name="Menanyakan laporan yang belum lengkap">
+    <bpmn:userTask id="Task_A07" name="Menerima setoran dan menanyakan rincian">
       <bpmn:incoming>Flow_Op_08</bpmn:incoming>
       <bpmn:outgoing>Flow_Op_09</bpmn:outgoing>
     </bpmn:userTask>
-    <bpmn:exclusiveGateway id="Gateway_A08" name="Laporan lengkap?">
+    <bpmn:exclusiveGateway id="Gateway_A08" name="Ada trip berikutnya?">
       <bpmn:incoming>Flow_Op_09</bpmn:incoming>
       <bpmn:outgoing>Flow_Op_10</bpmn:outgoing>
       <bpmn:outgoing>Flow_Op_11</bpmn:outgoing>
@@ -74,24 +74,24 @@
     <bpmn:sequenceFlow id="Flow_Op_02" sourceRef="Task_A01" targetRef="Task_A02" />
     <bpmn:sequenceFlow id="Flow_Op_03" sourceRef="Task_A01" targetRef="Task_A03" />
     <bpmn:sequenceFlow id="Flow_Op_04" sourceRef="Task_A02" targetRef="Gateway_Join_A05" />
-    <bpmn:sequenceFlow id="Flow_Op_05" sourceRef="Task_A03" targetRef="Task_A04" />
-    <bpmn:sequenceFlow id="Flow_Op_06" sourceRef="Task_A04" targetRef="Gateway_Join_A05" />
-    <bpmn:sequenceFlow id="Flow_Op_Join" sourceRef="Gateway_Join_A05" targetRef="Task_A05" />
+    <bpmn:sequenceFlow id="Flow_Op_05" sourceRef="Task_A03" targetRef="Gateway_Join_A05" />
+    <bpmn:sequenceFlow id="Flow_Op_06" sourceRef="Gateway_Join_A05" targetRef="Task_A04" />
+    <bpmn:sequenceFlow id="Flow_Op_Join" sourceRef="Task_A04" targetRef="Task_A05" />
     <bpmn:sequenceFlow id="Flow_Op_07" sourceRef="Task_A05" targetRef="Task_A06" />
     <bpmn:sequenceFlow id="Flow_Op_08" sourceRef="Task_A06" targetRef="Task_A07" />
     <bpmn:sequenceFlow id="Flow_Op_09" sourceRef="Task_A07" targetRef="Gateway_A08" />
-    <bpmn:sequenceFlow id="Flow_Op_10" sourceRef="Gateway_A08" targetRef="Task_A02" name="Tidak" />
-    <bpmn:sequenceFlow id="Flow_Op_11" sourceRef="Gateway_A08" targetRef="EndEvent_Operasional" name="Ya" />
+    <bpmn:sequenceFlow id="Flow_Op_10" sourceRef="Gateway_A08" targetRef="Task_A02" name="Ya" />
+    <bpmn:sequenceFlow id="Flow_Op_11" sourceRef="Gateway_A08" targetRef="EndEvent_Operasional" name="Tidak" />
     <bpmn:textAnnotation id="N01">
-      <bpmn:text>M-01 pencatatan ganda dan media terpisah</bpmn:text>
+      <bpmn:text>M-01 uang masuk tidak dicatat dan tanpa bukti</bpmn:text>
     </bpmn:textAnnotation>
     <bpmn:association id="N01_assoc" sourceRef="N01" targetRef="Task_A02" />
     <bpmn:textAnnotation id="N02">
-      <bpmn:text>M-01 angka penumpang dan BBM tidak satu baris</bpmn:text>
+      <bpmn:text>M-01 BBM dipotong dari penerimaan tanpa catatan</bpmn:text>
     </bpmn:textAnnotation>
-    <bpmn:association id="N02_assoc" sourceRef="N02" targetRef="Task_A03" />
+    <bpmn:association id="N02_assoc" sourceRef="N02" targetRef="Task_A04" />
     <bpmn:textAnnotation id="N03">
-      <bpmn:text>M-02 laporan dipakai tanpa verifikasi</bpmn:text>
+      <bpmn:text>M-02 setoran tanpa data pembanding</bpmn:text>
     </bpmn:textAnnotation>
     <bpmn:association id="N03_assoc" sourceRef="N03" targetRef="Task_A06" />
   </bpmn:process>
@@ -121,17 +121,17 @@
       <bpmndi:BPMNShape id="Task_A03_di" bpmnElement="Task_A03">
         <dc:Bounds x="640" y="550" width="170" height="110" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Task_A04_di" bpmnElement="Task_A04">
-        <dc:Bounds x="840" y="550" width="170" height="110" />
-      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Gateway_Join_A05_di" bpmnElement="Gateway_Join_A05">
-        <dc:Bounds x="1100" y="580" width="50" height="50" />
+        <dc:Bounds x="900" y="390" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_A04_di" bpmnElement="Task_A04">
+        <dc:Bounds x="1040" y="360" width="170" height="110" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Task_A05_di" bpmnElement="Task_A05">
         <dc:Bounds x="1240" y="360" width="170" height="110" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Task_A06_di" bpmnElement="Task_A06">
-        <dc:Bounds x="1440" y="170" width="170" height="110" />
+        <dc:Bounds x="1440" y="360" width="170" height="110" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Task_A07_di" bpmnElement="Task_A07">
         <dc:Bounds x="1640" y="170" width="170" height="110" />
@@ -146,10 +146,10 @@
         <dc:Bounds x="663" y="298" width="185" height="56" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="N02_di" bpmnElement="N02">
-        <dc:Bounds x="663" y="488" width="185" height="56" />
+        <dc:Bounds x="1063" y="298" width="185" height="56" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="N03_di" bpmnElement="N03">
-        <dc:Bounds x="1463" y="108" width="185" height="56" />
+        <dc:Bounds x="1463" y="298" width="185" height="56" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Flow_Op_01_di" bpmnElement="Flow_Op_01">
         <di:waypoint x="343" y="225" />
@@ -171,37 +171,37 @@
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_Op_04_di" bpmnElement="Flow_Op_04">
         <di:waypoint x="810" y="415" />
-        <di:waypoint x="1025" y="415" />
-        <di:waypoint x="1025" y="605" />
-        <di:waypoint x="1100" y="605" />
+        <di:waypoint x="855" y="415" />
+        <di:waypoint x="855" y="415" />
+        <di:waypoint x="900" y="415" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_Op_05_di" bpmnElement="Flow_Op_05">
         <di:waypoint x="810" y="605" />
-        <di:waypoint x="825" y="605" />
-        <di:waypoint x="825" y="605" />
-        <di:waypoint x="840" y="605" />
+        <di:waypoint x="855" y="605" />
+        <di:waypoint x="855" y="415" />
+        <di:waypoint x="900" y="415" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_Op_06_di" bpmnElement="Flow_Op_06">
-        <di:waypoint x="1010" y="605" />
-        <di:waypoint x="1055" y="605" />
-        <di:waypoint x="1055" y="605" />
-        <di:waypoint x="1100" y="605" />
+        <di:waypoint x="950" y="415" />
+        <di:waypoint x="995" y="415" />
+        <di:waypoint x="995" y="415" />
+        <di:waypoint x="1040" y="415" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_Op_Join_di" bpmnElement="Flow_Op_Join">
-        <di:waypoint x="1150" y="605" />
-        <di:waypoint x="1195" y="605" />
-        <di:waypoint x="1195" y="415" />
+        <di:waypoint x="1210" y="415" />
+        <di:waypoint x="1225" y="415" />
+        <di:waypoint x="1225" y="415" />
         <di:waypoint x="1240" y="415" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_Op_07_di" bpmnElement="Flow_Op_07">
         <di:waypoint x="1410" y="415" />
         <di:waypoint x="1425" y="415" />
-        <di:waypoint x="1425" y="225" />
-        <di:waypoint x="1440" y="225" />
+        <di:waypoint x="1425" y="415" />
+        <di:waypoint x="1440" y="415" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_Op_08_di" bpmnElement="Flow_Op_08">
-        <di:waypoint x="1610" y="225" />
-        <di:waypoint x="1625" y="225" />
+        <di:waypoint x="1610" y="415" />
+        <di:waypoint x="1625" y="415" />
         <di:waypoint x="1625" y="225" />
         <di:waypoint x="1640" y="225" />
       </bpmndi:BPMNEdge>
@@ -230,12 +230,12 @@
         <di:waypoint x="725" y="360" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="N02_assoc_di" bpmnElement="N02_assoc">
-        <di:waypoint x="755" y="544" />
-        <di:waypoint x="725" y="550" />
+        <di:waypoint x="1155" y="354" />
+        <di:waypoint x="1125" y="360" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="N03_assoc_di" bpmnElement="N03_assoc">
-        <di:waypoint x="1555" y="164" />
-        <di:waypoint x="1525" y="170" />
+        <di:waypoint x="1555" y="354" />
+        <di:waypoint x="1525" y="360" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>

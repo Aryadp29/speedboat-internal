@@ -72,14 +72,18 @@ Kekuatan utama proyek:
 
 Yang membuat belum sangat sesuai:
 
-- Instrumen 1–4, prioritas mitra, persetujuan 5.4, data nyata satu periode,
-  UAT, SUS, baseline, dan pengukuran indikator belum ada.
-- BPMN 2.0 sudah ada, tetapi isi as-is dan to-be belum divalidasi mitra.
+- Instrumen 1–4 sudah tersedia dan diringkas pada `04-mitra-dan-instrumen.md`,
+  tetapi transkrip bertanda tangan, notulen persetujuan 5.4, data nyata satu
+  periode, UAT, SUS, baseline, dan pengukuran indikator belum ada.
+- BPMN 2.0 as-is operasional dan pelaporan sudah dicocokkan dengan Instrumen 1–2;
+  as-is perawatan/perencanaan dan seluruh to-be belum divalidasi mitra.
+- M-04 dan M-05 belum punya dasar Instrumen 3 sehingga berisiko dinilai di luar
+  ruang lingkup (lihat 5.2.1).
 - Fishbone M-01–M-05 masih berupa mindmap Mermaid, belum berbentuk tulang ikan.
 - KNF-03, KNF-05, KNF-08, dan KNF-09 belum diukur; TC-34 dan TC-35 belum diuji.
 - Tangkapan layar, user manual, tautan repositori, dan tautan aplikasi belum ada.
-- Logbook bimbingan, kontribusi anggota, berita acara serah terima, dan laporan
-  BAB I–V belum selesai.
+- Logbook bimbingan, bukti kontribusi per anggota, berita acara serah terima, dan
+  laporan BAB I–V belum selesai. Nama dan NIM anggota sudah terisi di 11.2.
 
 ### 1.5 Riwayat pemeriksaan
 
@@ -87,6 +91,7 @@ Yang membuat belum sangat sesuai:
 | ----------- | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
 | 12 Des 2026 | Penilaian awal 143 butir terhadap PDF panduan                                                                              | 53 selesai, 37 sebagian, 48 belum, 5 belum diukur                                          |
 | 13 Des 2026 | Pemeriksaan ulang: menjalankan ulang `npm run check`, E2E `mobile-chromium`, membaca ulang PDF, dan mencocokkan tiap butir | BPMN 2.0 selesai; 6 butir yang belum tercakup ditambahkan; beberapa status bukti dikoreksi |
+| 13 Des 2026 | Data mitra dari dokumen Progres 1 dimasukkan ke Section 4, 5, 6, 7, dan 11; BPMN as-is dilabeli ulang dan divalidasi ulang | 4 butir naik dari `Belum` ke `Sebagian`; rekap menjadi 55/46/45/3                          |
 
 Pemeriksaan ulang 13 Desember 2026 menemukan tiga jenis koreksi:
 
@@ -104,81 +109,81 @@ Pemeriksaan ulang 13 Desember 2026 menemukan tiga jenis koreksi:
 
 ### 2.1 Ketentuan umum
 
-| Kode  | Persyaratan                                                                                 | Status   | Bukti                                                            | Blocker                                    | Prioritas |
-| ----- | ------------------------------------------------------------------------------------------- | -------- | ---------------------------------------------------------------- | ------------------------------------------ | --------- |
-| KU-01 | Laporan akhir berupa satu laporan kelompok dengan sistematika BAB I–V                       | Sebagian | `laporan/README.md` memuat kerangka BAB I–V                      | Laporan belum ditulis                      | P0        |
-| KU-02 | Kode identitas M, KF, KNF, UC, TC, dan UB dipakai konsisten                                 | Selesai  | `README.md` §2; kode dipakai di Section 5–10                     | —                                          | P1        |
-| KU-03 | Setiap keputusan dapat ditelusuri ke kandidat masalah Instrumen 3                           | Sebagian | `10-matriks-keterlacakan.md` §10.1                               | Instrumen 3 belum ada                      | P0        |
-| KU-04 | Setiap Section memiliki penanggung jawab utama SIA, DTA, PSI, atau Bersama                  | Selesai  | Awal setiap berkas Section 5–11                                  | —                                          | P1        |
-| KU-05 | Data pribadi pada laporan, tangkapan layar, dan video disamarkan                            | Sebagian | Aturan ada di `bukti/README.md`; artefak visual belum dibuat     | Bukti visual belum ada                     | P0        |
-| KU-06 | Hasil dan capaian dilaporkan apa adanya, termasuk yang gagal atau belum tercapai            | Selesai  | Catatan eksplisit pada `08-aplikasi-dan-pengujian.md` §8.7       | —                                          | P1        |
-| KU-07 | Pertanyaan, fitur, atau perubahan ruang lingkup setelah Progres 1 diberi tanda              | Sebagian | `docs/DECISIONS.md` mencatat keputusan, bukan penanda di laporan | Laporan belum ditulis                      | P1        |
-| KU-08 | Fitur yang tidak memiliki kode masalah dihapus atau dijelaskan alasannya                    | Selesai  | `10-matriks-keterlacakan.md` §10.3                               | —                                          | P1        |
-| KU-09 | Laporan mengikuti format Bab V.A: A4, Times New Roman 12, spasi 1,5, margin 3 cm, penomoran | Belum    | Aturan format sudah dicatat di `laporan/README.md`               | Laporan belum dibuat                       | P0        |
-| KU-10 | Penjelasan tambahan di bawah tabel memberi informasi baru, bukan mengulang isi tabel        | Sebagian | Catatan tambahan pada Section 5–10                               | Setiap catatan belum diaudit satu per satu | P2        |
-| KU-11 | Kendala setiap capaian yang belum tercapai dicantumkan                                      | Sebagian | Format kendala ada di §9.5 dan `laporan/README.md`               | Capaian belum diukur                       | P0        |
+| Kode  | Persyaratan                                                                                 | Status   | Bukti                                                            | Blocker                                              | Prioritas |
+| ----- | ------------------------------------------------------------------------------------------- | -------- | ---------------------------------------------------------------- | ---------------------------------------------------- | --------- |
+| KU-01 | Laporan akhir berupa satu laporan kelompok dengan sistematika BAB I–V                       | Sebagian | `laporan/README.md` memuat kerangka BAB I–V                      | Laporan belum ditulis                                | P0        |
+| KU-02 | Kode identitas M, KF, KNF, UC, TC, dan UB dipakai konsisten                                 | Selesai  | `README.md` §2; kode dipakai di Section 5–10                     | —                                                    | P1        |
+| KU-03 | Setiap keputusan dapat ditelusuri ke kandidat masalah Instrumen 3                           | Sebagian | `10-matriks-keterlacakan.md` §10.1                               | Instrumen 3 belum ada                                | P0        |
+| KU-04 | Setiap Section memiliki penanggung jawab utama SIA, DTA, PSI, atau Bersama                  | Selesai  | Awal setiap berkas Section 5–11                                  | —                                                    | P1        |
+| KU-05 | Data pribadi pada laporan, tangkapan layar, dan video disamarkan                            | Sebagian | Aturan privasi di `bukti/README.md`; foto A1/A2 tersedia         | Wajah pada foto dan tangkapan layar belum disamarkan | P0        |
+| KU-06 | Hasil dan capaian dilaporkan apa adanya, termasuk yang gagal atau belum tercapai            | Selesai  | Catatan eksplisit pada `08-aplikasi-dan-pengujian.md` §8.7       | —                                                    | P1        |
+| KU-07 | Pertanyaan, fitur, atau perubahan ruang lingkup setelah Progres 1 diberi tanda              | Sebagian | `docs/DECISIONS.md` mencatat keputusan, bukan penanda di laporan | Laporan belum ditulis                                | P1        |
+| KU-08 | Fitur yang tidak memiliki kode masalah dihapus atau dijelaskan alasannya                    | Selesai  | `10-matriks-keterlacakan.md` §10.3                               | —                                                    | P1        |
+| KU-09 | Laporan mengikuti format Bab V.A: A4, Times New Roman 12, spasi 1,5, margin 3 cm, penomoran | Belum    | Aturan format sudah dicatat di `laporan/README.md`               | Laporan belum dibuat                                 | P0        |
+| KU-10 | Penjelasan tambahan di bawah tabel memberi informasi baru, bukan mengulang isi tabel        | Sebagian | Catatan tambahan pada Section 5–10                               | Setiap catatan belum diaudit satu per satu           | P2        |
+| KU-11 | Kendala setiap capaian yang belum tercapai dicantumkan                                      | Sebagian | Format kendala ada di §9.5 dan `laporan/README.md`               | Capaian belum diukur                                 | P0        |
 
 ### 2.2 Section 5 — Penetapan masalah dan ruang lingkup
 
-| Kode  | Persyaratan                                                                            | Status       | Bukti                                                          | Blocker                                                          | Prioritas |
-| ----- | -------------------------------------------------------------------------------------- | ------------ | -------------------------------------------------------------- | ---------------------------------------------------------------- | --------- |
-| S5-01 | Satu diagram fishbone untuk setiap kandidat masalah M-01–M-05                          | Sebagian     | `05-masalah-dan-ruang-lingkup.md` §5.1.1–§5.1.5 (lima diagram) | Diagram masih `mindmap` Mermaid; bentuk tulang ikan belum dibuat | P1        |
-| S5-02 | Setiap penyebab didukung bukti Instrumen 1–4, bukan dugaan tim                         | Belum        | Kolom bukti pada §5.1 masih kosong                             | Data mitra                                                       | P0        |
-| S5-03 | Penyebab yang dapat dan tidak dapat ditangani aplikasi ditandai                        | Selesai      | Kolom “Dapat ditangani aplikasi?” pada §5.1                    | —                                                                | P1        |
-| S5-04 | Tabel 5.2 menilai dampak, frekuensi, prioritas mitra, kelayakan, dan keputusan         | Sebagian     | `05-masalah-dan-ruang-lingkup.md` §5.2                         | Prioritas mitra belum ada                                        | P0        |
-| S5-05 | Prioritas masalah diambil dari pertanyaan 31–32 Instrumen 3                            | Belum        | Kolom prioritas mitra masih kosong                             | Data mitra                                                       | P0        |
-| S5-06 | Setiap masalah diputuskan Diselesaikan atau Tidak diselesaikan beserta alasan          | Sebagian     | §5.2 memuat keputusan “Diselesaikan (usulan)”                  | Belum disetujui mitra                                            | P0        |
-| S5-07 | Rumusan masalah diturunkan dari masalah yang diselesaikan                              | Selesai      | §5.3.1 memuat lima rumusan masalah                             | —                                                                | P1        |
-| S5-08 | Setiap tujuan menjawab satu rumusan masalah, menyebut kode M, dan memenuhi SMART       | Sebagian     | §5.3.2 memuat tabel SMART                                      | Target dan waktu belum disepakati                                | P1        |
-| S5-09 | Ruang lingkup menyebut proses, pengguna, dan batasan yang tidak dikerjakan             | Selesai      | §5.3.3                                                         | —                                                                | P1        |
-| S5-10 | Indikator keberhasilan memuat baseline, target, dan cara mengukur                      | Sebagian     | §5.3.4 memuat I-01–I-13                                        | Baseline dan target belum disepakati                             | P0        |
-| S5-11 | Baseline diukur sebelum aplikasi dipakai                                               | Belum diukur | `template/lembar-baseline-indikator.md` tersedia               | Data mitra                                                       | P0        |
-| S5-12 | Masalah, tujuan, ruang lingkup, dan indikator disetujui PIC mitra sebelum pengembangan | Belum        | §5.4 masih berupa tabel kosong                                 | Data mitra                                                       | P0        |
-| S5-13 | Bukti persetujuan 5.4 berupa notulen bertanda tangan atau tangkapan layar persetujuan  | Belum        | Folder `bukti/05-persetujuan-mitra/` belum ada                 | Data mitra                                                       | P0        |
+| Kode  | Persyaratan                                                                            | Status       | Bukti                                                                                   | Blocker                                                                 | Prioritas |
+| ----- | -------------------------------------------------------------------------------------- | ------------ | --------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | --------- |
+| S5-01 | Satu diagram fishbone untuk setiap kandidat masalah M-01–M-05                          | Sebagian     | `05-masalah-dan-ruang-lingkup.md` §5.1.1–§5.1.5 (lima diagram)                          | Diagram masih `mindmap` Mermaid; bentuk tulang ikan belum dibuat        | P1        |
+| S5-02 | Setiap penyebab didukung bukti Instrumen 1-4, bukan dugaan tim                         | Sebagian     | Instrumen 1-2 mengisi bukti M-01..M-03 di 5.1; ringkasan di `04-mitra-dan-instrumen.md` | M-04 dan M-05 belum punya bukti Instrumen 3                             | P0        |
+| S5-03 | Penyebab yang dapat dan tidak dapat ditangani aplikasi ditandai                        | Selesai      | Kolom “Dapat ditangani aplikasi?” pada §5.1                                             | —                                                                       | P1        |
+| S5-04 | Tabel 5.2 menilai dampak, frekuensi, prioritas mitra, kelayakan, dan keputusan         | Sebagian     | 5.2 diisi prioritas dari jawaban 30-31 dan keputusan K1-K3                              | Mitra belum memberi peringkat untuk kelima kandidat                     | P0        |
+| S5-05 | Prioritas masalah diambil dari pertanyaan 31-32 Instrumen 3                            | Sebagian     | Instrumen 1 nomor 30-31: pencatatan pembayaran dan setoran sebagai prioritas utama      | Instrumen mitra memakai penomoran 1-33 dan tidak memeringkat M-02..M-05 | P0        |
+| S5-06 | Setiap masalah diputuskan Diselesaikan atau Tidak diselesaikan beserta alasan          | Sebagian     | §5.2 memuat keputusan “Diselesaikan (usulan)”                                           | Belum disetujui mitra                                                   | P0        |
+| S5-07 | Rumusan masalah diturunkan dari masalah yang diselesaikan                              | Selesai      | §5.3.1 memuat lima rumusan masalah                                                      | —                                                                       | P1        |
+| S5-08 | Setiap tujuan menjawab satu rumusan masalah, menyebut kode M, dan memenuhi SMART       | Sebagian     | §5.3.2 memuat tabel SMART                                                               | Target dan waktu belum disepakati                                       | P1        |
+| S5-09 | Ruang lingkup menyebut proses, pengguna, dan batasan yang tidak dikerjakan             | Selesai      | §5.3.3                                                                                  | —                                                                       | P1        |
+| S5-10 | Indikator keberhasilan memuat baseline, target, dan cara mengukur                      | Sebagian     | §5.3.4 memuat I-01–I-13                                                                 | Baseline dan target belum disepakati                                    | P0        |
+| S5-11 | Baseline diukur sebelum aplikasi dipakai                                               | Belum diukur | `template/lembar-baseline-indikator.md` tersedia                                        | Data mitra                                                              | P0        |
+| S5-12 | Masalah, tujuan, ruang lingkup, dan indikator disetujui PIC mitra sebelum pengembangan | Belum        | §5.4 masih berupa tabel kosong                                                          | Data mitra                                                              | P0        |
+| S5-13 | Bukti persetujuan 5.4 berupa notulen bertanda tangan atau tangkapan layar persetujuan  | Belum        | Folder `bukti/05-persetujuan-mitra/` belum ada                                          | Data mitra                                                              | P0        |
 
 ### 2.3 Section 6 — Analisis dan perancangan proses bisnis
 
-| Kode  | Persyaratan                                                                     | Status   | Bukti                                                                   | Blocker                                      | Prioritas |
-| ----- | ------------------------------------------------------------------------------- | -------- | ----------------------------------------------------------------------- | -------------------------------------------- | --------- |
-| S6-01 | BPMN as-is dibuat untuk setiap proses yang dijelaskan pada Section 1            | Selesai  | `bpmn/Process_AsIs_*.bpmn`; `bukti/06-bpmn/2026-12-13-validasi-bpmn.md` | —                                            | P0        |
-| S6-02 | Pemetaan peran setiap aktor pada proses as-is                                   | Selesai  | Lane dan tabel aktor pada §6.1                                          | —                                            | P1        |
-| S6-03 | Text annotation kode masalah pada aktivitas tempat masalah terjadi              | Selesai  | Anotasi `N01`–`N12` pada `bpmn/Process_AsIs_*.bpmn`                     | —                                            | P1        |
-| S6-04 | BPMN as-is sesuai hasil observasi Instrumen 2                                   | Belum    | Kolom bukti aktivitas masih kosong                                      | Data mitra                                   | P0        |
-| S6-05 | Tabel aktivitas, aktor, media/dokumen, kode masalah, dan bukti                  | Sebagian | §6.1 memuat tabel lengkap kecuali bukti                                 | Data mitra                                   | P0        |
-| S6-06 | Perubahan besar atau kecil dinilai dengan ketentuan panduan                     | Selesai  | §6.2 menyatakan perubahan besar dan alasannya                           | —                                            | P1        |
-| S6-07 | BPMN to-be digambar lengkap karena perubahan besar                              | Selesai  | `bpmn/Process_ToBe_Operasional.bpmn`                                    | —                                            | P0        |
-| S6-08 | Aktivitas yang berubah, dihapus, atau baru ditandai dengan warna atau anotasi   | Sebagian | Anotasi `N13`/`N14` dan tabel perubahan 6.2.1                           | Penandaan warna belum ada; anotasi sudah ada | P1        |
-| S6-09 | Aktivitas yang dijalankan aplikasi digambarkan sebagai system task              | Selesai  | `serviceTask` S-01–S-07 pada `bpmn/Process_ToBe_Operasional.bpmn`       | —                                            | P1        |
-| S6-10 | Proses to-be realistis terhadap perangkat, internet, dan SDM mitra              | Sebagian | Dibatasi oleh KNF-06 dan L-13                                           | Belum divalidasi mitra                       | P1        |
-| S6-11 | Tabel perubahan aktivitas as-is menjadi to-be beserta kode masalah              | Selesai  | §6.2.1                                                                  | —                                            | P1        |
-| S6-12 | Setiap KF menyebut aktor, sumber, dan prioritas Wajib/Sebaiknya/Opsional        | Selesai  | §6.3.1 memuat KF-01–KF-17                                               | —                                            | P1        |
-| S6-13 | Setiap KNF memiliki ukuran yang dapat diuji                                     | Sebagian | §6.3.2 memuat KNF-01–KNF-09 dengan ukuran                               | Hasil pengukuran belum ada                   | P1        |
-| S6-14 | Validasi BPMN dan KF kepada mitra dicatat tanggal, peserta, koreksi, dan revisi | Belum    | §6.4 masih berupa tabel kosong                                          | Data mitra                                   | P0        |
-| S6-15 | Hasil revisi 6.4 diteruskan kepada DTA dan PSI                                  | Belum    | Belum ada catatan serah terima internal                                 | Data mitra                                   | P1        |
-| S6-16 | BPMN as-is dan to-be diekspor ke berkas BPMN 2.0 (`.bpmn`) dan gambar           | Selesai  | `bpmn/*.bpmn`, `bpmn/gambar/*.png`, `bpmn/gambar/*.svg`                 | —                                            | P0        |
+| Kode  | Persyaratan                                                                     | Status   | Bukti                                                                                 | Blocker                                      | Prioritas |
+| ----- | ------------------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------- | -------------------------------------------- | --------- |
+| S6-01 | BPMN as-is dibuat untuk setiap proses yang dijelaskan pada Section 1            | Selesai  | `bpmn/Process_AsIs_*.bpmn`; `bukti/06-bpmn/2026-12-13-validasi-bpmn.md`               | —                                            | P0        |
+| S6-02 | Pemetaan peran setiap aktor pada proses as-is                                   | Selesai  | Lane dan tabel aktor pada §6.1                                                        | —                                            | P1        |
+| S6-03 | Text annotation kode masalah pada aktivitas tempat masalah terjadi              | Selesai  | Anotasi `N01`–`N12` pada `bpmn/Process_AsIs_*.bpmn`                                   | —                                            | P1        |
+| S6-04 | BPMN as-is sesuai hasil observasi Instrumen 2                                   | Sebagian | §6.1.1–6.1.2 cocok dengan Instrumen 1–2; §6.1.3–6.1.4 belum                           | Belum divalidasi mitra (6.4)                 | P0        |
+| S6-05 | Tabel aktivitas, aktor, media/dokumen, kode masalah, dan bukti                  | Sebagian | §6.1 terisi untuk A-01–A-07 dan B-01–B-06; C/D bertanda `[BELUM ADA BUKTI INSTRUMEN]` | Bukti untuk perawatan dan perencanaan        | P0        |
+| S6-06 | Perubahan besar atau kecil dinilai dengan ketentuan panduan                     | Selesai  | §6.2 menyatakan perubahan besar dan alasannya                                         | —                                            | P1        |
+| S6-07 | BPMN to-be digambar lengkap karena perubahan besar                              | Selesai  | `bpmn/Process_ToBe_Operasional.bpmn`                                                  | —                                            | P0        |
+| S6-08 | Aktivitas yang berubah, dihapus, atau baru ditandai dengan warna atau anotasi   | Sebagian | Anotasi `N13`/`N14` dan tabel perubahan 6.2.1                                         | Penandaan warna belum ada; anotasi sudah ada | P1        |
+| S6-09 | Aktivitas yang dijalankan aplikasi digambarkan sebagai system task              | Selesai  | `serviceTask` S-01–S-07 pada `bpmn/Process_ToBe_Operasional.bpmn`                     | —                                            | P1        |
+| S6-10 | Proses to-be realistis terhadap perangkat, internet, dan SDM mitra              | Sebagian | Dibatasi oleh KNF-06 dan L-13                                                         | Belum divalidasi mitra                       | P1        |
+| S6-11 | Tabel perubahan aktivitas as-is menjadi to-be beserta kode masalah              | Selesai  | §6.2.1                                                                                | —                                            | P1        |
+| S6-12 | Setiap KF menyebut aktor, sumber, dan prioritas Wajib/Sebaiknya/Opsional        | Selesai  | §6.3.1 memuat KF-01–KF-17                                                             | —                                            | P1        |
+| S6-13 | Setiap KNF memiliki ukuran yang dapat diuji                                     | Sebagian | §6.3.2 memuat KNF-01–KNF-09 dengan ukuran                                             | Hasil pengukuran belum ada                   | P1        |
+| S6-14 | Validasi BPMN dan KF kepada mitra dicatat tanggal, peserta, koreksi, dan revisi | Belum    | §6.4 masih berupa tabel kosong                                                        | Data mitra                                   | P0        |
+| S6-15 | Hasil revisi 6.4 diteruskan kepada DTA dan PSI                                  | Belum    | Belum ada catatan serah terima internal                                               | Data mitra                                   | P1        |
+| S6-16 | BPMN as-is dan to-be diekspor ke berkas BPMN 2.0 (`.bpmn`) dan gambar           | Selesai  | `bpmn/*.bpmn`, `bpmn/gambar/*.png`, `bpmn/gambar/*.svg`                               | —                                            | P0        |
 
 ### 2.4 Section 7 — Analisis dan pemodelan data
 
-| Kode  | Persyaratan                                                                       | Status   | Bukti                                           | Blocker                                    | Prioritas |
-| ----- | --------------------------------------------------------------------------------- | -------- | ----------------------------------------------- | ------------------------------------------ | --------- |
-| S7-01 | Inventaris data disusun dari Instrumen 1 pertanyaan 16–20 dan KF 6.3              | Sebagian | `07-data.md` §7.1 memuat inventaris             | Sumber Instrumen 1 belum ada               | P1        |
-| S7-02 | Inventaris menyebut sumber, format, pencatat, lokasi, dan pengguna                | Selesai  | Tabel §7.1                                      | —                                          | P1        |
-| S7-03 | Pemeriksaan kualitas memakai data nyata minimal satu periode                      | Belum    | §7.2.1 menyediakan struktur tabel               | Data mitra                                 | P0        |
-| S7-04 | Tabel 7.2 memuat jenis masalah, contoh temuan, jumlah, dan penanganan             | Sebagian | §7.2.1 memuat struktur, contoh masih kosong     | Data mitra                                 | P0        |
-| S7-05 | Pembersihan data lama dibedakan dari aturan validasi agar masalah tidak terulang  | Selesai  | Dua kolom terpisah pada §7.2.1                  | —                                          | P1        |
-| S7-06 | Aturan validasi 7.2 diteruskan ke implementasi basis data 8.4                     | Selesai  | §8.4 memuat unique, not null, tipe, dan `CHECK` | —                                          | P1        |
-| S7-07 | ERD memuat entitas, atribut, relasi, kardinalitas, dan identifier/key             | Selesai  | Diagram ERD §7.3                                | —                                          | P1        |
-| S7-08 | Satu notasi ERD dipakai konsisten di seluruh laporan                              | Selesai  | Crow's Foot pada §7.3                           | —                                          | P1        |
-| S7-09 | Setiap entitas terkait aktivitas BPMN to-be dan KF                                | Selesai  | §10.5 dan tabel pemetaan                        | —                                          | P1        |
-| S7-10 | Alasan setiap kardinalitas dijelaskan berdasarkan aturan bisnis mitra             | Selesai  | §7.3.1                                          | —                                          | P1        |
-| S7-11 | Kamus data disusun untuk setiap entitas                                           | Selesai  | §7.3.2 memuat 12 tabel (seluruh model)          | —                                          | P1        |
-| S7-12 | Kebutuhan informasi dan visualisasi diambil dari pertanyaan 22–24 dan 33          | Sebagian | §7.4 memuat tabel kebutuhan informasi           | Data mitra                                 | P1        |
-| S7-13 | Definisi setiap indikator disepakati mitra                                        | Belum    | §7.4 menyebut definisi masih perlu disepakati   | Data mitra                                 | P0        |
-| S7-14 | Jenis grafik sesuai pertanyaan: tren memakai garis, perbandingan memakai batang   | Selesai  | §7.4                                            | —                                          | P1        |
-| S7-15 | Setiap statistik dapat dihitung dari atribut yang ada di ERD                      | Selesai  | §7.4 dan §10.5                                  | —                                          | P1        |
-| S7-16 | ERD konsisten dengan `prisma/schema.prisma`                                       | Selesai  | `07-data.md` §7.3 dan `prisma/schema.prisma`    | —                                          | P1        |
-| S7-17 | Data pribadi pada data mitra disamarkan sebelum masuk laporan                     | Sebagian | Aturan privasi §7.1 dan `bukti/README.md`       | Data mitra                                 | P0        |
-| S7-18 | Pekerjaan 7.1–7.2 sejalan dengan data understanding dan data preparation CRISP-DM | Sebagian | Struktur §7.1 inventaris dan §7.2 kualitas data | Kaitan eksplisit ke CRISP-DM belum ditulis | P2        |
+| Kode  | Persyaratan                                                                       | Status   | Bukti                                                         | Blocker                                                    | Prioritas |
+| ----- | --------------------------------------------------------------------------------- | -------- | ------------------------------------------------------------- | ---------------------------------------------------------- | --------- |
+| S7-01 | Inventaris data disusun dari Instrumen 1 pertanyaan 16–20 dan KF 6.3              | Sebagian | `07-data.md` §7.1 memakai jawaban 16–20                       | Format saat ini untuk sebagian data masih `[BELUM DIDATA]` | P1        |
+| S7-02 | Inventaris menyebut sumber, format, pencatat, lokasi, dan pengguna                | Selesai  | Tabel §7.1                                                    | —                                                          | P1        |
+| S7-03 | Pemeriksaan kualitas memakai data nyata minimal satu periode                      | Belum    | §7.2.1 menyediakan struktur tabel                             | Data mitra                                                 | P0        |
+| S7-04 | Tabel 7.2 memuat jenis masalah, contoh temuan, jumlah, dan penanganan             | Sebagian | §7.2.1 sudah berupa daftar periksa; angka menunggu data       | Data mitra satu periode                                    | P0        |
+| S7-05 | Pembersihan data lama dibedakan dari aturan validasi agar masalah tidak terulang  | Selesai  | Dua kolom terpisah pada §7.2.1                                | —                                                          | P1        |
+| S7-06 | Aturan validasi 7.2 diteruskan ke implementasi basis data 8.4                     | Selesai  | §8.4 memuat unique, not null, tipe, dan `CHECK`               | —                                                          | P1        |
+| S7-07 | ERD memuat entitas, atribut, relasi, kardinalitas, dan identifier/key             | Selesai  | Diagram ERD §7.3                                              | —                                                          | P1        |
+| S7-08 | Satu notasi ERD dipakai konsisten di seluruh laporan                              | Selesai  | Crow's Foot pada §7.3                                         | —                                                          | P1        |
+| S7-09 | Setiap entitas terkait aktivitas BPMN to-be dan KF                                | Selesai  | §10.5 dan tabel pemetaan                                      | —                                                          | P1        |
+| S7-10 | Alasan setiap kardinalitas dijelaskan berdasarkan aturan bisnis mitra             | Selesai  | §7.3.1                                                        | —                                                          | P1        |
+| S7-11 | Kamus data disusun untuk setiap entitas                                           | Selesai  | §7.3.2 memuat 12 tabel (seluruh model)                        | —                                                          | P1        |
+| S7-12 | Kebutuhan informasi dan visualisasi diambil dari pertanyaan 22–24 dan 33          | Sebagian | §7.4 memakai jawaban 20–22 dan 33                             | Definisi indikator belum disepakati mitra                  | P1        |
+| S7-13 | Definisi setiap indikator disepakati mitra                                        | Belum    | §7.4 menyebut definisi masih perlu disepakati                 | Data mitra                                                 | P0        |
+| S7-14 | Jenis grafik sesuai pertanyaan: tren memakai garis, perbandingan memakai batang   | Selesai  | §7.4                                                          | —                                                          | P1        |
+| S7-15 | Setiap statistik dapat dihitung dari atribut yang ada di ERD                      | Selesai  | §7.4 dan §10.5                                                | —                                                          | P1        |
+| S7-16 | ERD konsisten dengan `prisma/schema.prisma`                                       | Selesai  | `07-data.md` §7.3 dan `prisma/schema.prisma`                  | —                                                          | P1        |
+| S7-17 | Data pribadi pada data mitra disamarkan sebelum masuk laporan                     | Sebagian | Aturan privasi §7.1, `bukti/README.md`, kontak PIC disamarkan | Foto A1/A2 belum disamarkan                                | P0        |
+| S7-18 | Pekerjaan 7.1–7.2 sejalan dengan data understanding dan data preparation CRISP-DM | Sebagian | Struktur §7.1 inventaris dan §7.2 kualitas data               | Kaitan eksplisit ke CRISP-DM belum ditulis                 | P2        |
 
 ### 2.5 Section 8 — Perancangan dan pengembangan aplikasi
 
@@ -246,32 +251,32 @@ Pemeriksaan ulang 13 Desember 2026 menemukan tiga jenis koreksi:
 
 ### 2.8 Section 11 — Manajemen proyek dan kontribusi anggota
 
-| Kode   | Persyaratan                                                                                    | Status   | Bukti                                                     | Blocker                       | Prioritas |
-| ------ | ---------------------------------------------------------------------------------------------- | -------- | --------------------------------------------------------- | ----------------------------- | --------- |
-| S11-01 | Gantt chart memuat rencana dan realisasi setiap tahap                                          | Sebagian | `11-manajemen-proyek.md` §11.1 memuat rencana             | Realisasi belum ada           | P0        |
-| S11-02 | Setiap keterlambatan dijelaskan penyebab dan penyesuaiannya                                    | Belum    | Kolom realisasi masih kosong                              | Data tim                      | P1        |
-| S11-03 | Tabel kontribusi memuat nama, peminatan, tanggung jawab, luaran, dan bukti                     | Sebagian | §11.2 memuat struktur tabel                               | Nama dan NIM belum ada        | P0        |
-| S11-04 | Kontribusi setiap anggota dibuktikan dengan riwayat commit, berkas, laporan, atau notulen      | Belum    | Tabel commit masih kosong                                 | Data tim                      | P0        |
-| S11-05 | Logbook bimbingan minimal 8 pertemuan, termasuk 3 pada implementasi/pengujian, bertanda tangan | Belum    | §11.3.1 masih kosong; format Lampiran C belum dilampirkan | Data tim                      | P0        |
-| S11-06 | Pertemuan dengan mitra dicatat tanggal, hadir, agenda, keputusan, dan tindak lanjut            | Belum    | §11.3.2 masih kosong                                      | Data mitra                    | P0        |
-| S11-07 | Risiko proyek dan pengendaliannya dicatat                                                      | Sebagian | §11.4 memuat daftar risiko                                | Status pengendalian belum ada | P1        |
+| Kode   | Persyaratan                                                                                    | Status   | Bukti                                                     | Blocker                                    | Prioritas |
+| ------ | ---------------------------------------------------------------------------------------------- | -------- | --------------------------------------------------------- | ------------------------------------------ | --------- |
+| S11-01 | Gantt chart memuat rencana dan realisasi setiap tahap                                          | Sebagian | `11-manajemen-proyek.md` §11.1 memuat rencana             | Realisasi belum ada                        | P0        |
+| S11-02 | Setiap keterlambatan dijelaskan penyebab dan penyesuaiannya                                    | Belum    | Kolom realisasi masih kosong                              | Data tim                                   | P1        |
+| S11-03 | Tabel kontribusi memuat nama, peminatan, tanggung jawab, luaran, dan bukti                     | Sebagian | 11.2 terisi nama, NIM, peminatan, dan tanggung jawab      | Luaran dan bukti per anggota belum dirinci | P0        |
+| S11-04 | Kontribusi setiap anggota dibuktikan dengan riwayat commit, berkas, laporan, atau notulen      | Belum    | Tabel commit masih kosong                                 | Data tim                                   | P0        |
+| S11-05 | Logbook bimbingan minimal 8 pertemuan, termasuk 3 pada implementasi/pengujian, bertanda tangan | Belum    | §11.3.1 masih kosong; format Lampiran C belum dilampirkan | Data tim                                   | P0        |
+| S11-06 | Pertemuan dengan mitra dicatat tanggal, hadir, agenda, keputusan, dan tindak lanjut            | Belum    | §11.3.2 masih kosong                                      | Data mitra                                 | P0        |
+| S11-07 | Risiko proyek dan pengendaliannya dicatat                                                      | Sebagian | §11.4 memuat daftar risiko                                | Status pengendalian belum ada              | P1        |
 
 ### 2.9 Penyusunan laporan akhir BAB I–V
 
-| Kode | Persyaratan                                                                                    | Status   | Bukti                                                          | Blocker                         | Prioritas |
-| ---- | ---------------------------------------------------------------------------------------------- | -------- | -------------------------------------------------------------- | ------------------------------- | --------- |
-| L-01 | BAB I 1.1 memuat profil mitra, kandidat masalah terbukti, dan alasan pemilihan                 | Belum    | Kerangka di `laporan/README.md`                                | Profil mitra dan Instrumen 3    | P0        |
-| L-02 | BAB I 1.2–1.4 memuat rumusan masalah, tujuan SMART, dan batasan                                | Sebagian | Bahan tersedia di §5.3; belum ditulis sebagai paragraf         | Laporan belum ditulis           | P0        |
-| L-03 | BAB II memuat teori yang benar-benar dipakai dan minimal tiga penelitian terdahulu             | Sebagian | Tabel teori di `laporan/README.md`; penelitian terdahulu belum | Data tim                        | P0        |
-| L-04 | BAB III 3.1–3.3 memuat metode identifikasi, pemecahan, dan langkah perancangan                 | Sebagian | Kerangka dan diagram alir tersedia                             | Instrumen 1–4 dan tanggal       | P0        |
-| L-05 | BAB IV 4.1–4.3 memuat hasil perancangan, pengujian, dan pembahasan                             | Sebagian | Bahan dari Section 6–10 tersedia                               | UAT, indikator, tangkapan layar | P0        |
-| L-06 | BAB V 5.1 menjawab setiap rumusan masalah dan 5.2 memuat saran dari temuan                     | Belum    | Menunggu hasil 9.2                                             | Data mitra                      | P0        |
-| L-07 | Lampiran memuat Instrumen 1–4, bukti 5.4, BPMN, ERD, UAT, SUS, baseline, serah terima, logbook | Belum    | Daftar lampiran di `laporan/README.md`                         | Sebagian besar bukti belum ada  | P0        |
-| L-08 | Format penulisan sesuai Bab V.A: kertas, font, spasi, margin, dan penomoran halaman            | Belum    | Aturan dicatat di `laporan/README.md`                          | Laporan belum dibuat            | P0        |
-| L-09 | Halaman judul dan pengesahan mengikuti Lampiran A dan B panduan                                | Belum    | Belum ada berkas laporan                                       | Data tim                        | P0        |
-| L-10 | Draf laporan disetujui dosen pembimbing sebelum UAS                                            | Belum    | Belum ada draf                                                 | Laporan belum ditulis           | P0        |
-| L-11 | Laporan final direvisi setelah UAS dan dikumpulkan satu berkas per kelompok                    | Belum    | Belum ada laporan                                              | Laporan belum ditulis           | P0        |
-| L-12 | BAB IV 4.3 menafsirkan hasil, membandingkan dengan teori, dan tidak mengulang tabel            | Sebagian | Kerangka §4.3 di `laporan/README.md`                           | Laporan belum ditulis           | P0        |
+| Kode | Persyaratan                                                                                    | Status   | Bukti                                                          | Blocker                                       | Prioritas |
+| ---- | ---------------------------------------------------------------------------------------------- | -------- | -------------------------------------------------------------- | --------------------------------------------- | --------- |
+| L-01 | BAB I 1.1 memuat profil mitra, kandidat masalah terbukti, dan alasan pemilihan                 | Sebagian | Profil mitra dan Instrumen 3 di `04-mitra-dan-instrumen.md`    | BAB I belum ditulis; M-04/M-05 belum terbukti | P0        |
+| L-02 | BAB I 1.2–1.4 memuat rumusan masalah, tujuan SMART, dan batasan                                | Sebagian | Bahan tersedia di §5.3; belum ditulis sebagai paragraf         | Laporan belum ditulis                         | P0        |
+| L-03 | BAB II memuat teori yang benar-benar dipakai dan minimal tiga penelitian terdahulu             | Sebagian | Tabel teori di `laporan/README.md`; penelitian terdahulu belum | Data tim                                      | P0        |
+| L-04 | BAB III 3.1–3.3 memuat metode identifikasi, pemecahan, dan langkah perancangan                 | Sebagian | Kerangka dan diagram alir tersedia                             | Instrumen 1–4 dan tanggal                     | P0        |
+| L-05 | BAB IV 4.1–4.3 memuat hasil perancangan, pengujian, dan pembahasan                             | Sebagian | Bahan dari Section 6–10 tersedia                               | UAT, indikator, tangkapan layar               | P0        |
+| L-06 | BAB V 5.1 menjawab setiap rumusan masalah dan 5.2 memuat saran dari temuan                     | Belum    | Menunggu hasil 9.2                                             | Data mitra                                    | P0        |
+| L-07 | Lampiran memuat Instrumen 1–4, bukti 5.4, BPMN, ERD, UAT, SUS, baseline, serah terima, logbook | Belum    | Daftar lampiran di `laporan/README.md`                         | Sebagian besar bukti belum ada                | P0        |
+| L-08 | Format penulisan sesuai Bab V.A: kertas, font, spasi, margin, dan penomoran halaman            | Belum    | Aturan dicatat di `laporan/README.md`                          | Laporan belum dibuat                          | P0        |
+| L-09 | Halaman judul dan pengesahan mengikuti Lampiran A dan B panduan                                | Belum    | Belum ada berkas laporan                                       | Data tim                                      | P0        |
+| L-10 | Draf laporan disetujui dosen pembimbing sebelum UAS                                            | Belum    | Belum ada draf                                                 | Laporan belum ditulis                         | P0        |
+| L-11 | Laporan final direvisi setelah UAS dan dikumpulkan satu berkas per kelompok                    | Belum    | Belum ada laporan                                              | Laporan belum ditulis                         | P0        |
+| L-12 | BAB IV 4.3 menafsirkan hasil, membandingkan dengan teori, dan tidak mengulang tabel            | Sebagian | Kerangka §4.3 di `laporan/README.md`                           | Laporan belum ditulis                         | P0        |
 
 ### 2.10 Luaran yang dikumpulkan
 
@@ -331,13 +336,13 @@ Rekap ini dihitung dari kolom **Status** pada tabel bagian 2.
 | Status       | Jumlah | Persentase |
 | ------------ | -----: | ---------: |
 | Selesai      |     55 |        37% |
-| Sebagian     |     42 |        28% |
-| Belum        |     49 |        33% |
+| Sebagian     |     46 |        31% |
+| Belum        |     45 |        30% |
 | Belum diukur |      3 |         2% |
 | **Total**    |    149 |       100% |
 
-Dari 149 butir yang diperiksa, **55 butir selesai**, **42 butir sebagian**,
-**49 butir belum**, dan **3 butir belum diukur**. Butir `Sebagian` dan `Belum`
+Dari 149 butir yang diperiksa, **55 butir selesai**, **46 butir sebagian**,
+**45 butir belum**, dan **3 butir belum diukur**. Butir `Sebagian` dan `Belum`
 didominasi oleh bukti mitra, artefak visual, dan dokumen administratif, bukan
 oleh fitur aplikasi yang belum dibuat. Tiga butir `Belum diukur` adalah S5-11
 (baseline), S8-26 (SUS), dan S9-05 (pengukuran ulang indikator); ketiganya
@@ -347,7 +352,9 @@ memerlukan mitra.
 
 ### 4.1 Blocker P0 yang harus diselesaikan lebih dulu
 
-1. Kumpulkan Instrumen 1–4 dan jawaban prioritas pertanyaan 31–32.
+1. Lengkapi Instrumen 1–4: transkrip bertanda tangan, tanggal observasi, izin
+   kutipan, dan notulen prioritas mitra (jawaban 30–31 sudah ada, tanda tangan
+   belum).
 2. Ukur baseline I-01–I-13 sebelum aplikasi dipakai mitra.
 3. Adakan notulen persetujuan 5.4 dan validasi 6.4, lalu pindai buktinya.
 4. Jalankan UAT-01–UAT-17 dengan pengguna mitra, kumpulkan lembar bertanda

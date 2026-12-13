@@ -185,9 +185,9 @@
     </bpmn:textAnnotation>
     <bpmn:association id="N13_assoc" sourceRef="N13" targetRef="Task_S02" />
     <bpmn:textAnnotation id="N14">
-      <bpmn:text>Aktivitas dihapus: salin ulang catatan manual</bpmn:text>
+      <bpmn:text>Aktivitas dihapus: setor dan rekap tanpa catatan</bpmn:text>
     </bpmn:textAnnotation>
-    <bpmn:association id="N14_assoc" sourceRef="N14" targetRef="Task_T05" />
+    <bpmn:association id="N14_assoc" sourceRef="N14" targetRef="Task_S04" />
   </bpmn:process>
   <bpmndi:BPMNDiagram id="BPMNDiagram_Process_ToBe_Operasional">
     <bpmndi:BPMNPlane id="BPMNPlane_Process_ToBe_Operasional" bpmnElement="Process_ToBe_Operasional">
@@ -288,7 +288,7 @@
         <dc:Bounds x="1463" y="918" width="185" height="56" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="N14_di" bpmnElement="N14">
-        <dc:Bounds x="1863" y="108" width="185" height="56" />
+        <dc:Bounds x="2463" y="918" width="185" height="56" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Flow_TB_01_di" bpmnElement="Flow_TB_01">
         <di:waypoint x="343" y="225" />
@@ -475,8 +475,8 @@
         <di:waypoint x="1525" y="980" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="N14_assoc_di" bpmnElement="N14_assoc">
-        <di:waypoint x="1955" y="164" />
-        <di:waypoint x="1925" y="170" />
+        <di:waypoint x="2555" y="974" />
+        <di:waypoint x="2525" y="980" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>

@@ -12,9 +12,10 @@ Instrumen 2. BPMN to-be wajib divalidasi mitra pada 6.4.
 
 ## 6.1 Proses bisnis as-is
 
-Empat proses diamati: operasional harian, pelaporan, perawatan, dan
-perencanaan. Setiap aktivitas yang menjadi sumber masalah diberi anotasi kode
-`M-xx`.
+Empat proses dipetakan: operasional harian, pelaporan, perawatan, dan
+perencanaan. Hanya operasional dan pelaporan yang didukung Instrumen 1–2;
+perawatan dan perencanaan belum diamati langsung (lihat 6.1.3–6.1.4). Setiap
+aktivitas yang menjadi sumber masalah diberi anotasi kode `M-xx`.
 
 ### 6.1.1 As-is operasional harian
 
@@ -22,74 +23,100 @@ perencanaan. Setiap aktivitas yang menjadi sumber masalah diberi anotasi kode
 flowchart LR
   subgraph Owner
     A01["Menentukan jadwal dan kru secara lisan atau WhatsApp"]
-    A06["Menyalin laporan ke buku atau Excel"]
-    A07["Menanyakan laporan yang belum lengkap"]
+    A07["Menerima setoran dan menanyakan rincian"]
+    A08{"Ada trip berikutnya?"}
   end
   subgraph Sopir
-    A02["Mencatat jam berangkat dan tiba di buku pribadi"]
-    A05["Melaporkan hasil trip melalui WhatsApp"]
+    A02["Mengemudikan speedboat dan menerima pembayaran tunai"]
+    J1{"Trip selesai"}
+    A04["Membeli BBM dari uang penerimaan"]
+    A05["Menghitung sisa uang secara manual"]
+    A06["Menyetor sisa uang dan melapor lisan"]
   end
   subgraph ABK
-    A03["Mencatat penumpang dan BBM di buku"]
-    A04["Mengumpulkan nota fisik"]
+    A03["Membantu penumpang naik dan turun"]
   end
   A01 --> A02
   A01 --> A03
-  A02 --> J1{"Gabung laporan"}
-  A03 --> A04
-  A04 --> J1
-  J1 --> A05
+  A02 --> J1
+  A03 --> J1
+  J1 --> A04
+  A04 --> A05
   A05 --> A06
   A06 --> A07
-  A07 --> A02
-  N01["M-01 pencatatan ganda dan media terpisah"] -.-> A02
-  N02["M-01 angka penumpang dan BBM tidak satu baris"] -.-> A03
-  N03["M-02 laporan dipakai tanpa verifikasi"] -.-> A06
+  A07 --> A08
+  A08 -->|Ya| A02
+  A08 -->|Tidak| Selesai(["Selesai"])
+  N01["M-01 uang masuk tidak dicatat dan tanpa bukti"] -.-> A02
+  N02["M-01 BBM dipotong dari penerimaan, tanpa catatan"] -.-> A04
+  N03["M-02 setoran tanpa data pembanding"] -.-> A06
 ```
 
-`J1` adalah _parallel gateway_ yang ditambahkan pada BPMN 2.0 untuk menyatakan
-bahwa laporan sopir dan nota ABK harus sama-sama terkumpul sebelum dilaporkan.
-Gateway ini tidak menambah aktivitas baru.
+Jalur A-02 (mengemudi dan menerima pembayaran) dan jalur A-03 (membantu
+penumpang turun) bertemu pada _parallel gateway_ `Gateway_Join_A05` sebelum
+A-04. Gateway ini tidak menambah aktivitas baru; ia hanya menyatakan bahwa
+penumpang sudah dilayani dan pembayaran sudah diterima sebelum sopir membeli
+BBM dan menghitung sisa uang.
 
-| No   | Aktivitas                     | Aktor      | Media/dokumen   | Kode masalah | Bukti                                            |
-| ---- | ----------------------------- | ---------- | --------------- | ------------ | ------------------------------------------------ |
-| A-01 | Menentukan jadwal dan kru     | Owner      | Lisan, WhatsApp | —            | `[PERLU DATA MITRA: Instrumen 2]`                |
-| A-02 | Mencatat jam aktual           | Sopir      | Buku pribadi    | M-01         | `[PERLU DATA MITRA: observasi dan foto buku]`    |
-| A-03 | Mencatat penumpang dan BBM    | ABK        | Buku            | M-01         | `[PERLU DATA MITRA: observasi]`                  |
-| A-04 | Mengumpulkan nota             | ABK        | Nota fisik      | M-01         | `[PERLU DATA MITRA: foto nota]`                  |
-| A-05 | Melaporkan hasil trip         | Sopir, ABK | WhatsApp        | M-01         | `[PERLU DATA MITRA: tangkapan layar disamarkan]` |
-| A-06 | Menyalin laporan              | Owner      | Buku, Excel     | M-01, M-02   | `[PERLU DATA MITRA: file rekap]`                 |
-| A-07 | Menanyakan kekurangan laporan | Owner      | WhatsApp        | M-02         | `[PERLU DATA MITRA: wawancara]`                  |
+| No   | Aktivitas                                      | Aktor         | Media/dokumen       | Kode masalah | Bukti                                                 |
+| ---- | ---------------------------------------------- | ------------- | ------------------- | ------------ | ----------------------------------------------------- |
+| A-01 | Menentukan jadwal dan kru                      | Owner         | Lisan, WhatsApp     | —            | Instrumen 1 jawaban 4; Instrumen 2                    |
+| A-02 | Mengemudikan speedboat dan menerima pembayaran | Sopir         | Tunai tanpa nota    | M-01         | Instrumen 1 jawaban 3, 14, 18; Instrumen 2 tahap 1    |
+| A-03 | Membantu penumpang naik dan turun              | ABK           | Tanpa catatan       | —            | Instrumen 1 jawaban 2                                 |
+| A-04 | Membeli BBM dari uang penerimaan               | Sopir         | Tunai tanpa nota    | M-01 (K2)    | Instrumen 1 jawaban 23; Instrumen 2 tahap 2           |
+| A-05 | Menghitung sisa uang secara manual             | Sopir         | Ingatan             | M-01         | Instrumen 1 jawaban 11–12                             |
+| A-06 | Menyetor sisa uang dan melapor lisan           | Sopir → Owner | Lisan               | M-01, M-02   | Instrumen 1 jawaban 5, 16–17, 24; Instrumen 2 tahap 3 |
+| A-07 | Menerima setoran dan menanyakan rincian        | Owner         | Tunai tanpa catatan | M-02         | Instrumen 1 jawaban 5, 11–12, 24                      |
+
+`A-08` pada BPMN bukan aktivitas, melainkan _exclusive gateway_ “Ada trip
+berikutnya?”. Bila masih ada trip, alur kembali ke A-02; bila tidak, proses
+selesai. Karena itu A-08 tidak dicantumkan pada tabel aktivitas.
+
+Tidak ada aktivitas mencatat jam, penumpang, atau BBM karena Instrumen 1
+jawaban 16–18 menyatakan mitra tidak memiliki buku, Excel, atau aplikasi.
+Penyebab organisasi (sopir merangkap admin) dicatat sebagai konteks K4, bukan
+sebagai aktivitas.
 
 ### 6.1.2 As-is pelaporan dan rekap
 
 ```mermaid
 flowchart LR
   subgraph Owner
-    B01["Membuka catatan dan pesan WhatsApp"]
-    B02["Mengumpulkan nota dan catatan kru"]
-    B03["Menghitung penumpang, BBM, dan biaya secara manual"]
-    B04["Menyalin hasil ke Excel"]
-    B05["Memeriksa selisih dan mengoreksi"]
-    B06["Menyusun laporan untuk pemilik"]
+    B01["Meminta angka pendapatan kepada sopir"]
+    B03["Menghitung ulang uang fisik"]
+    B04["Menerima setoran tunai"]
+    B05["Membahas selisih bila ada"]
+    B06["Memutuskan berdasarkan ingatan"]
+  end
+  subgraph Sopir
+    B02["Menyebut angka dari ingatan"]
   end
   B01 --> B02 --> B03 --> B04 --> B05 --> B06
-  B05 --> B03
-  N04["M-03 rekap manual dan rumus berbeda"] -.-> B03
-  N05["M-03 data trip batal atau belum lengkap ikut dihitung"] -.-> B04
-  N06["M-03 laporan terlambat"] -.-> B06
+  B05 -->|Perlu koreksi| B03
+  N04["M-03 angka tidak dapat dihitung ulang"] -.-> B02
+  N05["M-03 setoran tanpa bukti pembanding"] -.-> B04
+  N06["M-03 keputusan tanpa laporan"] -.-> B06
 ```
 
-| No   | Aktivitas            | Aktor | Media/dokumen    | Kode masalah | Bukti                                         |
-| ---- | -------------------- | ----- | ---------------- | ------------ | --------------------------------------------- |
-| B-01 | Mengumpulkan catatan | Owner | WhatsApp, buku   | M-03         | `[PERLU DATA MITRA: Instrumen 2]`             |
-| B-02 | Mengumpulkan nota    | Owner | Nota fisik       | M-03         | `[PERLU DATA MITRA: observasi]`               |
-| B-03 | Menghitung manual    | Owner | Kalkulator, buku | M-03         | `[PERLU DATA MITRA: observasi]`               |
-| B-04 | Menyalin ke Excel    | Owner | Excel            | M-03         | `[PERLU DATA MITRA: file Excel satu periode]` |
-| B-05 | Memeriksa selisih    | Owner | Excel            | M-03         | `[PERLU DATA MITRA: wawancara]`               |
-| B-06 | Menyusun laporan     | Owner | Excel, cetak     | M-03         | `[PERLU DATA MITRA: contoh laporan]`          |
+| No   | Aktivitas                      | Aktor        | Media/dokumen | Kode masalah | Bukti                                          |
+| ---- | ------------------------------ | ------------ | ------------- | ------------ | ---------------------------------------------- |
+| B-01 | Meminta angka pendapatan       | Owner        | Lisan         | M-03         | Instrumen 1 jawaban 24                         |
+| B-02 | Menyebut angka dari ingatan    | Sopir        | Ingatan       | M-03         | Instrumen 1 jawaban 16–17, 24                  |
+| B-03 | Menghitung ulang uang fisik    | Owner        | Uang tunai    | M-03         | Instrumen 1 jawaban 11–12                      |
+| B-04 | Menerima setoran tunai         | Owner        | Tunai         | M-02         | Instrumen 1 jawaban 5, 24; Instrumen 2 tahap 3 |
+| B-05 | Membahas selisih bila ada      | Owner, Sopir | Lisan         | M-02, M-03   | Instrumen 1 jawaban 11–13                      |
+| B-06 | Memutuskan berdasarkan ingatan | Owner        | Ingatan       | M-03         | Instrumen 1 jawaban 21, 24                     |
+
+Tidak ada laporan tertulis pada proses ini. Instrumen 1 jawaban 21 menyatakan
+mitra tidak membuat laporan atau statistik; jawaban 24 menyatakan pemilik hanya
+mengetahui angka dari laporan lisan.
 
 ### 6.1.3 As-is perawatan kapal
+
+> Proses ini **belum diobservasi** dan tidak muncul pada Instrumen 1–2. Alurnya
+> disusun dari konteks umum perawatan kapal, sehingga seluruh kolom bukti
+> bertanda `[BELUM ADA BUKTI INSTRUMEN]` sampai wawancara susulan (Instrumen 1b)
+> dilakukan. Jangan mengutip proses ini sebagai temuan lapangan.
 
 ```mermaid
 flowchart LR
@@ -111,16 +138,21 @@ flowchart LR
   N09["M-04 riwayat bergantung ingatan"] -.-> C05
 ```
 
-| No   | Aktivitas            | Aktor   | Media/dokumen   | Kode masalah | Bukti                                   |
-| ---- | -------------------- | ------- | --------------- | ------------ | --------------------------------------- |
-| C-01 | Melaporkan kendala   | Sopir   | Lisan, WhatsApp | M-04         | `[PERLU DATA MITRA: Instrumen 2]`       |
-| C-02 | Menghubungi bengkel  | Owner   | Telepon         | —            | `[PERLU DATA MITRA: wawancara]`         |
-| C-03 | Menyetujui perbaikan | Owner   | Lisan           | —            | `[PERLU DATA MITRA: wawancara]`         |
-| C-04 | Menyimpan nota       | Owner   | Map fisik       | M-04         | `[PERLU DATA MITRA: foto nota bengkel]` |
-| C-05 | Mengingat riwayat    | Owner   | Ingatan         | M-04         | `[PERLU DATA MITRA: wawancara]`         |
-| C-06 | Melakukan perbaikan  | Bengkel | —               | —            | `[PERLU DATA MITRA: observasi]`         |
+| No   | Aktivitas            | Aktor   | Media/dokumen   | Kode masalah | Bukti                         |
+| ---- | -------------------- | ------- | --------------- | ------------ | ----------------------------- |
+| C-01 | Melaporkan kendala   | Sopir   | Lisan, WhatsApp | M-04         | `[BELUM ADA BUKTI INSTRUMEN]` |
+| C-02 | Menghubungi bengkel  | Owner   | Telepon         | —            | `[BELUM ADA BUKTI INSTRUMEN]` |
+| C-03 | Menyetujui perbaikan | Owner   | Lisan           | —            | `[BELUM ADA BUKTI INSTRUMEN]` |
+| C-04 | Menyimpan nota       | Owner   | Map fisik       | M-04         | `[BELUM ADA BUKTI INSTRUMEN]` |
+| C-05 | Mengingat riwayat    | Owner   | Ingatan         | M-04         | `[BELUM ADA BUKTI INSTRUMEN]` |
+| C-06 | Melakukan perbaikan  | Bengkel | —               | —            | `[BELUM ADA BUKTI INSTRUMEN]` |
 
 ### 6.1.4 As-is perencanaan penumpang dan BBM
+
+> Proses ini **belum diobservasi** dan tidak muncul pada Instrumen 2. Instrumen 1
+> hanya menyebut kebutuhan informasi (jawaban 20) dan cara BBM diperkirakan
+> (jawaban 23); sisanya rekonstruksi tim dan bertanda `[BELUM ADA BUKTI
+INSTRUMEN]`.
 
 ```mermaid
 flowchart LR
@@ -143,18 +175,18 @@ flowchart LR
 `J2` adalah _parallel gateway_ yang menyatakan bahwa perkiraan penumpang dan
 BBM sama-sama diperlukan sebelum kapal dan kru ditentukan.
 
-| No   | Aktivitas                 | Aktor | Media/dokumen | Kode masalah | Bukti                             |
-| ---- | ------------------------- | ----- | ------------- | ------------ | --------------------------------- |
-| D-01 | Memperkirakan penumpang   | Owner | Pengalaman    | M-05         | `[PERLU DATA MITRA: Instrumen 2]` |
-| D-02 | Memperkirakan BBM         | Owner | Pengalaman    | M-05         | `[PERLU DATA MITRA: wawancara]`   |
-| D-03 | Menentukan kapal dan kru  | Owner | Lisan         | —            | `[PERLU DATA MITRA: observasi]`   |
-| D-04 | Mengubah rencana mendadak | Owner | WhatsApp      | M-05         | `[PERLU DATA MITRA: wawancara]`   |
+| No   | Aktivitas                 | Aktor | Media/dokumen | Kode masalah | Bukti                                        |
+| ---- | ------------------------- | ----- | ------------- | ------------ | -------------------------------------------- |
+| D-01 | Memperkirakan penumpang   | Owner | Pengalaman    | M-05         | Instrumen 1 jawaban 20 (kebutuhan informasi) |
+| D-02 | Memperkirakan BBM         | Owner | Pengalaman    | M-05         | `[BELUM ADA BUKTI INSTRUMEN]`                |
+| D-03 | Menentukan kapal dan kru  | Owner | Lisan         | —            | `[BELUM ADA BUKTI INSTRUMEN]`                |
+| D-04 | Mengubah rencana mendadak | Owner | WhatsApp      | M-05         | `[BELUM ADA BUKTI INSTRUMEN]`                |
 
 ## 6.2 Proses bisnis to-be
 
 Perubahan tergolong **besar** karena muncul aktor sistem, titik keputusan baru
-(verifikasi/pengembalian/pembatalan), dan aktivitas yang dihapus (salin ulang
-catatan). Karena itu BPMN to-be digambar lengkap.
+(verifikasi/pengembalian/pembatalan), dan aktivitas yang dihapus (setor dan rekap
+tanpa catatan). Karena itu BPMN to-be digambar lengkap.
 
 ```mermaid
 flowchart TD
@@ -194,7 +226,7 @@ flowchart TD
   S07C --> S04
 
   N13["Aktivitas baru atau berubah"] -.-> S02
-  N14["Aktivitas dihapus: salin ulang catatan manual"] -.-> T05
+  N14["Aktivitas dihapus: setor dan rekap tanpa catatan"] -.-> S04
 ```
 
 Gateway pada BPMN 2.0:
@@ -205,7 +237,7 @@ Gateway pada BPMN 2.0:
 | `Gateway_Join_Laporan` | Parallel  | Menunggu laporan sopir dan ABK sebelum sistem menghitung kelengkapan   |
 | `Gateway_G2`           | Exclusive | Memilih jalur laporan lengkap atau kembali ke pengisian                |
 | `Gateway_G3`           | Exclusive | Memilih verifikasi, pengembalian, atau pembatalan                      |
-| `Gateway_Join_A05`     | Parallel  | Menunggu catatan sopir dan nota ABK sebelum laporan dikirim            |
+| `Gateway_Join_A05`     | Parallel  | Menunggu pembayaran diterima dan penumpang turun sebelum BBM dibeli    |
 | `Gateway_Join_D03`     | Parallel  | Menunggu perkiraan penumpang dan BBM sebelum menentukan kapal dan kru  |
 | `Gateway_A08`, `D05`   | Exclusive | Menyatakan titik keputusan yang sudah ada pada proses as-is            |
 
@@ -236,18 +268,19 @@ Pemetaan aktivitas to-be:
 
 ### 6.2.1 Tabel perubahan proses
 
-| Aktivitas as-is                                | Perubahan pada to-be                                                                             | Kode masalah |
-| ---------------------------------------------- | ------------------------------------------------------------------------------------------------ | ------------ |
-| A-01 Menentukan jadwal dan kru secara lisan    | Owner membuka pelayaran; sistem membuat dua pelayaran dan trip; Owner menugaskan kru di aplikasi | M-01         |
-| A-02–A-03 Mencatat di buku terpisah            | Sopir dan ABK mengisi satu formulir per trip pada aplikasi                                       | M-01         |
-| A-04 Nota fisik dikumpulkan                    | Foto nota diunggah dan disajikan hanya kepada pengguna berwenang                                 | M-01, M-02   |
-| A-05 Melaporkan via WhatsApp                   | Laporan langsung tersimpan dan terlihat Owner                                                    | M-01, M-03   |
-| A-06 Menyalin laporan ke buku/Excel            | Dihapus; rekap dihitung sistem                                                                   | M-01, M-03   |
-| A-07 Menanyakan kekurangan                     | Status kelengkapan dan antrean verifikasi tampil otomatis                                        | M-02         |
-| B-03–B-05 Menghitung dan memeriksa manual      | Agregasi laporan dihitung dari trip terverifikasi                                                | M-03         |
-| C-04–C-05 Menyimpan nota dan mengingat riwayat | Catatan perawatan tersimpan per kapal dan dapat difilter                                         | M-04         |
-| D-01–D-02 Memperkirakan dari pengalaman        | Prediksi tujuh hari dari riwayat terverifikasi, dievaluasi MAE/MAPE                              | M-05         |
-| Tidak ada                                      | Titik keputusan verifikasi, pengembalian, dan pembatalan                                         | M-02         |
+| Aktivitas as-is                                            | Perubahan pada to-be                                                                             | Kode masalah |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ------------ |
+| A-01 Menentukan jadwal dan kru secara lisan                | Owner membuka pelayaran; sistem membuat dua pelayaran dan trip; Owner menugaskan kru di aplikasi | M-01         |
+| A-02–A-03 Mengemudi, menerima uang, dan membantu penumpang | Sopir dan ABK mengisi satu formulir per trip pada aplikasi                                       | M-01         |
+| A-04 Membeli BBM dari uang penerimaan                      | BBM dicatat sebagai pengeluaran terpisah; foto nota diunggah dan dibatasi                        | M-01, M-02   |
+| A-05 Menghitung sisa uang manual                           | Pendapatan dan biaya dihitung sistem; pendapatan bersih tampil                                   | M-01, M-03   |
+| A-06 Menyetor dan melapor lisan                            | Setoran dan laporan tersimpan di aplikasi, bukan lisan                                           | M-02, M-03   |
+| A-07 Menerima setoran dan menanyakan rincian               | Verifikasi, penguncian, dan antrean menggantikan tanya jawab lisan                               | M-02         |
+| A-08 Gateway “Ada trip berikutnya?”                        | Tetap menjadi kendali alur; bukan aktivitas yang dipindahkan ke aplikasi                         | —            |
+| B-01–B-06 Meminta, menghitung ulang, dan membahas lisan    | Agregasi laporan dihitung dari trip terverifikasi                                                | M-03         |
+| C-04–C-05 Menyimpan nota dan mengingat riwayat             | Catatan perawatan tersimpan per kapal dan dapat difilter                                         | M-04         |
+| D-01–D-02 Memperkirakan dari pengalaman                    | Prediksi tujuh hari dari riwayat terverifikasi, dievaluasi MAE/MAPE                              | M-05         |
+| Tidak ada                                                  | Titik keputusan verifikasi, pengembalian, dan pembatalan                                         | M-02         |
 
 ## 6.3 Kebutuhan fungsional dan nonfungsional
 
