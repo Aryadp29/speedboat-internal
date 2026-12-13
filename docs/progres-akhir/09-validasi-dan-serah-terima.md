@@ -148,3 +148,12 @@ Keterbatasan L-01 sampai L-03 dan L-05 sampai L-09 sudah tercatat pada
 menyimpan konteks, bukan diff lengkap. L-12 sudah ditutup pada 12 Desember 2026
 dan dibuktikan melalui `bukti/07-pengujian/2026-12-12-perbaikan-a04-a06.md`.
 Keduanya tetap dibahas pada Bab IV.3 Pembahasan agar keputusan perbaikan terlihat.
+
+### 9.5.1 Draf keterbatasan M-04/M-05 (belum diterapkan)
+
+Tabel L-01–L-13 belum memuat status M-04/M-05 karena keputusan 5.2.1 belum final.
+Dua baris draf (L-14 dan L-15) tersedia pada
+[`05-masalah-dan-ruang-lingkup.md`](05-masalah-dan-ruang-lingkup.md) §5.2.2.
+Baris itu hanya ditambahkan bila opsi 2 dipilih. Bila Instrumen 1b dilaksanakan
+dan buktinya cukup, M-04/M-05 dilaporkan sebagai masalah yang didukung bukti,
+bukan sebagai keterbatasan.

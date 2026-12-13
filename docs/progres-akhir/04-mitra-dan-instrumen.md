@@ -150,4 +150,6 @@ serta pembahasan (BAB IV 4.3). Pilihannya:
 - Transkrip wawancara bertanda tangan dan izin kutipan.
 - Tanggal observasi dan tanggal foto.
 - Notulen keputusan masalah yang ditandatangani PIC mitra.
-- Pertanyaan susulan untuk M-04 dan M-05 (bila memilih opsi 1).
+- Pertanyaan susulan untuk M-04 dan M-05. Draf siap pakai tersedia pada
+  [`bukti/01-instrumen/instrumen-1b-wawancara-susulan.md`](bukti/01-instrumen/instrumen-1b-wawancara-susulan.md);
+  jawaban dan tanda tangan belum ada.

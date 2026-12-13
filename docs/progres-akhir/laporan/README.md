@@ -125,7 +125,8 @@ Jelaskan:
 4. Cara menyepakati ruang lingkup dengan mitra (5.4).
 5. Keterbatasan identifikasi: jumlah informan, periode observasi, dan bias.
 
-Lampirkan Instrumen 1–4. Jangan hanya menyebut “wawancara”.
+Lampirkan Instrumen 1–4. Bila wawancara susulan dilaksanakan, lampirkan juga
+Instrumen 1b. Jangan hanya menyebut “wawancara”.
 
 ### 3.2 Metode Pemecahan Masalah
 
@@ -234,6 +235,7 @@ Saran harus berasal dari temuan, bukan daftar umum. Kelompokkan menjadi:
 ## Lampiran wajib
 
 - [ ] Instrumen 1–4.
+- [ ] Instrumen 1b, bila wawancara susulan dilaksanakan (draf ada di `../bukti/01-instrumen/`).
 - [ ] Bukti kesepakatan 5.4.
 - [x] BPMN as-is dan to-be format BPMN 2.0; lihat `../bpmn/`.
 - [ ] ERD dan kamus data final.

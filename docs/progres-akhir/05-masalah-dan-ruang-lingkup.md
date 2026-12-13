@@ -246,6 +246,40 @@ ada. Dua jalan yang tersedia:
 Sampai salah satu dipilih, jangan menulis bahwa kelima masalah “terbukti dari
 mitra”. Yang terbukti dari Instrumen 3 adalah K1–K3, dengan K4 sebagai pendukung.
 
+### 5.2.2 Draf paragraf “di luar ruang lingkup” (belum diterapkan)
+
+**Cara pakai.** Dua paragraf di bawah hanya dipakai bila opsi 2 pada 5.2.1
+dipilih, yaitu Instrumen 1b tidak sempat dilaksanakan atau dosen menyetujui
+M-04/M-05 dinyatakan sebagai pengembangan. Paragraf ini **belum** menjadi isi
+laporan dan tidak boleh disalin sebelum keputusan itu ada. Bila Instrumen 1b
+dilaksanakan dan buktinya cukup, hapus draf ini lalu perbarui 5.2.1, 6.1.3–6.1.4,
+dan 9.5.
+
+**Draf untuk BAB IV 4.3 Pembahasan.**
+
+> Masalah M-01 sampai M-03 dapat ditelusuri langsung ke kandidat K1–K3 pada
+> Instrumen 3 dan diperkuat Instrumen 1–2. Sebaliknya, M-04 (riwayat dan biaya
+> perawatan) dan M-05 (perkiraan penumpang dan BBM) tidak memiliki kandidat pada
+> Instrumen 3. Keduanya berasal dari kebutuhan informasi yang disebut pada
+> Instrumen 1 jawaban 20 dan dari konteks operasional, bukan dari masalah yang
+> dipilih mitra. Karena panduan menuntut setiap fitur dapat ditelusuri ke masalah
+> mitra, M-04 dan M-05 dilaporkan sebagai fitur pendukung di luar ruang lingkup
+> masalah yang terbukti. Fitur tersebut tetap diuji secara teknis melalui
+> KF-13/UC-13/TC-23–TC-24/UAT-13 (M-04) dan KF-16/UC-16/TC-28/UAT-16 (M-05),
+> tetapi tidak dipakai sebagai dasar penilaian ketercapaian masalah mitra.
+> Pengembangan berikutnya perlu mengumpulkan bukti Instrumen 1b sebelum fitur
+> sejenis dijadikan ruang lingkup utama.
+
+**Draf untuk 9.5 Keterbatasan (L-14 dan L-15).**
+
+| Kode | Keterbatasan                                  | Dampak                                                                                    | Rekomendasi                                                                  |
+| ---- | --------------------------------------------- | ----------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| L-14 | M-04 tidak memiliki kandidat pada Instrumen 3 | Riwayat perawatan berstatus fitur pendukung; tidak dinilai sebagai masalah mitra terbukti | Kumpulkan bukti Instrumen 1b sebelum menjadikannya ruang lingkup utama       |
+| L-15 | M-05 tidak memiliki kandidat pada Instrumen 3 | Perkiraan penumpang/BBM berstatus fitur pendukung; tidak dinilai sebagai masalah terbukti | Kumpulkan data historis dan bukti kebutuhan sebelum memperluas ruang lingkup |
+
+Draf pertanyaan untuk mengisi bukti tersebut ada pada
+[`bukti/01-instrumen/instrumen-1b-wawancara-susulan.md`](bukti/01-instrumen/instrumen-1b-wawancara-susulan.md).
+
 ## 5.3 Tujuan, ruang lingkup, dan indikator keberhasilan
 
 ### 5.3.1 Rumusan masalah

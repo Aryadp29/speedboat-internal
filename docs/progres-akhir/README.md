@@ -8,30 +8,31 @@ yang masih menunggu mitra ditandai secara eksplisit.
 
 ## 1. Status dokumen
 
-| Section | Berkas                                                                   | Status awal       | Bukti yang masih kurang                                                 |
-| ------- | ------------------------------------------------------------------------ | ----------------- | ----------------------------------------------------------------------- |
-| 4       | [`04-mitra-dan-instrumen.md`](04-mitra-dan-instrumen.md)                 | Data mitra terisi | Transkrip bertanda tangan, tanggal observasi, bukti untuk M-04/M-05     |
-| 5       | [`05-masalah-dan-ruang-lingkup.md`](05-masalah-dan-ruang-lingkup.md)     | Draf lengkap      | Notulen 5.4, baseline indikator, bukti M-04/M-05                        |
-| 6       | [`06-proses-bisnis-dan-kebutuhan.md`](06-proses-bisnis-dan-kebutuhan.md) | Draf lengkap      | Validasi mitra 6.4                                                      |
-| 7       | [`07-data.md`](07-data.md)                                               | Draf lengkap      | Data nyata satu periode untuk 7.2, definisi indikator yang disepakati   |
-| 8       | [`08-aplikasi-dan-pengujian.md`](08-aplikasi-dan-pengujian.md)           | Draf lengkap      | Tautan repo, tautan aplikasi, tangkapan layar, hasil KNF, SUS           |
-| 9       | [`09-validasi-dan-serah-terima.md`](09-validasi-dan-serah-terima.md)     | Kerangka          | Lembar UAT bertanda tangan, pengukuran setelah penggunaan, berita acara |
-| 10      | [`10-matriks-keterlacakan.md`](10-matriks-keterlacakan.md)               | Draf lengkap      | Hasil UAT dan status indikator                                          |
-| 11      | [`11-manajemen-proyek.md`](11-manajemen-proyek.md)                       | Sebagian terisi   | Tanggal realisasi, logbook bimbingan, pemetaan commit per anggota       |
+| Section | Berkas                                                                   | Status awal       | Bukti yang masih kurang                                                            |
+| ------- | ------------------------------------------------------------------------ | ----------------- | ---------------------------------------------------------------------------------- |
+| 4       | [`04-mitra-dan-instrumen.md`](04-mitra-dan-instrumen.md)                 | Data mitra terisi | Transkrip bertanda tangan, tanggal observasi, jawaban Instrumen 1b untuk M-04/M-05 |
+| 5       | [`05-masalah-dan-ruang-lingkup.md`](05-masalah-dan-ruang-lingkup.md)     | Draf lengkap      | Notulen 5.4, baseline indikator, bukti M-04/M-05                                   |
+| 6       | [`06-proses-bisnis-dan-kebutuhan.md`](06-proses-bisnis-dan-kebutuhan.md) | Draf lengkap      | Validasi mitra 6.4                                                                 |
+| 7       | [`07-data.md`](07-data.md)                                               | Draf lengkap      | Data nyata satu periode untuk 7.2, definisi indikator yang disepakati              |
+| 8       | [`08-aplikasi-dan-pengujian.md`](08-aplikasi-dan-pengujian.md)           | Draf lengkap      | Tautan repo, tautan aplikasi, tangkapan layar, hasil KNF, SUS                      |
+| 9       | [`09-validasi-dan-serah-terima.md`](09-validasi-dan-serah-terima.md)     | Kerangka          | Lembar UAT bertanda tangan, pengukuran setelah penggunaan, berita acara            |
+| 10      | [`10-matriks-keterlacakan.md`](10-matriks-keterlacakan.md)               | Draf lengkap      | Hasil UAT dan status indikator                                                     |
+| 11      | [`11-manajemen-proyek.md`](11-manajemen-proyek.md)                       | Sebagian terisi   | Tanggal realisasi, logbook bimbingan, pemetaan commit per anggota                  |
 
 Berkas pendukung:
 
-| Berkas                                                                           | Isi                                                                  |
-| -------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| [`laporan/README.md`](laporan/README.md)                                         | Kerangka penulisan BAB I–V, format, peta isi, dan lampiran wajib     |
-| [`bpmn/README.md`](bpmn/README.md)                                               | Berkas BPMN 2.0, gambar PNG/SVG, dan keputusan pemodelan             |
-| [`12-checklist-kesesuaian.md`](12-checklist-kesesuaian.md)                       | Checklist 149 persyaratan panduan: status, bukti, blocker, prioritas |
-| [`template/lembar-uat.md`](template/lembar-uat.md)                               | Lembar UAT 17 skenario dan tanda tangan                              |
-| [`template/kuesioner-sus.md`](template/kuesioner-sus.md)                         | Kuesioner SUS, perhitungan, dan pengamatan tugas                     |
-| [`template/notulen-validasi.md`](template/notulen-validasi.md)                   | Notulen 5.4/6.4 dan pernyataan persetujuan                           |
-| [`template/berita-acara-serah-terima.md`](template/berita-acara-serah-terima.md) | Berita acara dan checklist serah terima                              |
-| [`template/lembar-baseline-indikator.md`](template/lembar-baseline-indikator.md) | Baseline dan pengukuran ulang I-01–I-13                              |
-| [`bukti/README.md`](bukti/README.md)                                             | Struktur folder bukti dan aturan privasi                             |
+| Berkas                                                                                                         | Isi                                                                  |
+| -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| [`laporan/README.md`](laporan/README.md)                                                                       | Kerangka penulisan BAB I–V, format, peta isi, dan lampiran wajib     |
+| [`bpmn/README.md`](bpmn/README.md)                                                                             | Berkas BPMN 2.0, gambar PNG/SVG, dan keputusan pemodelan             |
+| [`12-checklist-kesesuaian.md`](12-checklist-kesesuaian.md)                                                     | Checklist 149 persyaratan panduan: status, bukti, blocker, prioritas |
+| [`template/lembar-uat.md`](template/lembar-uat.md)                                                             | Lembar UAT 17 skenario dan tanda tangan                              |
+| [`template/kuesioner-sus.md`](template/kuesioner-sus.md)                                                       | Kuesioner SUS, perhitungan, dan pengamatan tugas                     |
+| [`template/notulen-validasi.md`](template/notulen-validasi.md)                                                 | Notulen 5.4/6.4 dan pernyataan persetujuan                           |
+| [`template/berita-acara-serah-terima.md`](template/berita-acara-serah-terima.md)                               | Berita acara dan checklist serah terima                              |
+| [`template/lembar-baseline-indikator.md`](template/lembar-baseline-indikator.md)                               | Baseline dan pengukuran ulang I-01–I-13                              |
+| [`bukti/README.md`](bukti/README.md)                                                                           | Struktur folder bukti dan aturan privasi                             |
+| [`bukti/01-instrumen/instrumen-1b-wawancara-susulan.md`](bukti/01-instrumen/instrumen-1b-wawancara-susulan.md) | Draf pertanyaan susulan M-04/M-05; belum diisi                       |
 
 ## 2. Aturan kode
 
