@@ -69,7 +69,7 @@ Section 8–10:
 
 | Kode | Temuan                                                                              | Dampak                                            | Tindakan                                                                                                                                                                                       |
 | ---- | ----------------------------------------------------------------------------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A-01 | Repositori belum memiliki remote dan belum ada URL aplikasi                         | 8.6 tidak dapat dinilai                           | `[PERLU DATA TIM]` unggah ke GitHub/GitLab, beri akses dosen, catat URL deploy                                                                                                                 |
+| A-01 | Commit belum dipisah per anggota dan belum ada URL aplikasi                         | 8.6 baru terpenuhi sebagian                       | **Sebagian selesai 14 Des 2026**: repositori publik `https://github.com/Aryadp29/speedboat-internal`; petakan commit ke anggota dan catat URL deploy                                           |
 | A-02 | Instrumen 1–4 dan artefak mitra belum terdokumentasi di repositori                  | 5.4, 9.1, 9.4 tidak sah                           | **Sebagian selesai 13 Des 2026**: Instrumen 1–3 dan artefak A1/A2 dipindahkan ke `04-mitra-dan-instrumen.md` dan `bukti/02-observasi/`; transkrip bertanda tangan dan notulen 5.4 masih kurang |
 | A-03 | Baseline indikator belum diukur                                                     | 5.3 dan 9.2 tidak dapat dibandingkan              | Ukur sebelum go-live; baseline tidak dapat diukur ulang setelah proses berubah                                                                                                                 |
 | A-04 | `audit_logs` hanya menyimpan aksi, entitas, dan ID; tidak ada nilai sebelum/sesudah | KNF-04 dan M-02 hanya terpenuhi sebagian          | **Selesai 12 Des 2026**: kolom `metadata` JSONB ditambahkan dan diisi pada aksi kritis; lihat `bukti/07-pengujian/2026-12-12-perbaikan-a04-a06.md`                                             |
@@ -100,7 +100,8 @@ dan A-15 bersifat administratif dan wajib diselesaikan sebelum pengumpulan.
 - [ ] Data nyata satu periode untuk pemeriksaan kualitas 7.2 (disamarkan).
 - [x] Artefak observasi A1/A2 tersedia di `bukti/02-observasi/`.
 - [ ] ERD final konsisten dengan `prisma/schema.prisma`.
-- [ ] Tautan repositori dan tautan aplikasi pada 8.6.
+- [x] Tautan repositori publik pada 8.6.
+- [ ] Tautan aplikasi daring pada 8.6.
 - [ ] Tangkapan layar setiap halaman pada 8.5.
 - [x] Hasil `npm run check` dan `npm run test:e2e` terlampir.
 - [ ] Hasil pengukuran KNF dan SUS per pengguna.

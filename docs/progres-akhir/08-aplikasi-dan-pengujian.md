@@ -352,14 +352,14 @@ Setelah validasi, ubah istilah pada komponen, bukan hanya pada dokumen.
 
 ## 8.6 Implementasi dan kode program
 
-| Item                       | Nilai                                                                      |
-| -------------------------- | -------------------------------------------------------------------------- |
-| Repositori                 | `[PERLU DATA TIM: URL GitHub/GitLab dan akses dosen]`                      |
-| Riwayat commit per anggota | `[PERLU DATA TIM: tautan commit/PR setiap anggota]`                        |
-| Aplikasi daring            | `[PERLU DATA TIM: URL aplikasi]`                                           |
-| Instalasi lokal            | `README.md` bagian “Menjalankan proyek”                                    |
-| Dokumentasi teknis         | `README.md`, `docs/DECISIONS.md`, `docs/OPERATIONS.md`, `docs/HANDOVER.md` |
-| Dokumentasi pengguna       | `[PERLU DATA TIM: user manual]`                                            |
+| Item                       | Nilai                                                                                             |
+| -------------------------- | ------------------------------------------------------------------------------------------------- |
+| Repositori                 | <https://github.com/Aryadp29/speedboat-internal> (publik, dapat dibaca dosen tanpa undangan)      |
+| Riwayat commit per anggota | `[PERLU DATA TIM: tautan commit/PR setiap anggota]` — seluruh commit masih memakai satu identitas |
+| Aplikasi daring            | `[PERLU DATA TIM: URL aplikasi]`                                                                  |
+| Instalasi lokal            | `README.md` bagian “Menjalankan proyek”                                                           |
+| Dokumentasi teknis         | `README.md`, `docs/DECISIONS.md`, `docs/OPERATIONS.md`, `docs/HANDOVER.md`                        |
+| Dokumentasi pengguna       | `[PERLU DATA TIM: user manual]`                                                                   |
 
 Status KF:
 

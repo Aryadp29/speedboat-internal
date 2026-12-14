@@ -81,9 +81,10 @@ Pembagian ini perlu dikonfirmasi ke dosen pembimbing agar tidak dianggap tidak
 memiliki penanggung jawab SIA.
 
 Bukti kontribusi harus dapat diperiksa dosen: potongan laporan, berkas, riwayat
-commit, atau notulen. Jangan hanya menulis “mengerjakan aplikasi”. Riwayat commit
-belum dipetakan ke anggota karena repositori belum memiliki remote dan commit
-belum memakai identitas terpisah.
+commit, atau notulen. Jangan hanya menulis “mengerjakan aplikasi”. Repositori
+sudah memiliki remote di `https://github.com/Aryadp29/speedboat-internal`, tetapi
+riwayat commit belum dipetakan ke anggota karena seluruh commit masih memakai
+satu identitas penulis.
 
 Contoh pemetaan commit ke anggota:
 

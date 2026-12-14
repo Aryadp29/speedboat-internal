@@ -42,7 +42,7 @@ mitra atau tim baru yang masuk.
 | ------------------------------- | -----: |
 | Data mitra yang belum tersedia  |    151 |
 | Data tim yang belum tersedia    |    137 |
-| Status belum                    |     45 |
+| Status belum                    |     43 |
 | Pengukuran yang belum dilakukan |     41 |
 | Keputusan yang perlu konfirmasi |      2 |
 
@@ -81,7 +81,8 @@ Yang membuat belum sangat sesuai:
   ruang lingkup (lihat 5.2.1).
 - Fishbone M-01–M-05 masih berupa mindmap Mermaid, belum berbentuk tulang ikan.
 - KNF-03, KNF-05, KNF-08, dan KNF-09 belum diukur; TC-34 dan TC-35 belum diuji.
-- Tangkapan layar, user manual, tautan repositori, dan tautan aplikasi belum ada.
+- Tangkapan layar, user manual, dan tautan aplikasi daring belum ada; repositori
+  kode sudah publik di §8.6, tetapi commit belum dipetakan ke anggota.
 - Logbook bimbingan, bukti kontribusi per anggota, berita acara serah terima, dan
   laporan BAB I–V belum selesai. Nama dan NIM anggota sudah terisi di 11.2.
 
@@ -208,7 +209,7 @@ Pemeriksaan ulang 13 Desember 2026 menemukan tiga jenis koreksi:
 | S8-17 | Istilah mitra dipakai dan langkah input harian dibuat sesedikit mungkin                            | Sebagian     | Prinsip §8.5 dan istilah pada UI                                                                           | Belum divalidasi mitra                      | P1        |
 | S8-18 | Dashboard menerapkan rancangan informasi dan visualisasi 7.4                                       | Selesai      | `/owner` dan `/owner/reports`; §7.4                                                                        | —                                           | P1        |
 | S8-19 | Tabel halaman memuat pengguna, KF/UC, dan tangkapan layar                                          | Sebagian     | Tabel §8.5 lengkap kecuali tangkapan layar                                                                 | Tangkapan layar belum ada                   | P0        |
-| S8-20 | Kode disimpan di GitHub/GitLab dengan riwayat commit setiap anggota dan akses dosen                | Belum        | §8.6 masih berisi placeholder                                                                              | Data tim                                    | P0        |
+| S8-20 | Kode disimpan di GitHub/GitLab dengan riwayat commit setiap anggota dan akses dosen                | Sebagian     | §8.6: `https://github.com/Aryadp29/speedboat-internal` (publik); seluruh commit satu identitas             | Commit belum dipetakan ke anggota           | P0        |
 | S8-21 | Tautan aplikasi daring atau petunjuk instalasi disertakan                                          | Sebagian     | Petunjuk instalasi ada di `README.md` dan `docs/OPERATIONS.md`                                             | URL aplikasi belum ada                      | P0        |
 | S8-22 | Status setiap KF diisi Selesai, Sebagian, atau Belum beserta catatan                               | Selesai      | §8.6 tabel status KF-01–KF-17                                                                              | —                                           | P1        |
 | S8-23 | Pengujian unit dan integrasi dilakukan sebelum black-box                                           | Selesai      | §8.7.1; 27 berkas, 150 test lulus                                                                          | —                                           | P1        |
@@ -280,19 +281,19 @@ Pemeriksaan ulang 13 Desember 2026 menemukan tiga jenis koreksi:
 
 ### 2.10 Luaran yang dikumpulkan
 
-| Kode | Luaran                                                                         | Status  | Bukti                                                                      | Blocker               | Prioritas |
-| ---- | ------------------------------------------------------------------------------ | ------- | -------------------------------------------------------------------------- | --------------------- | --------- |
-| O-01 | Draf laporan akhir disetujui dosen pembimbing sebelum UAS                      | Belum   | Belum ada draf                                                             | Laporan belum ditulis | P0        |
-| O-02 | Laporan akhir final BAB I–V beserta lampiran, satu berkas per kelompok         | Belum   | `laporan/README.md` baru berupa kerangka                                   | Laporan belum ditulis | P0        |
-| O-03 | Tautan aplikasi dan akses repositori kode                                      | Belum   | §8.6 masih berisi placeholder                                              | Data tim              | P0        |
-| O-04 | Dokumentasi teknis aplikasi                                                    | Selesai | `README.md`, `docs/DECISIONS.md`, `docs/OPERATIONS.md`, `docs/HANDOVER.md` | —                     | P0        |
-| O-05 | Logbook bimbingan bertanda tangan sesuai Lampiran C                            | Belum   | §11.3.1 masih kosong                                                       | Data tim              | P0        |
-| O-06 | Bukti kesepakatan 5.4, lembar UAT, dan Lembar Serah Terima                     | Belum   | Template tersedia; bukti belum ada                                         | Data mitra            | P0        |
-| O-07 | Bahan presentasi dan demonstrasi                                               | Belum   | Belum ada berkas                                                           | Pekerjaan tim         | P0        |
-| O-08 | User manual aplikasi                                                           | Belum   | Belum ada berkas manual                                                    | Pekerjaan teknis      | P0        |
-| O-09 | Tangkapan layar aplikasi untuk laporan                                         | Belum   | Tabel §8.5 masih berisi placeholder                                        | Pekerjaan teknis      | P0        |
-| O-10 | Potongan kode program penting untuk lampiran                                   | Belum   | Belum dikompilasi                                                          | Pekerjaan teknis      | P1        |
-| O-11 | Presentasi progres 50% pada Tahap 3 (UTS) memuat Section 5–7 dan rencana kerja | Belum   | Belum ada bahan presentasi                                                 | Pekerjaan tim         | P0        |
+| Kode | Luaran                                                                         | Status   | Bukti                                                                      | Blocker                | Prioritas |
+| ---- | ------------------------------------------------------------------------------ | -------- | -------------------------------------------------------------------------- | ---------------------- | --------- |
+| O-01 | Draf laporan akhir disetujui dosen pembimbing sebelum UAS                      | Belum    | Belum ada draf                                                             | Laporan belum ditulis  | P0        |
+| O-02 | Laporan akhir final BAB I–V beserta lampiran, satu berkas per kelompok         | Belum    | `laporan/README.md` baru berupa kerangka                                   | Laporan belum ditulis  | P0        |
+| O-03 | Tautan aplikasi dan akses repositori kode                                      | Sebagian | §8.6: repositori publik sudah tertaut; aplikasi daring belum ada           | URL aplikasi belum ada | P0        |
+| O-04 | Dokumentasi teknis aplikasi                                                    | Selesai  | `README.md`, `docs/DECISIONS.md`, `docs/OPERATIONS.md`, `docs/HANDOVER.md` | —                      | P0        |
+| O-05 | Logbook bimbingan bertanda tangan sesuai Lampiran C                            | Belum    | §11.3.1 masih kosong                                                       | Data tim               | P0        |
+| O-06 | Bukti kesepakatan 5.4, lembar UAT, dan Lembar Serah Terima                     | Belum    | Template tersedia; bukti belum ada                                         | Data mitra             | P0        |
+| O-07 | Bahan presentasi dan demonstrasi                                               | Belum    | Belum ada berkas                                                           | Pekerjaan tim          | P0        |
+| O-08 | User manual aplikasi                                                           | Belum    | Belum ada berkas manual                                                    | Pekerjaan teknis       | P0        |
+| O-09 | Tangkapan layar aplikasi untuk laporan                                         | Belum    | Tabel §8.5 masih berisi placeholder                                        | Pekerjaan teknis       | P0        |
+| O-10 | Potongan kode program penting untuk lampiran                                   | Belum    | Belum dikompilasi                                                          | Pekerjaan teknis       | P1        |
+| O-11 | Presentasi progres 50% pada Tahap 3 (UTS) memuat Section 5–7 dan rencana kerja | Belum    | Belum ada bahan presentasi                                                 | Pekerjaan tim          | P0        |
 
 ### 2.11 Daftar periksa sebelum dikumpulkan
 
@@ -336,13 +337,13 @@ Rekap ini dihitung dari kolom **Status** pada tabel bagian 2.
 | Status       | Jumlah | Persentase |
 | ------------ | -----: | ---------: |
 | Selesai      |     55 |        37% |
-| Sebagian     |     46 |        31% |
-| Belum        |     45 |        30% |
+| Sebagian     |     48 |        32% |
+| Belum        |     43 |        29% |
 | Belum diukur |      3 |         2% |
 | **Total**    |    149 |       100% |
 
-Dari 149 butir yang diperiksa, **55 butir selesai**, **46 butir sebagian**,
-**45 butir belum**, dan **3 butir belum diukur**. Butir `Sebagian` dan `Belum`
+Dari 149 butir yang diperiksa, **55 butir selesai**, **48 butir sebagian**,
+**43 butir belum**, dan **3 butir belum diukur**. Butir `Sebagian` dan `Belum`
 didominasi oleh bukti mitra, artefak visual, dan dokumen administratif, bukan
 oleh fitur aplikasi yang belum dibuat. Tiga butir `Belum diukur` adalah S5-11
 (baseline), S8-26 (SUS), dan S9-05 (pengukuran ulang indikator); ketiganya
@@ -362,7 +363,7 @@ memerlukan mitra.
 5. Jalankan SUS 3–5 pengguna dan laporkan skor per pengguna.
 6. Ukur ulang indikator setelah masa pakai 1–2 minggu.
 7. Ambil tangkapan layar semua halaman dengan data contoh yang disamarkan.
-8. Tulis user manual dan lengkapi tautan repositori serta tautan aplikasi.
+8. Tulis user manual dan lengkapi tautan aplikasi daring pada 8.6.
 9. Susun laporan BAB I–V sesuai format, lalu minta persetujuan dosen.
 10. Lengkapi logbook bimbingan, kontribusi anggota, dan Lembar Serah Terima.
 
@@ -378,7 +379,8 @@ memerlukan mitra.
 - Menyusun tabel riwayat kegagalan dan uji ulang dari `docs/DECISIONS.md`.
 - Merapikan ERD dan kamus data agar konsisten dengan skema final (12 tabel).
 - Menyiapkan bahan presentasi dan skenario demonstrasi.
-- Mengunggah repositori ke GitHub/GitLab dan mencatat URL-nya.
+- Memetakan commit `https://github.com/Aryadp29/speedboat-internal` ke anggota;
+  repositori sudah publik, tetapi identitas penulis commit masih satu.
 
 ### 4.3 Batas yang tidak boleh dilanggar
 

@@ -6,6 +6,8 @@ pembayaran, atau akun penumpang.
 
 Status saat ini: **Fase 10 — Pengerasan dan serah terima selesai**.
 
+Repositori: <https://github.com/Aryadp29/speedboat-internal> (publik).
+
 ## Ruang lingkup
 
 - 4 kapal, 2 owner.

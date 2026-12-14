@@ -616,19 +616,20 @@ White, S. A., & Miers, D. _BPMN Modeling and Reference Guide_.
 
 ## LAMPIRAN
 
-| Lampiran                          | Status                                              |
-| --------------------------------- | --------------------------------------------------- |
-| Instrumen 1–4                     | Ringkasan tersedia; transkrip bertanda tangan belum |
-| Instrumen 1b                      | Draf tersedia; belum diisi                          |
-| BPMN as-is dan to-be              | Tersedia, tervalidasi sintaks                       |
-| ERD dan kamus data                | Tersedia                                            |
-| Use case, activity, sequence      | Tersedia                                            |
-| Lembar UAT                        | Template tersedia; belum dijalankan                 |
-| Kuesioner SUS dan rekap skor      | Template tersedia; belum dijalankan                 |
-| Baseline dan pengukuran indikator | Template tersedia; belum diukur                     |
-| Berita acara serah terima         | Template tersedia; belum ditandatangani             |
-| Logbook bimbingan                 | Belum tersedia                                      |
-| Tabel kontribusi anggota          | Tersedia; bukti commit belum dipetakan              |
-| Tangkapan layar aplikasi          | Belum diambil                                       |
-| User manual                       | Belum tersedia                                      |
-| Tautan repositori dan aplikasi    | Belum tersedia                                      |
+| Lampiran                          | Status                                                    |
+| --------------------------------- | --------------------------------------------------------- |
+| Instrumen 1–4                     | Ringkasan tersedia; transkrip bertanda tangan belum       |
+| Instrumen 1b                      | Draf tersedia; belum diisi                                |
+| BPMN as-is dan to-be              | Tersedia, tervalidasi sintaks                             |
+| ERD dan kamus data                | Tersedia                                                  |
+| Use case, activity, sequence      | Tersedia                                                  |
+| Lembar UAT                        | Template tersedia; belum dijalankan                       |
+| Kuesioner SUS dan rekap skor      | Template tersedia; belum dijalankan                       |
+| Baseline dan pengukuran indikator | Template tersedia; belum diukur                           |
+| Berita acara serah terima         | Template tersedia; belum ditandatangani                   |
+| Logbook bimbingan                 | Belum tersedia                                            |
+| Tabel kontribusi anggota          | Tersedia; bukti commit belum dipetakan                    |
+| Tangkapan layar aplikasi          | Belum diambil                                             |
+| User manual                       | Belum tersedia                                            |
+| Tautan repositori                 | <https://github.com/Aryadp29/speedboat-internal> (publik) |
+| Tautan aplikasi daring            | Belum tersedia                                            |

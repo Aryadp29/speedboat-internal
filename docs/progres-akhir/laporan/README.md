@@ -248,4 +248,5 @@ Saran harus berasal dari temuan, bukan daftar umum. Kelompokkan menjadi:
 - [ ] Tangkapan layar aplikasi.
 - [ ] Potongan kode penting.
 - [ ] User manual.
-- [ ] Tautan repositori dan aplikasi.
+- [x] Tautan repositori (publik).
+- [ ] Tautan aplikasi daring.
