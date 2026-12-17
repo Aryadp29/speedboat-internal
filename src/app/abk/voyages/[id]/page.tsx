@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, Clock, Info, LockKeyhole, Ship, Users } from 'lucide-react';
+import { ArrowDownLeft, ArrowLeft, ArrowUpRight, Clock, Info, LockKeyhole, Ship, Users } from 'lucide-react';
 
 import { SavedBanner } from '@/components/shared/form-feedback';
 import { Badge } from '@/components/ui/badge';
@@ -20,7 +20,7 @@ import { OtherExpenseForm } from '@/features/expenses/components/other-expense-f
 import { getMaxUploadSizeMb } from '@/features/expenses/receipt-rules';
 import { canEditCrewReport } from '@/features/expenses/rules';
 import { CompletenessBadge, VerificationBadge } from '@/features/voyages/components/status-badges';
-import { formatVoyageLabel } from '@/features/voyages/labels';
+import { TRIP_DIRECTION_LABELS, formatVoyageLabel } from '@/features/voyages/labels';
 import { getCrewVoyageById } from '@/features/voyages/queries';
 import { formatDateOnlyFull, formatWibDateTime } from '@/lib/date';
 import { requireRole } from '@/server/auth/guard';
@@ -111,11 +111,28 @@ export default async function CrewVoyagePage({ params, searchParams }: CrewVoyag
           : null;
 
         return (
-          <section key={trip.id} aria-label={`Trip ${DIRECTION_LABELS[trip.schedule.direction]}`}>
+          <section
+            key={trip.id}
+            id={`trip-${trip.id}`}
+            className="scroll-mt-24"
+            aria-label={`Trip ${DIRECTION_LABELS[trip.schedule.direction]}`}
+          >
             <Card>
               <CardHeader>
                 <div className="flex flex-wrap items-center gap-2">
-                  <CardTitle>{DIRECTION_LABELS[trip.schedule.direction]}</CardTitle>
+                  <CardTitle className="flex items-center gap-2">
+                    <span
+                      className="flex size-7 items-center justify-center rounded-lg bg-primary/10 text-primary ring-1 ring-primary/15 ring-inset"
+                      aria-hidden="true"
+                    >
+                      {trip.schedule.direction === 'berangkat' ? (
+                        <ArrowUpRight className="size-3.5" />
+                      ) : (
+                        <ArrowDownLeft className="size-3.5" />
+                      )}
+                    </span>
+                    {TRIP_DIRECTION_LABELS[trip.schedule.direction]}
+                  </CardTitle>
                   <CompletenessBadge status={trip.completenessStatus} />
                   <VerificationBadge status={trip.verificationStatus} />
                 </div>

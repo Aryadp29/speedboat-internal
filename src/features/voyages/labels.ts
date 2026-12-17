@@ -1,4 +1,9 @@
-import type { CompletenessStatus, VerificationStatus } from '@prisma/client';
+import type { CompletenessStatus, Direction, VerificationStatus } from '@prisma/client';
+
+export const TRIP_DIRECTION_LABELS: Record<Direction, string> = {
+  berangkat: 'Pergi',
+  pulang: 'Pulang',
+};
 
 export const COMPLETENESS_LABELS: Record<CompletenessStatus, string> = {
   belum: 'Belum diisi',

@@ -37,7 +37,7 @@ export function OwnerMobileNav() {
 
         <div className="flex h-16 items-center justify-between gap-3 border-b border-sidebar-border px-4">
           <div className="flex min-w-0 items-center gap-2.5">
-            <AppLogo className="size-8 bg-sidebar-primary text-sidebar-primary-foreground" />
+            <AppLogo className="size-8 shadow-lg shadow-black/25 ring-1 ring-white/20" />
             <div className="min-w-0">
               <p className="truncate text-sm font-semibold">Speedboat Internal</p>
               <p className="truncate text-xs text-sidebar-foreground/60">Makarti Jaya–Palembang</p>

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 
-import { CheckCircle2, Ship } from 'lucide-react';
+import { Anchor, CheckCircle2, ShieldCheck, Ship, Sparkles } from 'lucide-react';
 
 import { AppLogo } from '@/components/shared/app-logo';
 import { Badge } from '@/components/ui/badge';
@@ -22,20 +22,28 @@ export default async function LoginPage() {
   await requireGuest();
 
   return (
-    <main className="grid min-h-svh bg-muted/40 lg:grid-cols-[1.15fr_1fr]">
-      <section className="relative hidden overflow-hidden bg-primary px-10 py-12 text-primary-foreground lg:flex lg:flex-col lg:justify-between">
+    <main className="mesh-backdrop grid min-h-svh lg:grid-cols-[1.1fr_1fr]">
+      <section className="hero-gradient relative hidden overflow-hidden px-10 py-12 text-primary-foreground lg:flex lg:flex-col lg:justify-between">
+        {/* Decorative grid */}
+        <div className="grid-lines absolute inset-0 opacity-60" aria-hidden="true" />
+
+        {/* Floating orbs */}
         <div
-          className="absolute -top-24 -right-24 size-80 rounded-full border-[40px] border-primary-foreground/10"
+          className="animate-float absolute -top-24 -right-24 size-80 rounded-full border-[40px] border-white/10"
           aria-hidden="true"
         />
         <div
-          className="absolute -bottom-32 -left-20 size-96 rounded-full bg-primary-foreground/5 blur-2xl"
+          className="animate-float-delayed absolute -bottom-32 -left-24 size-96 rounded-full bg-sky-300/10 blur-3xl"
+          aria-hidden="true"
+        />
+        <div
+          className="animate-float absolute top-1/3 right-1/4 size-24 rounded-full bg-white/5 blur-2xl"
           aria-hidden="true"
         />
 
         <div className="relative">
           <div className="flex items-center gap-3">
-            <div className="flex size-11 items-center justify-center rounded-xl bg-primary-foreground/15">
+            <div className="flex size-11 items-center justify-center rounded-xl bg-white/10 ring-1 ring-white/20 backdrop-blur-sm">
               <Ship className="size-5" aria-hidden="true" />
             </div>
             <div>
@@ -44,45 +52,53 @@ export default async function LoginPage() {
             </div>
           </div>
 
-          <p className="mt-20 max-w-md text-4xl leading-tight font-semibold tracking-tight">
-            Operasional kapal yang rapi, dari dermaga sampai laporan.
-          </p>
-          <p className="mt-4 max-w-md text-sm leading-relaxed text-primary-foreground/80">
-            Catat pelayaran, penumpang, BBM, dan pengeluaran dalam satu alur kerja. Owner
-            memverifikasi, lalu data dikunci.
-          </p>
+          <div className="mt-20 max-w-md">
+            <Badge className="mb-5 border-white/15 bg-white/10 text-primary-foreground">
+              <Sparkles className="size-3" aria-hidden="true" />
+              Operasional maritim terpadu
+            </Badge>
+            <p className="text-4xl leading-[1.15] font-semibold tracking-tight">
+              Operasional kapal yang rapi,{' '}
+              <span className="text-sky-200">dari dermaga sampai laporan.</span>
+            </p>
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-primary-foreground/80">
+              Catat pelayaran, penumpang, BBM, dan pengeluaran dalam satu alur kerja. Owner
+              memverifikasi, lalu data dikunci.
+            </p>
 
-          <ul className="mt-8 space-y-3 text-sm">
-            {highlights.map((highlight) => (
-              <li key={highlight} className="flex items-start gap-2">
-                <CheckCircle2
-                  className="mt-0.5 size-4 shrink-0 text-primary-foreground/80"
-                  aria-hidden="true"
-                />
-                <span className="text-primary-foreground/90">{highlight}</span>
-              </li>
-            ))}
-          </ul>
+            <ul className="mt-8 space-y-3 text-sm">
+              {highlights.map((highlight) => (
+                <li key={highlight} className="flex items-start gap-2.5">
+                  <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-white/10">
+                    <CheckCircle2 className="size-3.5 text-sky-200" aria-hidden="true" />
+                  </span>
+                  <span className="text-primary-foreground/90">{highlight}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
-        <p className="relative text-xs text-primary-foreground/60">
+        <div className="relative flex items-center gap-2 text-xs text-primary-foreground/55">
+          <Anchor className="size-3.5" aria-hidden="true" />
           Akses khusus staf. Bukan platform pemesanan atau e-tiket penumpang.
-        </p>
+        </div>
       </section>
 
       <section className="flex items-center justify-center px-4 py-10 sm:px-8">
-        <div className="w-full max-w-sm">
+        <div className="animate-enter w-full max-w-sm">
           <div className="mb-6 flex items-center gap-3 lg:hidden">
-            <AppLogo />
+            <AppLogo className="shadow-lg shadow-primary/25 ring-1 ring-primary/20" />
             <div>
               <p className="text-sm font-semibold">Speedboat Makarti Jaya</p>
               <p className="text-xs text-muted-foreground">Sistem manajemen internal</p>
             </div>
           </div>
 
-          <Card>
+          <Card className="border border-border/60 bg-card/85 shadow-xl backdrop-blur-xl">
             <CardHeader>
               <Badge variant="secondary" className="w-fit">
+                <ShieldCheck className="size-3" aria-hidden="true" />
                 Akses staf
               </Badge>
               <CardTitle role="heading" aria-level={1} className="text-2xl">

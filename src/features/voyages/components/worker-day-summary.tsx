@@ -67,7 +67,7 @@ export function WorkerDaySummaryCards({ summary, voyageCount, role }: WorkerDayS
   ];
 
   return (
-    <div className="grid grid-cols-2 gap-3">
+    <div className="stagger-children grid grid-cols-2 gap-3">
       {items.map((item) => {
         const Icon = item.icon;
 
@@ -75,7 +75,7 @@ export function WorkerDaySummaryCards({ summary, voyageCount, role }: WorkerDayS
           <Card key={item.key} size="sm" data-testid={`worker-kpi-${item.key}`}>
             <CardContent className="flex items-start gap-2.5 p-3.5">
               <div
-                className={`flex size-8 shrink-0 items-center justify-center rounded-lg ${TONE_CLASSES[item.tone]}`}
+                className={`flex size-9 shrink-0 items-center justify-center rounded-xl ring-1 ring-current/15 ring-inset ${TONE_CLASSES[item.tone]}`}
               >
                 <Icon className="size-4" aria-hidden="true" />
               </div>

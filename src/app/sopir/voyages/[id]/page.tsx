@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, Clock, Info, LockKeyhole, Ship, Users } from 'lucide-react';
+import { ArrowDownLeft, ArrowLeft, ArrowUpRight, Clock, Info, LockKeyhole, Ship, Users } from 'lucide-react';
 
 import { SavedBanner } from '@/components/shared/form-feedback';
 import { Badge } from '@/components/ui/badge';
@@ -12,7 +12,7 @@ import { DIRECTION_LABELS, formatRouteLabel } from '@/features/master-data/label
 import { saveDriverTripReportAction } from '@/features/voyages/actions';
 import { DriverTripForm } from '@/features/voyages/components/driver-trip-form';
 import { CompletenessBadge, VerificationBadge } from '@/features/voyages/components/status-badges';
-import { formatVoyageLabel } from '@/features/voyages/labels';
+import { TRIP_DIRECTION_LABELS, formatVoyageLabel } from '@/features/voyages/labels';
 import { getDriverVoyageById } from '@/features/voyages/queries';
 import { canEditDriverReport } from '@/features/voyages/rules';
 import { formatDateOnlyFull, formatWibDateTime, formatWibDateTimeLocal } from '@/lib/date';
@@ -91,11 +91,28 @@ export default async function DriverVoyagePage({ params, searchParams }: DriverV
         const canEdit = canEditDriverReport(trip.verificationStatus);
 
         return (
-          <section key={trip.id} aria-label={`Trip ${DIRECTION_LABELS[trip.schedule.direction]}`}>
+          <section
+            key={trip.id}
+            id={`trip-${trip.id}`}
+            className="scroll-mt-24"
+            aria-label={`Trip ${DIRECTION_LABELS[trip.schedule.direction]}`}
+          >
             <Card>
               <CardHeader>
                 <div className="flex flex-wrap items-center gap-2">
-                  <CardTitle>{DIRECTION_LABELS[trip.schedule.direction]}</CardTitle>
+                  <CardTitle className="flex items-center gap-2">
+                    <span
+                      className="flex size-7 items-center justify-center rounded-lg bg-primary/10 text-primary ring-1 ring-primary/15 ring-inset"
+                      aria-hidden="true"
+                    >
+                      {trip.schedule.direction === 'berangkat' ? (
+                        <ArrowUpRight className="size-3.5" />
+                      ) : (
+                        <ArrowDownLeft className="size-3.5" />
+                      )}
+                    </span>
+                    {TRIP_DIRECTION_LABELS[trip.schedule.direction]}
+                  </CardTitle>
                   <CompletenessBadge status={trip.completenessStatus} />
                   <VerificationBadge status={trip.verificationStatus} />
                 </div>

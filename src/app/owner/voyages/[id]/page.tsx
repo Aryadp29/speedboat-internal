@@ -2,9 +2,19 @@ import type { Metadata } from 'next';
 
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, Clock, Info, LockKeyhole, Ship, Users, Wrench } from 'lucide-react';
+import {
+  ArrowDownLeft,
+  ArrowLeft,
+  ArrowUpRight,
+  Clock,
+  Info,
+  LockKeyhole,
+  Ship,
+  Users,
+  Wrench,
+} from 'lucide-react';
 
-import { SavedBanner } from '@/components/shared/form-feedback';
+import { SavedToast } from '@/components/shared/saved-toast';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -26,7 +36,7 @@ import {
   VerificationBadge,
 } from '@/features/voyages/components/status-badges';
 import { VoyageAssignmentForm } from '@/features/voyages/components/voyage-assignment-form';
-import { formatVoyageLabel } from '@/features/voyages/labels';
+import { TRIP_DIRECTION_LABELS, formatVoyageLabel } from '@/features/voyages/labels';
 import { getVoyageById, listVoyageAssignmentOptions } from '@/features/voyages/queries';
 import { hasVoyageOperationalData, summarizeVoyageCompleteness } from '@/features/voyages/rules';
 import {
@@ -44,13 +54,13 @@ export const metadata: Metadata = {
 
 interface VoyageDetailPageProps {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ saved?: string }>;
+  searchParams: Promise<{ saved?: string; trip?: string }>;
 }
 
 export default async function VoyageDetailPage({ params, searchParams }: VoyageDetailPageProps) {
   await requireRole('owner');
   const { id } = await params;
-  const { saved } = await searchParams;
+  const { saved, trip: savedTripId } = await searchParams;
   const [voyage, maintenanceRecords] = await Promise.all([
     getVoyageById(id),
     listMaintenanceRecordsForVoyage(id),
@@ -110,7 +120,7 @@ export default async function VoyageDetailPage({ params, searchParams }: VoyageD
         </p>
       </div>
 
-      <SavedBanner saved={saved} />
+      <SavedToast key={`${saved ?? 'none'}-${savedTripId ?? 'none'}`} saved={saved} />
 
       <Card>
         <CardHeader>
@@ -234,12 +244,15 @@ export default async function VoyageDetailPage({ params, searchParams }: VoyageD
         </Card>
       )}
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Trip pelayaran</CardTitle>
-          <CardDescription>Status pengisian dan verifikasi setiap trip.</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-3">
+      <div className="space-y-3">
+        <div>
+          <h2 className="text-lg font-semibold tracking-tight">Trip pelayaran</h2>
+          <p className="mt-0.5 text-sm text-muted-foreground">
+            Pergi dan pulang ditampilkan terpisah. Pengisian dan verifikasi berlaku untuk tiap trip.
+          </p>
+        </div>
+
+        <div className="space-y-4">
           {voyage.trips.map((trip) => {
             const canVerify = canVerifyTrip(trip);
             const canReturn = canReturnTrip(trip);
@@ -254,27 +267,49 @@ export default async function VoyageDetailPage({ params, searchParams }: VoyageD
               <section
                 key={trip.id}
                 id={`trip-${trip.id}`}
-                className="scroll-mt-24 rounded-lg border p-4"
+                className="scroll-mt-24"
                 aria-label={DIRECTION_LABELS[trip.schedule.direction]}
               >
-                <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
-                  <div>
-                    <h3 className="font-medium">
-                      {DIRECTION_LABELS[trip.schedule.direction]} ·{' '}
-                      {formatRouteLabel(trip.schedule.route)}
-                    </h3>
-                    <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
-                      <Clock className="size-3" aria-hidden="true" />
-                      Jadwal berangkat {trip.schedule.departureTime} WIB
-                    </p>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    <CompletenessBadge status={trip.completenessStatus} />
-                    <VerificationBadge status={trip.verificationStatus} />
-                  </div>
-                </div>
+                <Card>
+                  <CardHeader>
+                    <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                      <div className="min-w-0">
+                        <CardTitle className="flex items-center gap-2.5">
+                          <span
+                            className={`flex size-8 shrink-0 items-center justify-center rounded-lg ring-1 ring-inset ${
+                              trip.schedule.direction === 'berangkat'
+                                ? 'bg-primary/10 text-primary ring-primary/15'
+                                : 'bg-accent/10 text-accent ring-accent/20'
+                            }`}
+                            aria-hidden="true"
+                          >
+                            {trip.schedule.direction === 'berangkat' ? (
+                              <ArrowUpRight className="size-4" />
+                            ) : (
+                              <ArrowDownLeft className="size-4" />
+                            )}
+                          </span>
+                          <span>
+                            {TRIP_DIRECTION_LABELS[trip.schedule.direction]}{' '}
+                            <span className="font-normal text-muted-foreground">
+                              · {formatRouteLabel(trip.schedule.route)}
+                            </span>
+                          </span>
+                        </CardTitle>
+                        <p className="mt-1.5 flex items-center gap-1 text-xs text-muted-foreground">
+                          <Clock className="size-3" aria-hidden="true" />
+                          Jadwal berangkat {trip.schedule.departureTime} WIB
+                        </p>
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        <CompletenessBadge status={trip.completenessStatus} />
+                        <VerificationBadge status={trip.verificationStatus} />
+                      </div>
+                    </div>
+                  </CardHeader>
 
-                <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
+                  <CardContent>
+                <dl className="grid gap-3 text-sm sm:grid-cols-2">
                   <div>
                     <dt className="text-xs text-muted-foreground">Berangkat aktual</dt>
                     <dd className="mt-0.5 font-medium">
@@ -406,11 +441,13 @@ export default async function VoyageDetailPage({ params, searchParams }: VoyageD
                     />
                   </div>
                 </div>
+                  </CardContent>
+                </Card>
               </section>
             );
           })}
-        </CardContent>
-      </Card>
+        </div>
+      </div>
     </div>
   );
 }

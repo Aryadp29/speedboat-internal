@@ -10,6 +10,7 @@ type ButtonProps = ComponentProps<typeof Button>;
 
 interface LogoutButtonProps {
   className?: string;
+  buttonClassName?: string;
   variant?: ButtonProps['variant'];
   size?: ButtonProps['size'];
   iconOnly?: boolean;
@@ -17,6 +18,7 @@ interface LogoutButtonProps {
 
 export function LogoutButton({
   className,
+  buttonClassName,
   variant = 'ghost',
   size = 'default',
   iconOnly = false,
@@ -28,7 +30,7 @@ export function LogoutButton({
         variant={variant}
         size={size}
         aria-label={iconOnly ? 'Keluar' : undefined}
-        className={cn(iconOnly ? undefined : 'w-full justify-start gap-2')}
+        className={cn(iconOnly ? undefined : 'w-full justify-start gap-2', buttonClassName)}
       >
         <LogOut aria-hidden="true" />
         {iconOnly ? null : <span>Keluar</span>}
