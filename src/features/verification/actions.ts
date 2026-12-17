@@ -61,7 +61,7 @@ export async function verifyTripAction(
   });
 
   revalidateReview(saved.voyageId);
-  redirect(`/owner/voyages/${saved.voyageId}?saved=verified`);
+  redirect(`/owner/voyages/${saved.voyageId}?trip=${saved.tripId}&saved=verified`);
 }
 
 export async function returnTripAction(
@@ -102,7 +102,7 @@ export async function returnTripAction(
   });
 
   revalidateReview(saved.voyageId);
-  redirect(`/owner/voyages/${saved.voyageId}?saved=returned`);
+  redirect(`/owner/voyages/${saved.voyageId}?trip=${saved.tripId}&saved=returned`);
 }
 
 export async function cancelTripAction(
@@ -143,5 +143,5 @@ export async function cancelTripAction(
   });
 
   revalidateReview(saved.voyageId);
-  redirect(`/owner/voyages/${saved.voyageId}?saved=cancelled`);
+  redirect(`/owner/voyages/${saved.voyageId}?trip=${saved.tripId}&saved=cancelled`);
 }

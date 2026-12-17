@@ -18,14 +18,14 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { DIRECTION_LABELS, formatRouteLabel } from '@/features/master-data/labels';
+import { formatRouteLabel } from '@/features/master-data/labels';
 import {
   AssignmentBadge,
   CompletenessBadge,
   VerificationBadge,
 } from '@/features/voyages/components/status-badges';
 import { ensureVoyagesForDate } from '@/features/voyages/generation';
-import { formatVoyageLabel } from '@/features/voyages/labels';
+import { TRIP_DIRECTION_LABELS, formatVoyageLabel } from '@/features/voyages/labels';
 import { listVoyagesByDate } from '@/features/voyages/queries';
 import {
   hasVoyageOperationalData,
@@ -231,7 +231,7 @@ export default async function VoyagesPage({ searchParams }: VoyagesPageProps) {
                       >
                         <div className="min-w-0">
                           <p className="flex flex-wrap items-center gap-2 text-sm font-medium">
-                            <span>{DIRECTION_LABELS[trip.schedule.direction]}</span>
+                            <span>{TRIP_DIRECTION_LABELS[trip.schedule.direction]}</span>
                             <span className="font-normal text-muted-foreground">
                               {formatRouteLabel(trip.schedule.route)}
                             </span>

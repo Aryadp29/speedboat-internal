@@ -23,10 +23,10 @@ export function ReportKpiCards({ summary }: ReportKpiCardsProps) {
   const netIsPositive = summary.netEstimate >= 0;
 
   return (
-    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <div className="stagger-children grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
       <Card size="sm" data-testid="kpi-passengers">
         <CardContent className="flex items-start gap-3 p-4">
-          <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/15 ring-inset">
             <Users className="size-4" aria-hidden="true" />
           </div>
           <div className="min-w-0">
@@ -43,7 +43,7 @@ export function ReportKpiCards({ summary }: ReportKpiCardsProps) {
 
       <Card size="sm" data-testid="kpi-revenue">
         <CardContent className="flex items-start gap-3 p-4">
-          <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-success/10 text-success">
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-success/10 text-success ring-1 ring-success/15 ring-inset">
             <Banknote className="size-4" aria-hidden="true" />
           </div>
           <div className="min-w-0">
@@ -60,7 +60,7 @@ export function ReportKpiCards({ summary }: ReportKpiCardsProps) {
 
       <Card size="sm" data-testid="kpi-cost">
         <CardContent className="flex items-start gap-3 p-4">
-          <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-warning/15 text-warning">
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-warning/15 text-warning ring-1 ring-warning/20 ring-inset">
             <ReceiptText className="size-4" aria-hidden="true" />
           </div>
           <div className="min-w-0">
@@ -77,7 +77,7 @@ export function ReportKpiCards({ summary }: ReportKpiCardsProps) {
         <CardContent className="flex items-start gap-3 p-4">
           <div
             className={cn(
-              'flex size-9 shrink-0 items-center justify-center rounded-lg',
+              'flex size-10 shrink-0 items-center justify-center rounded-xl ring-1 ring-current/15 ring-inset',
               netIsPositive ? 'bg-success/10 text-success' : 'bg-destructive/10 text-destructive',
             )}
           >
@@ -163,7 +163,7 @@ const ATTENTION_ITEMS = [
 
 export function ReportAttentionCards({ attention }: { attention: ReportAttention }) {
   return (
-    <div className="grid gap-3 sm:grid-cols-3">
+    <div className="stagger-children grid gap-3 sm:grid-cols-3">
       {ATTENTION_ITEMS.map((item) => {
         const Icon = item.icon;
         const count = attention[item.key];
@@ -172,12 +172,12 @@ export function ReportAttentionCards({ attention }: { attention: ReportAttention
           <Link
             key={item.key}
             href={item.href}
-            className="rounded-xl bg-card p-4 ring-1 ring-foreground/10 transition-colors hover:bg-muted/40 focus-visible:ring-2 focus-visible:ring-ring"
+            className="hover-lift group rounded-2xl bg-card p-4 ring-1 ring-foreground/10 transition-colors hover:bg-muted/40 focus-visible:ring-2 focus-visible:ring-ring"
           >
             <div className="flex items-start gap-3">
               <div
                 className={cn(
-                  'flex size-9 shrink-0 items-center justify-center rounded-lg',
+                  'flex size-10 shrink-0 items-center justify-center rounded-xl ring-1 ring-current/15 ring-inset transition-transform duration-200 group-hover:scale-105',
                   item.background,
                   item.tone,
                 )}

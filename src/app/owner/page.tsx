@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 import Link from 'next/link';
-import { ArrowRight, CalendarDays, ChartSpline, FileText, Info } from 'lucide-react';
+import { ArrowRight, CalendarDays, ChartSpline, FileText, Info, Sparkles } from 'lucide-react';
 
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -35,17 +35,20 @@ export default async function OwnerDashboardPage() {
   const reportHref = `/owner/reports?from=${formatDateOnly(range.from)}&to=${formatDateOnly(range.to)}`;
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+    <div className="space-y-8">
+      <div className="animate-enter flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <p className="text-sm font-medium text-primary">Ringkasan</p>
-            <Badge variant="secondary">Fase 9 — Prediksi</Badge>
+            <Badge variant="secondary">
+              <Sparkles aria-hidden="true" />
+              Ringkasan
+            </Badge>
+            <Badge variant="outline">Fase 9 — Prediksi</Badge>
           </div>
-          <h1 className="mt-1 text-2xl font-semibold tracking-tight md:text-3xl">
+          <h1 className="gradient-text mt-2 text-2xl font-bold tracking-tight md:text-4xl">
             Selamat datang, {user.name}
           </h1>
-          <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
             Ringkasan 30 hari terakhir dari trip yang sudah diverifikasi. Gunakan laporan untuk
             melihat rincian pendapatan, biaya, dan performa setiap kapal, serta prediksi untuk
             merencanakan kebutuhan kapal.

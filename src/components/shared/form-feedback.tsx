@@ -28,7 +28,7 @@ export function FieldError({ id, message }: { id: string; message?: string }) {
   );
 }
 
-const SAVED_MESSAGES: Record<string, string> = {
+export const SAVED_MESSAGES: Record<string, string> = {
   created: 'Data berhasil ditambahkan.',
   updated: 'Perubahan berhasil disimpan.',
   assigned: 'Penugasan pelayaran berhasil disimpan.',

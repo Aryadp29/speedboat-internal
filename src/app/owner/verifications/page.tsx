@@ -6,9 +6,9 @@ import { ArrowRight, ClipboardCheck } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { DIRECTION_LABELS, formatRouteLabel } from '@/features/master-data/labels';
+import { formatRouteLabel } from '@/features/master-data/labels';
 import { CompletenessBadge } from '@/features/voyages/components/status-badges';
-import { formatVoyageLabel } from '@/features/voyages/labels';
+import { TRIP_DIRECTION_LABELS, formatVoyageLabel } from '@/features/voyages/labels';
 import { hasCompleteTripReport } from '@/features/verification/rules';
 import { listTripsAwaitingVerification } from '@/features/verification/queries';
 import { formatDateOnlyFull } from '@/lib/date';
@@ -91,7 +91,7 @@ export default async function VerificationQueuePage() {
                       </div>
                       <p className="text-sm">
                         <span className="font-medium">
-                          {DIRECTION_LABELS[trip.schedule.direction]}
+                          {TRIP_DIRECTION_LABELS[trip.schedule.direction]}
                         </span>{' '}
                         <span className="text-muted-foreground">
                           {formatRouteLabel(trip.schedule.route)}
