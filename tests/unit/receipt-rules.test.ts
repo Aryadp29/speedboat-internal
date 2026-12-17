@@ -5,6 +5,7 @@ import {
   detectReceiptFileType,
   getMaxUploadSizeBytes,
   getMaxUploadSizeMb,
+  isDatabaseReceiptStorage,
 } from '@/features/expenses/receipt-rules';
 
 describe('receipt file detection', () => {
@@ -52,5 +53,14 @@ describe('receipt upload limit', () => {
     expect(getMaxUploadSizeMb(undefined)).toBe(DEFAULT_MAX_UPLOAD_SIZE_MB);
     expect(getMaxUploadSizeMb('0')).toBe(DEFAULT_MAX_UPLOAD_SIZE_MB);
     expect(getMaxUploadSizeMb('abc')).toBe(DEFAULT_MAX_UPLOAD_SIZE_MB);
+  });
+});
+
+describe('receipt storage mode', () => {
+  it('uses database storage only when explicitly configured', () => {
+    expect(isDatabaseReceiptStorage('database')).toBe(true);
+    expect(isDatabaseReceiptStorage(' DB ')).toBe(true);
+    expect(isDatabaseReceiptStorage('filesystem')).toBe(false);
+    expect(isDatabaseReceiptStorage(undefined)).toBe(false);
   });
 });

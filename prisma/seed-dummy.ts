@@ -80,7 +80,7 @@ function getRequiredUser(usersById: Map<string, { id: string; name: string }>, i
 
 async function main() {
   const previous = await deleteDummyData(prisma);
-  const receiptPhotoPath = await ensureDummyReceiptFile();
+  const receiptPhotoPath = await ensureDummyReceiptFile(prisma);
 
   if (previous.voyages > 0) {
     console.log(`Data dummy lama dihapus: ${previous.voyages} pelayaran.`);

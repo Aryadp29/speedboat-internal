@@ -5,12 +5,14 @@ import { mkdir, readFile, unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 import { serviceFailure, serviceSuccess, type ServiceResult } from '@/lib/service-result';
+import { prisma } from '@/server/db';
 
 import {
   detectReceiptFileType,
   formatUploadLimit,
   getMaxUploadSizeBytes,
   getMaxUploadSizeMb,
+  isDatabaseReceiptStorage,
 } from './receipt-rules';
 
 export interface StoredReceipt {
@@ -73,6 +75,24 @@ export async function storeReceiptFile(file: File): Promise<ServiceResult<Stored
   }
 
   const filename = `${randomUUID()}.${detectedType.extension}`;
+
+  if (isDatabaseReceiptStorage()) {
+    await prisma.receiptFile.create({
+      data: {
+        filename,
+        contentType: detectedType.mimeType,
+        size: bytes.byteLength,
+        bytes,
+      },
+    });
+
+    return serviceSuccess({
+      filename,
+      mimeType: detectedType.mimeType,
+      size: bytes.byteLength,
+    });
+  }
+
   const destination = resolveReceiptStoragePath(filename);
 
   if (!destination) {
@@ -91,6 +111,11 @@ export async function storeReceiptFile(file: File): Promise<ServiceResult<Stored
 
 /** Best-effort cleanup for a file that was written before a database failure. */
 export async function removeStoredReceipt(filename: string): Promise<void> {
+  if (isDatabaseReceiptStorage()) {
+    await prisma.receiptFile.deleteMany({ where: { filename } }).catch(() => undefined);
+    return;
+  }
+
   const storagePath = resolveReceiptStoragePath(filename);
 
   if (!storagePath) {
@@ -103,6 +128,19 @@ export async function removeStoredReceipt(filename: string): Promise<void> {
 export async function readStoredReceipt(
   filename: string,
 ): Promise<{ bytes: Uint8Array; contentType: string } | null> {
+  if (isDatabaseReceiptStorage()) {
+    const stored = await prisma.receiptFile.findUnique({ where: { filename } }).catch(() => null);
+
+    if (!stored) {
+      return null;
+    }
+
+    return {
+      bytes: new Uint8Array(stored.bytes),
+      contentType: stored.contentType,
+    };
+  }
+
   const storagePath = resolveReceiptStoragePath(filename);
 
   if (!storagePath) {

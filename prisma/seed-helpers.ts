@@ -3,13 +3,15 @@ import path from 'node:path';
 
 import type { PrismaClient } from '@prisma/client';
 
+import { isDatabaseReceiptStorage } from '../src/features/expenses/receipt-rules';
+
 export const DUMMY_RECEIPT_FILENAME = 'dummy-receipt.svg';
 
 function getUploadDir(): string {
   return path.resolve(process.env.UPLOAD_DIR ?? './storage/receipts');
 }
 
-export async function ensureDummyReceiptFile(): Promise<string> {
+export async function ensureDummyReceiptFile(prisma: PrismaClient): Promise<string> {
   const uploadDir = getUploadDir();
   await mkdir(uploadDir, { recursive: true });
 
@@ -32,11 +34,36 @@ export async function ensureDummyReceiptFile(): Promise<string> {
 
   await writeFile(path.join(uploadDir, DUMMY_RECEIPT_FILENAME), receipt, 'utf8');
 
+  if (isDatabaseReceiptStorage()) {
+    const bytes = new TextEncoder().encode(receipt);
+
+    await prisma.receiptFile.upsert({
+      where: { filename: DUMMY_RECEIPT_FILENAME },
+      create: {
+        filename: DUMMY_RECEIPT_FILENAME,
+        contentType: 'image/svg+xml',
+        size: bytes.byteLength,
+        bytes,
+      },
+      update: {
+        contentType: 'image/svg+xml',
+        size: bytes.byteLength,
+        bytes,
+      },
+    });
+  }
+
   return DUMMY_RECEIPT_FILENAME;
 }
 
-export async function removeDummyReceiptFile(): Promise<void> {
+export async function removeDummyReceiptFile(prisma: PrismaClient): Promise<void> {
   await unlink(path.join(getUploadDir(), DUMMY_RECEIPT_FILENAME)).catch(() => undefined);
+
+  if (isDatabaseReceiptStorage()) {
+    await prisma.receiptFile
+      .deleteMany({ where: { filename: DUMMY_RECEIPT_FILENAME } })
+      .catch(() => undefined);
+  }
 }
 
 export interface DummyDeleteCounts {
@@ -102,7 +129,7 @@ export async function deleteDummyData(prisma: PrismaClient): Promise<DummyDelete
       prisma.voyage.deleteMany({ where: { isDummy: true } }),
     ]);
 
-  await removeDummyReceiptFile();
+  await removeDummyReceiptFile(prisma);
 
   return {
     expenses: expenses.count,
