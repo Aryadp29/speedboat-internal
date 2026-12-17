@@ -14,7 +14,7 @@ Panduan deployment aplikasi Speedboat Internal ke Vercel dengan database Neon Po
 
 ## Arsitektur
 
-- **Vercel** menjalankan Next.js 16 (App Router, Server Actions, Route Handlers).
+- **Vercel** menjalankan Next.js 16 (App Router, Server Actions, Route Handlers). Region function diset ke **Singapore (`sin1`)** lewat `vercel.json` agar dekat dengan Neon (`ap-southeast-1`) dan pengguna Indonesia.
 - **Neon** menyediakan PostgreSQL serverless; koneksi pooled (`DATABASE_URL`) dipakai aplikasi, koneksi langsung (`DATABASE_URL_UNPOOLED`) untuk migrasi.
 - Vercel Marketplace mendaftarkan database dan otomatis mengisi semua env `DATABASE_URL` dkk ke Production, Preview, dan Development.
 - Karena filesystem Vercel read-only, foto nota tidak ditulis ke disk. Saat `RECEIPT_STORAGE=database`, `src/features/expenses/receipts.ts` menyimpan/membaca/menghapus bytes file di tabel `receipt_files` (menjadi fallback `receiptPhotoPath` seperti biasa). Di lokal (default) tetap memakai `UPLOAD_DIR`.
