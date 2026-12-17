@@ -1,5 +1,14 @@
 export const DEFAULT_MAX_UPLOAD_SIZE_MB = 5;
 
+/** Database storage dipakai saat filesystem hosting read-only (mis. Vercel). */
+export function isDatabaseReceiptStorage(
+  value: string | undefined = process.env.RECEIPT_STORAGE,
+): boolean {
+  const normalized = value?.trim().toLowerCase();
+
+  return normalized === 'database' || normalized === 'db';
+}
+
 export interface ReceiptFileType {
   extension: 'jpg' | 'png' | 'webp' | 'pdf';
   mimeType: 'image/jpeg' | 'image/png' | 'image/webp' | 'application/pdf';

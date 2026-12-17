@@ -267,6 +267,16 @@ model Prediction {
   @@map("predictions")
 }
 
+model ReceiptFile {
+  filename    String   @id @db.Text
+  contentType String   @map("content_type") @db.VarChar(100)
+  size        Int
+  bytes       Bytes
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@map("receipt_files")
+}
+
 model AuditLog {
   id        String   @id @default(cuid())
   userId    String   @map("user_id")
