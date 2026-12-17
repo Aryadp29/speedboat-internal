@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+  id="Definitions_Process_ToBe_Perawatan" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:process id="Process_ToBe_Perawatan" name="Perawatan Kapal To-Be" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_Process_ToBe_Perawatan">
+      <bpmn:lane id="Lane_Owner_Perawatan" name="Owner">
+        <bpmn:flowNodeRef>StartEvent_Perawatan</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_T15</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Perawatan</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_T16</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_T17</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndEvent_Perawatan</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Sistem_Perawatan" name="Sistem">
+        <bpmn:flowNodeRef>Task_S13</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_S14</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_S15</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Bengkel_Perawatan" name="Bengkel">
+        <bpmn:flowNodeRef>Task_T18</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+
+    <!-- Start -->
+    <bpmn:startEvent id="StartEvent_Perawatan" name="Kapal perlu perawatan">
+      <bpmn:outgoing>Flow_M01</bpmn:outgoing>
+    </bpmn:startEvent>
+
+    <!-- T-15: Owner melihat catatan kendala dari trip -->
+    <bpmn:userTask id="Task_T15" name="T-15: Melihat catatan kendala dari trip">
+      <bpmn:incoming>Flow_M01</bpmn:incoming>
+      <bpmn:outgoing>Flow_M02</bpmn:outgoing>
+    </bpmn:userTask>
+
+    <!-- Gateway: Jenis perawatan -->
+    <bpmn:exclusiveGateway id="Gateway_Perawatan" name="Jenis perawatan?">
+      <bpmn:incoming>Flow_M02</bpmn:incoming>
+      <bpmn:outgoing>Flow_M03_Rutin</bpmn:outgoing>
+      <bpmn:outgoing>Flow_M03_Perbaikan</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <!-- T-16: Owner mencatat perawatan rutin -->
+    <bpmn:userTask id="Task_T16" name="T-16: Mencatat perawatan rutin">
+      <bpmn:incoming>Flow_M03_Rutin</bpmn:incoming>
+      <bpmn:outgoing>Flow_M04</bpmn:outgoing>
+    </bpmn:userTask>
+
+    <!-- T-18: Bengkel melakukan perbaikan -->
+    <bpmn:userTask id="Task_T18" name="T-18: Melakukan perbaikan kapal">
+      <bpmn:incoming>Flow_M03_Perbaikan</bpmn:incoming>
+      <bpmn:outgoing>Flow_M05</bpmn:outgoing>
+    </bpmn:userTask>
+
+    <!-- T-17: Owner mencatat hasil perbaikan -->
+    <bpmn:userTask id="Task_T17" name="T-17: Mencatat hasil perbaikan dan biaya">
+      <bpmn:incoming>Flow_M05</bpmn:incoming>
+      <bpmn:outgoing>Flow_M06</bpmn:outgoing>
+    </bpmn:userTask>
+
+    <!-- S-13: Sistem menyimpan catatan perawatan -->
+    <bpmn:serviceTask id="Task_S13" name="S-13: Menyimpan catatan perawatan">
+      <bpmn:incoming>Flow_M04</bpmn:incoming>
+      <bpmn:incoming>Flow_M06</bpmn:incoming>
+      <bpmn:outgoing>Flow_M07</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <!-- S-14: Sistem menghitung total biaya perawatan -->
+    <bpmn:serviceTask id="Task_S14" name="S-14: Menghitung total biaya perawatan">
+      <bpmn:incoming>Flow_M07</bpmn:incoming>
+      <bpmn:outgoing>Flow_M08</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <!-- S-15: Sistem mengingatkan jadwal perawatan berikutnya -->
+    <bpmn:serviceTask id="Task_S15" name="S-15: Mengingatkan jadwal perawatan berikutnya">
+      <bpmn:incoming>Flow_M08</bpmn:incoming>
+      <bpmn:outgoing>Flow_M09</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <!-- End -->
+    <bpmn:endEvent id="EndEvent_Perawatan" name="Selesai">
+      <bpmn:incoming>Flow_M09</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <!-- Sequence Flows -->
+    <bpmn:sequenceFlow id="Flow_M01" sourceRef="StartEvent_Perawatan" targetRef="Task_T15" />
+    <bpmn:sequenceFlow id="Flow_M02" sourceRef="Task_T15" targetRef="Gateway_Perawatan" />
+    <bpmn:sequenceFlow id="Flow_M03_Rutin" name="Perawatan rutin" sourceRef="Gateway_Perawatan" targetRef="Task_T16" />
+    <bpmn:sequenceFlow id="Flow_M03_Perbaikan" name="Perbaikan" sourceRef="Gateway_Perawatan" targetRef="Task_T18" />
+    <bpmn:sequenceFlow id="Flow_M04" sourceRef="Task_T16" targetRef="Task_S13" />
+    <bpmn:sequenceFlow id="Flow_M05" sourceRef="Task_T18" targetRef="Task_T17" />
+    <bpmn:sequenceFlow id="Flow_M06" sourceRef="Task_T17" targetRef="Task_S13" />
+    <bpmn:sequenceFlow id="Flow_M07" sourceRef="Task_S13" targetRef="Task_S14" />
+    <bpmn:sequenceFlow id="Flow_M08" sourceRef="Task_S14" targetRef="Task_S15" />
+    <bpmn:sequenceFlow id="Flow_M09" sourceRef="Task_S15" targetRef="EndEvent_Perawatan" />
+
+    <!-- Text Annotations -->
+    <bpmn:textAnnotation id="Annotation_N18">
+      <bpmn:text>N18: Catatan kendala dari trip otomatis tersedia untuk Owner</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Association_N18" sourceRef="Task_T15" targetRef="Annotation_N18" />
+
+    <bpmn:textAnnotation id="Annotation_N19">
+      <bpmn:text>N19: Riwayat perawatan tersimpan dan dapat dilacak per kapal</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Association_N19" sourceRef="Task_S13" targetRef="Annotation_N19" />
+
+    <bpmn:textAnnotation id="Annotation_N20">
+      <bpmn:text>N20: Sistem menghitung biaya kumulatif perawatan kapal</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Association_N20" sourceRef="Task_S14" targetRef="Annotation_N20" />
+
+  </bpmn:process>
+
+  <bpmndi:BPMNDiagram id="BPMNDiagram_Process_ToBe_Perawatan">
+    <bpmndi:BPMNPlane id="BPMNPlane_Process_ToBe_Perawatan" bpmnElement="Process_ToBe_Perawatan">
+      <!-- Lanes -->
+      <bpmndi:BPMNShape id="Lane_Owner_Perawatan_di" bpmnElement="Lane_Owner_Perawatan" isHorizontal="true">
+        <dc:Bounds x="160" y="80" width="1200" height="200" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Sistem_Perawatan_di" bpmnElement="Lane_Sistem_Perawatan" isHorizontal="true">
+        <dc:Bounds x="160" y="280" width="1200" height="150" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Bengkel_Perawatan_di" bpmnElement="Lane_Bengkel_Perawatan" isHorizontal="true">
+        <dc:Bounds x="160" y="430" width="1200" height="120" />
+      </bpmndi:BPMNShape>
+
+      <!-- Start Event -->
+      <bpmndi:BPMNShape id="StartEvent_Perawatan_di" bpmnElement="StartEvent_Perawatan">
+        <dc:Bounds x="232" y="162" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="210" y="205" width="80" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+  id="Definitions_Process_ToBe_Perencanaan" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:process id="Process_ToBe_Perencanaan" name="Perencanaan Penumpang dan BBM To-Be" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_Process_ToBe_Perencanaan">
+      <bpmn:lane id="Lane_Sistem_Perencanaan" name="Sistem">
+        <bpmn:flowNodeRef>StartEvent_Perencanaan</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_S16</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_S17</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_S18</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_S19</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Owner_Perencanaan" name="Owner">
+        <bpmn:flowNodeRef>Task_T19</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_T20</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Perencanaan</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_T21</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_T22</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndEvent_Perencanaan</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+
+    <!-- Start -->
+    <bpmn:startEvent id="StartEvent_Perencanaan" name="Setiap hari pukul 00:00 WIB">
+      <bpmn:timerEventDefinition />
+      <bpmn:outgoing>Flow_R01</bpmn:outgoing>
+    </bpmn:startEvent>
+
+    <!-- S-16: Sistem mengambil data historis -->
+    <bpmn:serviceTask id="Task_S16" name="S-16: Mengambil data historis 30 hari terakhir">
+      <bpmn:incoming>Flow_R01</bpmn:incoming>
+      <bpmn:outgoing>Flow_R02</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <!-- S-17: Sistem menghitung prediksi penumpang -->
+    <bpmn:serviceTask id="Task_S17" name="S-17: Menghitung prediksi penumpang per jadwal">
+      <bpmn:incoming>Flow_R02</bpmn:incoming>
+      <bpmn:outgoing>Flow_R03</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <!-- S-18: Sistem menghitung prediksi BBM -->
+    <bpmn:serviceTask id="Task_S18" name="S-18: Menghitung prediksi konsumsi BBM">
+      <bpmn:incoming>Flow_R03</bpmn:incoming>
+      <bpmn:outgoing>Flow_R04</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <!-- S-19: Sistem menyimpan hasil prediksi -->
+    <bpmn:serviceTask id="Task_S19" name="S-19: Menyimpan hasil prediksi">
+      <bpmn:incoming>Flow_R04</bpmn:incoming>
+      <bpmn:outgoing>Flow_R05</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <!-- T-19: Owner membuka dashboard prediksi -->
+    <bpmn:userTask id="Task_T19" name="T-19: Membuka dashboard prediksi">
+      <bpmn:incoming>Flow_R05</bpmn:incoming>
+      <bpmn:outgoing>Flow_R06</bpmn:outgoing>
+    </bpmn:userTask>
+
+    <!-- T-20: Owner melihat prediksi penumpang dan BBM -->
+    <bpmn:userTask id="Task_T20" name="T-20: Melihat prediksi penumpang dan BBM hari ini">
+      <bpmn:incoming>Flow_R06</bpmn:incoming>
+      <bpmn:outgoing>Flow_R07</bpmn:outgoing>
+    </bpmn:userTask>
+
+    <!-- Gateway: Keputusan perencanaan -->
+    <bpmn:exclusiveGateway id="Gateway_Perencanaan" name="Stok BBM cukup?">
+      <bpmn:incoming>Flow_R07</bpmn:incoming>
+      <bpmn:outgoing>Flow_R08_Ya</bpmn:outgoing>
+      <bpmn:outgoing>Flow_R08_Tidak</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <!-- T-21: Owner menyiapkan stok BBM tambahan -->
+    <bpmn:userTask id="Task_T21" name="T-21: Menyiapkan stok BBM tambahan">
+      <bpmn:incoming>Flow_R08_Tidak</bpmn:incoming>
+      <bpmn:outgoing>Flow_R09</bpmn:outgoing>
+    </bpmn:userTask>
+
+    <!-- T-22: Owner memutuskan kapasitas kapal -->
+    <bpmn:userTask id="Task_T22" name="T-22: Memutuskan kapasitas kapal sesuai prediksi">
+      <bpmn:incoming>Flow_R08_Ya</bpmn:incoming>
+      <bpmn:incoming>Flow_R09</bpmn:incoming>
+      <bpmn:outgoing>Flow_R10</bpmn:outgoing>
+    </bpmn:userTask>
+
+    <!-- End -->
+    <bpmn:endEvent id="EndEvent_Perencanaan" name="Selesai">
+      <bpmn:incoming>Flow_R10</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <!-- Sequence Flows -->
+    <bpmn:sequenceFlow id="Flow_R01" sourceRef="StartEvent_Perencanaan" targetRef="Task_S16" />
+    <bpmn:sequenceFlow id="Flow_R02" sourceRef="Task_S16" targetRef="Task_S17" />
+    <bpmn:sequenceFlow id="Flow_R03" sourceRef="Task_S17" targetRef="Task_S18" />
+    <bpmn:sequenceFlow id="Flow_R04" sourceRef="Task_S18" targetRef="Task_S19" />
+    <bpmn:sequenceFlow id="Flow_R05" sourceRef="Task_S19" targetRef="Task_T19" />
+    <bpmn:sequenceFlow id="Flow_R06" sourceRef="Task_T19" targetRef="Task_T20" />
+    <bpmn:sequenceFlow id="Flow_R07" sourceRef="Task_T20" targetRef="Gateway_Perencanaan" />
+    <bpmn:sequenceFlow id="Flow_R08_Ya" name="Ya" sourceRef="Gateway_Perencanaan" targetRef="Task_T22" />
+    <bpmn:sequenceFlow id="Flow_R08_Tidak" name="Tidak" sourceRef="Gateway_Perencanaan" targetRef="Task_T21" />
+    <bpmn:sequenceFlow id="Flow_R09" sourceRef="Task_T21" targetRef="Task_T22" />
+    <bpmn:sequenceFlow id="Flow_R10" sourceRef="Task_T22" targetRef="EndEvent_Perencanaan" />
+
+    <!-- Text Annotations -->
+    <bpmn:textAnnotation id="Annotation_N21">
+      <bpmn:text>N21: Sistem menjalankan prediksi otomatis setiap hari</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Association_N21" sourceRef="StartEvent_Perencanaan" targetRef="Annotation_N21" />
+
+    <bpmn:textAnnotation id="Annotation_N22">
+      <bpmn:text>N22: Prediksi menggunakan moving average 30 hari terakhir</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Association_N22" sourceRef="Task_S17" targetRef="Annotation_N22" />
+
+    <bpmn:textAnnotation id="Annotation_N23">
+      <bpmn:text>N23: Konsumsi BBM dihitung berdasarkan rata-rata historis</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Association_N23" sourceRef="Task_S18" targetRef="Annotation_N23" />
+
+    <bpmn:textAnnotation id="Annotation_N24">
+      <bpmn:text>N24: Owner dapat melihat prediksi langsung di dashboard</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Association_N24" sourceRef="Task_T19" targetRef="Annotation_N24" />
+
+  </bpmn:process>
+
+  <bpmndi:BPMNDiagram id="BPMNDiagram_Process_ToBe_Perencanaan">
+    <bpmndi:BPMNPlane id="BPMNPlane_Process_ToBe_Perencanaan" bpmnElement="Process_ToBe_Perencanaan">
+      <!-- Lanes -->
+      <bpmndi:BPMNShape id="Lane_Sistem_Perencanaan_di" bpmnElement="Lane_Sistem_Perencanaan" isHorizontal="true">
+        <dc:Bounds x="160" y="80" width="1200" height="200" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Owner_Perencanaan_di" bpmnElement="Lane_Owner_Perencanaan" isHorizontal="true">
+        <dc:Bounds x="160" y="280" width="1200" height="220" />
+      </bpmndi:BPMNShape>
+
+      <!-- Start Event -->
+      <bpmndi:BPMNShape id="StartEvent_Perencanaan_di" bpmnElement="StartEvent_Perencanaan">
+        <dc:Bounds x="232" y="162" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="210" y="205" width="80" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

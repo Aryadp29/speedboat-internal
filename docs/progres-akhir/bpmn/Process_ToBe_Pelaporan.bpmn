@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+  id="Definitions_Process_ToBe_Pelaporan" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:process id="Process_ToBe_Pelaporan" name="Pelaporan dan Verifikasi To-Be" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_Process_ToBe_Pelaporan">
+      <bpmn:lane id="Lane_Sistem_Pelaporan" name="Sistem">
+        <bpmn:flowNodeRef>StartEvent_Pelaporan</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_S08</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_S09</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_S10</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_S11</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_S12</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Owner_Pelaporan" name="Owner">
+        <bpmn:flowNodeRef>Task_T09</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Verifikasi</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_T10</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_T11</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_T12</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndEvent_Pelaporan</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Sopir_Pelaporan" name="Sopir">
+        <bpmn:flowNodeRef>Task_T13</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_ABK_Pelaporan" name="ABK">
+        <bpmn:flowNodeRef>Task_T14</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+
+    <!-- Start -->
+    <bpmn:startEvent id="StartEvent_Pelaporan" name="Laporan sopir dan ABK lengkap">
+      <bpmn:outgoing>Flow_P01</bpmn:outgoing>
+    </bpmn:startEvent>
+
+    <!-- S-08: Sistem menyusun antrean verifikasi -->
+    <bpmn:serviceTask id="Task_S08" name="S-08: Menyusun antrean verifikasi trip">
+      <bpmn:incoming>Flow_P01</bpmn:incoming>
+      <bpmn:outgoing>Flow_P02</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <!-- T-09: Owner membuka antrean verifikasi -->
+    <bpmn:userTask id="Task_T09" name="T-09: Membuka antrean verifikasi">
+      <bpmn:incoming>Flow_P02</bpmn:incoming>
+      <bpmn:outgoing>Flow_P03</bpmn:outgoing>
+    </bpmn:userTask>
+
+    <!-- Gateway: Owner memeriksa laporan -->
+    <bpmn:exclusiveGateway id="Gateway_Verifikasi" name="Laporan sudah benar?">
+      <bpmn:incoming>Flow_P03</bpmn:incoming>
+      <bpmn:outgoing>Flow_P04_Ya</bpmn:outgoing>
+      <bpmn:outgoing>Flow_P04_Tidak</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <!-- T-10: Owner memverifikasi dan mengunci data -->
+    <bpmn:userTask id="Task_T10" name="T-10: Memverifikasi trip dan mengunci data">
+      <bpmn:incoming>Flow_P04_Ya</bpmn:incoming>
+      <bpmn:outgoing>Flow_P05</bpmn:outgoing>
+    </bpmn:userTask>
+
+    <!-- S-09: Sistem mengunci data trip -->
+    <bpmn:serviceTask id="Task_S09" name="S-09: Mengunci data trip terverifikasi">
+      <bpmn:incoming>Flow_P05</bpmn:incoming>
+      <bpmn:outgoing>Flow_P06</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <!-- S-10: Sistem menghitung pendapatan dan pengeluaran -->
+    <bpmn:serviceTask id="Task_S10" name="S-10: Menghitung pendapatan dan pengeluaran">
+      <bpmn:incoming>Flow_P06</bpmn:incoming>
+      <bpmn:outgoing>Flow_P07</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <!-- T-11: Owner mengembalikan laporan dengan catatan -->
+    <bpmn:userTask id="Task_T11" name="T-11: Mengembalikan laporan dengan catatan perbaikan">
+      <bpmn:incoming>Flow_P04_Tidak</bpmn:incoming>
+      <bpmn:outgoing>Flow_P08</bpmn:outgoing>
+    </bpmn:userTask>
+
+    <!-- S-11: Sistem menandai status dikembalikan -->
+    <bpmn:serviceTask id="Task_S11" name="S-11: Menandai trip dikembalikan">
+      <bpmn:incoming>Flow_P08</bpmn:incoming>
+      <bpmn:outgoing>Flow_P09</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <!-- T-13: Sopir memperbaiki laporan -->
+    <bpmn:userTask id="Task_T13" name="T-13: Memperbaiki laporan jam dan kendala">
+      <bpmn:incoming>Flow_P09</bpmn:incoming>
+      <bpmn:outgoing>Flow_P10</bpmn:outgoing>
+    </bpmn:userTask>
+
+    <!-- T-14: ABK memperbaiki laporan -->
+    <bpmn:userTask id="Task_T14" name="T-14: Memperbaiki laporan penumpang dan pengeluaran">
+      <bpmn:incoming>Flow_P09</bpmn:incoming>
+      <bpmn:outgoing>Flow_P11</bpmn:outgoing>
+    </bpmn:userTask>
+
+    <!-- S-12: Sistem mengembalikan trip ke antrean -->
+    <bpmn:serviceTask id="Task_S12" name="S-12: Mengembalikan trip ke antrean verifikasi">
+      <bpmn:incoming>Flow_P10</bpmn:incoming>
+      <bpmn:incoming>Flow_P11</bpmn:incoming>
+      <bpmn:outgoing>Flow_P12</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <!-- T-12: Owner melihat laporan harian -->
+    <bpmn:userTask id="Task_T12" name="T-12: Melihat laporan harian dan rekap">
+      <bpmn:incoming>Flow_P07</bpmn:incoming>
+      <bpmn:incoming>Flow_P12</bpmn:incoming>
+      <bpmn:outgoing>Flow_P13</bpmn:outgoing>
+    </bpmn:userTask>
+
+    <!-- End -->
+    <bpmn:endEvent id="EndEvent_Pelaporan" name="Selesai">
+      <bpmn:incoming>Flow_P13</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <!-- Sequence Flows -->
+    <bpmn:sequenceFlow id="Flow_P01" sourceRef="StartEvent_Pelaporan" targetRef="Task_S08" />
+    <bpmn:sequenceFlow id="Flow_P02" sourceRef="Task_S08" targetRef="Task_T09" />
+    <bpmn:sequenceFlow id="Flow_P03" sourceRef="Task_T09" targetRef="Gateway_Verifikasi" />
+    <bpmn:sequenceFlow id="Flow_P04_Ya" name="Ya" sourceRef="Gateway_Verifikasi" targetRef="Task_T10" />
+    <bpmn:sequenceFlow id="Flow_P04_Tidak" name="Tidak" sourceRef="Gateway_Verifikasi" targetRef="Task_T11" />
+    <bpmn:sequenceFlow id="Flow_P05" sourceRef="Task_T10" targetRef="Task_S09" />
+    <bpmn:sequenceFlow id="Flow_P06" sourceRef="Task_S09" targetRef="Task_S10" />
+    <bpmn:sequenceFlow id="Flow_P07" sourceRef="Task_S10" targetRef="Task_T12" />
+    <bpmn:sequenceFlow id="Flow_P08" sourceRef="Task_T11" targetRef="Task_S11" />
+    <bpmn:sequenceFlow id="Flow_P09" sourceRef="Task_S11" targetRef="Task_T13" />
+    <bpmn:sequenceFlow id="Flow_P09" sourceRef="Task_S11" targetRef="Task_T14" />
+    <bpmn:sequenceFlow id="Flow_P10" sourceRef="Task_T13" targetRef="Task_S12" />
+    <bpmn:sequenceFlow id="Flow_P11" sourceRef="Task_T14" targetRef="Task_S12" />
+    <bpmn:sequenceFlow id="Flow_P12" sourceRef="Task_S12" targetRef="Task_T12" />
+    <bpmn:sequenceFlow id="Flow_P13" sourceRef="Task_T12" targetRef="EndEvent_Pelaporan" />
+
+    <!-- Text Annotations -->
+    <bpmn:textAnnotation id="Annotation_N15">
+      <bpmn:text>N15: Sistem menyusun antrean otomatis untuk trip lengkap</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Association_N15" sourceRef="Task_S08" targetRef="Annotation_N15" />
+
+    <bpmn:textAnnotation id="Annotation_N16">
+      <bpmn:text>N16: Owner memeriksa laporan tanpa perlu WhatsApp atau telepon</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Association_N16" sourceRef="Task_T09" targetRef="Annotation_N16" />
+
+    <bpmn:textAnnotation id="Annotation_N17">
+      <bpmn:text>N17: Data terverifikasi terkunci, tidak dapat diubah lagi</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Association_N17" sourceRef="Task_S09" targetRef="Annotation_N17" />
+
+  </bpmn:process>
+
+  <bpmndi:BPMNDiagram id="BPMNDiagram_Process_ToBe_Pelaporan">
+    <bpmndi:BPMNPlane id="BPMNPlane_Process_ToBe_Pelaporan" bpmnElement="Process_ToBe_Pelaporan">
+      <!-- Lanes -->
+      <bpmndi:BPMNShape id="Lane_Sistem_Pelaporan_di" bpmnElement="Lane_Sistem_Pelaporan" isHorizontal="true">
+        <dc:Bounds x="160" y="80" width="1400" height="150" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Owner_Pelaporan_di" bpmnElement="Lane_Owner_Pelaporan" isHorizontal="true">
+        <dc:Bounds x="160" y="230" width="1400" height="200" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Sopir_Pelaporan_di" bpmnElement="Lane_Sopir_Pelaporan" isHorizontal="true">
+        <dc:Bounds x="160" y="430" width="1400" height="120" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_ABK_Pelaporan_di" bpmnElement="Lane_ABK_Pelaporan" isHorizontal="true">
+        <dc:Bounds x="160" y="550" width="1400" height="120" />
+      </bpmndi:BPMNShape>
+
+      <!-- Start Event -->
+      <bpmndi:BPMNShape id="StartEvent_Pelaporan_di" bpmnElement="StartEvent_Pelaporan">
+        <dc:Bounds x="232" y="137" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="210" y="180" width="80" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+
+      <!-- Tasks and Gateways positions will be generated by BPMN editor -->
+      <!-- This is a minimal valid BPMN structure -->
+
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
