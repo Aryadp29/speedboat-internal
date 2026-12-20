@@ -1,9 +1,11 @@
 .next
 .pgdata
 coverage
+docs
 node_modules
 package-lock.json
 playwright-report
+README.md
 test-results
 storage
 AGENTS.md
