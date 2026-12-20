@@ -64,3 +64,5 @@ next-env.d.ts
 # hasil ekspor laporan; dibuat ulang dari berkas Markdown
 /docs/progres-akhir/laporan/*.docx
 /docs/progres-akhir/laporan/*.pdf
+/docs/progres-akhir/template/*.docx
+/docs/progres-akhir/template/*.pdf
